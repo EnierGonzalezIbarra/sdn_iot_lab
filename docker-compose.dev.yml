@@ -1,0 +1,25 @@
+# docker-compose.dev.yml — equivalente v0 de la imagen planeada
+# `ids-sensor:<sha>` (tarea B7, ola 4). La imagen del sensor se construye desde
+# sensor/Dockerfile y corre con las capabilities mínimas que el sensor necesita
+# (NET_RAW para leer el espejo, NET_ADMIN para configurar la interfaz):
+# NUNCA `privileged: true` (criterio B7: "sin privileged").
+#
+# Las reglas y runs/lab se montan como volúmenes, no se hornean en la imagen:
+#   - sensor/rules/local.rules  → /etc/suricata/rules (hash fijado en
+#     infra/suricata/rules.sha256)
+#   - runs/lab/suricata         → /var/log/suricata (eve.json bajo runs/lab)
+# network_mode: host porque mirhost es una interfaz del host (mismo patrón que
+# el servicio suricata de infra/docker-compose.yml).
+services:
+  sensor:
+    build: ./sensor
+    image: ids-sensor:v0   # la v0 fija tag; el plan B7 pide ids-sensor:<sha>
+    cap_add: [NET_RAW, NET_ADMIN]
+    network_mode: host
+    volumes:
+      - ./sensor/rules:/etc/suricata/rules:ro
+      - ./runs/lab/suricata:/var/log/suricata
+    command: >-
+      -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/local.rules
+      -i mirhost --set stats.interval=1
+    restart: "no"

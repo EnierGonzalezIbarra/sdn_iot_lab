@@ -1,0 +1,51 @@
+# Topología v0 del laboratorio (documentación viva).
+# Fuente de verdad: infra/lab.sh y infra/docker-compose.yml (este archivo las
+# describe; si cambian, actualizar aquí y en docs/runbook.md).
+version: 1
+puente:
+  nombre: br0                # OVS en el host (no hay imagen mantenida de OVS en Docker Hub)
+  protocolos: OpenFlow13
+  other_config:
+    disable-in-band: "true"  # el controlador sale por una conexión TCP explícita
+  fail_mode: secure
+  # Porqué fail_mode=secure: el plan (H1 de T14) exige que las reglas instaladas
+  # sobrevivan al fallo del controlador; el modo por defecto purga la tabla al
+  # perder la conexión. Ver verify/A12.sh y reports/pending-external-machine.md.
+  controlador: tcp:127.0.0.1:6653
+subred: 10.20.0.0/24
+egress: ninguno   # los namespaces no tienen ruta por defecto (aislamiento por diseño)
+namespaces:
+  prefijo: "lab-"
+  dispositivos:
+    variable_env: LAB_DEVICES   # por defecto 20
+    por_defecto: 20
+    ips: "10.20.0.11 en adelante (10.20.0.(11+i) para dev<i>)"
+    macs: "02:00:00:00:00:<i en hex> (MAC = último octeto de la IP en hex; ver contracts/)"
+    inventario: "contracts/devices.yml (100 dispositivos: dev00–dev99, 10.20.0.11–10.20.0.110)"
+  atacante: {ns: lab-atk, ip: 10.20.0.66, mac: "02:00:00:00:00:42"}
+  honeypot: {ns: lab-hp, ip: 10.20.0.201, mac: "02:00:00:00:00:c9"}
+servicios:            # corren en contenedores con network_mode: host sobre la IP srv
+  srv:
+    ip: 10.20.0.200
+    mac: "02:00:00:00:00:c8"
+    veth: [srvhost, srvovs]   # srvhost vive en el host; srvovs está en br0
+    mqtt: 1883                # eclipse-mosquitto:2 (services/mosquitto.conf)
+    mqtt_tls: 8883            # certificado autofirmado de laboratorio (services/certs)
+    http: 8080                # python http.server sobre services/www
+    iperf3: 5201              # networkstatic/iperf3 (-B 10.20.0.200)
+controlador:
+  imagen: sdn/controller:v0   # construida de controller/ (os-ken 5.0)
+  openflow: 127.0.0.1:6653
+  rest: 127.0.0.1:8081        # /mitigar, /health, /stats/ports (controller.py)
+espejo:
+  puerto: mirhost             # veth en promisc; su par mirovs está en br0
+  mecanismo: "OVS Mirror esp: select_all=true, output_port=ofport de mirovs"
+  suricata:
+    contenedor: sdn-suricata  # perfil ids de infra/docker-compose.yml
+    interfaz: mirhost
+    reglas: sensor/rules/local.rules (hash fijado en infra/suricata/rules.sha256)
+    eve: runs/lab/suricata/eve.json
+firewall:
+  ufw:
+    regla: sdn-lab-v0         # la añade infra/lab.sh bridge_up
+    desde: 10.20.0.0/24       # el INPUT DROP del host debe dejar pasar el tráfico del lab

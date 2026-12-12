@@ -1,0 +1,84 @@
+{
+  "uid": "sdn-lab-v0-sensor",
+  "title": "SDN/IoT lab v0 — sensor IDS",
+  "tags": ["sdn-lab", "v0"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "time": {"from": "now-15m", "to": "now"},
+  "templating": {
+    "list": [
+      {
+        "name": "DS_SANDBOX",
+        "type": "datasource",
+        "query": "prometheus",
+        "label": "Origen de métricas",
+        "current": {},
+        "hide": 0
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "alertas (Suricata vía eve.json)",
+      "datasource": {"type": "prometheus", "uid": "${DS_SANDBOX}"},
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+      "targets": [
+        {"refId": "A", "datasource": {"type": "prometheus", "uid": "${DS_SANDBOX}"}, "expr": "alertas"}
+      ],
+      "fieldConfig": {"defaults": {"unit": "short"}, "overrides": []}
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "eventos (correlación)",
+      "datasource": {"type": "prometheus", "uid": "${DS_SANDBOX}"},
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+      "targets": [
+        {"refId": "A", "datasource": {"type": "prometheus", "uid": "${DS_SANDBOX}"}, "expr": "eventos"}
+      ],
+      "fieldConfig": {"defaults": {"unit": "short"}, "overrides": []}
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "decisiones (política M0-M3)",
+      "datasource": {"type": "prometheus", "uid": "${DS_SANDBOX}"},
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+      "targets": [
+        {"refId": "A", "datasource": {"type": "prometheus", "uid": "${DS_SANDBOX}"}, "expr": "decisiones"}
+      ],
+      "fieldConfig": {"defaults": {"unit": "short"}, "overrides": []}
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "errores (líneas EVE malformadas, fallos REST)",
+      "datasource": {"type": "prometheus", "uid": "${DS_SANDBOX}"},
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8},
+      "targets": [
+        {"refId": "A", "datasource": {"type": "prometheus", "uid": "${DS_SANDBOX}"}, "expr": "errores"}
+      ],
+      "fieldConfig": {"defaults": {"unit": "short"}, "overrides": []}
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "fp (falsos positivos potenciales)",
+      "datasource": {"type": "prometheus", "uid": "${DS_SANDBOX}"},
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 16},
+      "targets": [
+        {"refId": "A", "datasource": {"type": "prometheus", "uid": "${DS_SANDBOX}"}, "expr": "fp"}
+      ],
+      "fieldConfig": {"defaults": {"unit": "short"}, "overrides": []}
+    }
+  ],
+  "__inputs": [],
+  "__requires": [
+    {"type": "grafana", "id": "grafana", "name": "Grafana", "version": "10.0.0"},
+    {"type": "datasource", "id": "prometheus", "name": "Prometheus", "version": "1.0.0"}
+  ]
+}
