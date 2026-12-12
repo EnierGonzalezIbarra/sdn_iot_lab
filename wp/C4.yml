@@ -1,0 +1,25 @@
+id: C4
+titulo: Variantes de ataques
+agente: AG-ATK
+ola: 3
+depende_de: [C2]
+usa_mocks: []
+lee:
+  - attacks/attacks.py
+  - bench/tests/T12.py
+escribe:
+  # rutas reales de la implementación v0 (demo)
+  - attacks/attacks.py
+  - bench/tests/T12.py
+  # pendiente (ruta del plan, aún no implementada en el árbol v0)
+  - attacks/variants/   # pendiente
+  - comparación de tasas de alerta por variante   # pendiente
+no_toca: [wp/, contracts/, verify/, evidence/, evidence-demo/, runs/, reports/, Makefile, AGENTS.md]
+entregable: "v0: variantes 'reducida' y 'lenta' dentro de attacks/attacks.py y medición T12. Pendiente: directorio attacks/variants/."
+hecho_cuando:
+  - make verify WP=C4 termina en 0 (solo comprobación de fuente; no hardware)
+  - "En host dedicado: make bench T=T12 (medición; 10 repeticiones por condición)"
+  - "evidence/C4/ pendiente: no se afirma evidencia; la verificación en host sigue PENDIENTE"
+limites: {intentos_por_fallo: 5, horas_de_trabajo: 4}
+escala_a: ORQ
+nota: "Sin compuerta ejecutada. La comparación de alertas se mide en host. Sin evidencia generada."

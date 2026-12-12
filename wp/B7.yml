@@ -1,0 +1,32 @@
+id: B7
+titulo: Imagen del sensor y detección integrada
+agente: AG-SENSOR
+ola: 4
+depende_de: [B2, B5, B6, A8, A9, A11]
+usa_mocks: []
+lee:
+  - sensor/sensor.py
+  - sensor/Dockerfile
+  - infra/docker-compose.yml
+  - sensor/policy.py
+escribe:
+  # rutas reales de la implementación v0 (demo)
+  - sensor/sensor.py
+  - sensor/Dockerfile
+  - sensor/eve_feed.py
+  - sensor/correlate.py
+  - sensor/policy.py
+  - sensor/ofstats.py
+  # pendiente (ruta del plan, aún no implementada en el árbol v0)
+  - ids-sensor:<sha>   # pendiente
+  - docker-compose.dev.yml   # pendiente
+  - estabilidad de 1 h medida en T11   # pendiente
+no_toca: [wp/, contracts/, verify/, evidence/, evidence-demo/, runs/, reports/, Makefile, AGENTS.md]
+entregable: "v0: sensor.py integra EVE, correlación, política y detector de contadores sin privilegios. Pendiente: imagen con digest y medición de estabilidad."
+hecho_cuando:
+  - make verify WP=B7 termina en 0 (solo comprobación de fuente; no hardware)
+  - "En host dedicado: make bench T=T11 (medición; 10 repeticiones por condición)"
+  - "evidence/B7/ pendiente: no se afirma evidencia; la verificación en host sigue PENDIENTE"
+limites: {intentos_por_fallo: 5, horas_de_trabajo: 4}
+escala_a: ORQ
+nota: "G3 asumida, no ejecutada (no se afirma revisión del registro). La estabilidad de 1 h se mide en host. Sin evidencia generada."

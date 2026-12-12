@@ -1,0 +1,28 @@
+id: V1
+titulo: Auditoría de reproducibilidad
+agente: VER
+ola: 6
+depende_de: ["G4 (asumida, no ejecutada)"]
+usa_mocks: []
+lee:
+  - verify/X1.sh
+  - verify/X2.sh
+  - docs/runbook-demo.md
+  - bench/lib/check_prereg.py
+escribe:
+  # rutas reales de la implementación v0 (demo)
+  - verify/X1.sh
+  - verify/X2.sh
+  - verify/README.md
+  # pendiente (ruta del plan, aún no implementada en el árbol v0)
+  - reports/audit.md   # pendiente
+  - reejecución desde un clon limpio   # pendiente
+no_toca: [wp/, contracts/, evidence/, evidence-demo/, runs/, reports/, Makefile, AGENTS.md]
+entregable: "v0: compuertas de fuente y runbook de clon limpio. Pendiente: auditoría reports/audit.md y reejecución real con la misma semilla."
+hecho_cuando:
+  - make verify WP=V1 termina en 0 (solo comprobación de fuente; no hardware)
+  - "En host dedicado: make bench T=T00 (medición; 10 repeticiones por condición)"
+  - "evidence/V1/ pendiente: no se afirma evidencia; la verificación en host sigue PENDIENTE"
+limites: {intentos_por_fallo: 5, horas_de_trabajo: 4}
+escala_a: ORQ
+nota: "G4 asumida, no ejecutada. No se afirma que la auditoría se haya ejecutado. Sin evidencia generada."

@@ -1,0 +1,26 @@
+id: C8
+titulo: Escenarios S1-S6 y comparación
+agente: AG-EVAL
+ola: 5
+depende_de: ["G3 (asumida, no ejecutada)", C4, C7, A13, B8]
+usa_mocks: []
+lee:
+  - bench/tests/T13.py
+  - bench/plans/T13.yml
+  - bench/lib/harness.py
+escribe:
+  # rutas reales de la implementación v0 (demo)
+  - bench/tests/T13.py
+  - bench/plans/T13.yml
+  # pendiente (ruta del plan, aún no implementada en el árbol v0)
+  - notebooks/S1..S6   # pendiente
+  - reports/comparacion.md   # pendiente
+no_toca: [wp/, contracts/, verify/, evidence/, evidence-demo/, runs/, reports/, Makefile, AGENTS.md]
+entregable: "v0: planes y pruebas T13 con los escenarios del catálogo. Pendiente: cuadernos S1..S6 e informe de comparación."
+hecho_cuando:
+  - make verify WP=C8 termina en 0 (solo comprobación de fuente; no hardware)
+  - "En host dedicado: make bench T=T13 (medición; 10 repeticiones por condición)"
+  - "evidence/C8/ pendiente: no se afirma evidencia; la verificación en host sigue PENDIENTE"
+limites: {intentos_por_fallo: 5, horas_de_trabajo: 4}
+escala_a: ORQ
+nota: "G3 asumida, no ejecutada. Las 10 repeticiones por escenario requieren host. Sin evidencia generada."

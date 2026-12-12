@@ -1,0 +1,25 @@
+id: A13
+titulo: Observabilidad y tablero
+agente: AG-OBS
+ola: 3
+depende_de: [A6]
+usa_mocks: []
+lee:
+  - sensor/sensor.py
+  - bench/tests/T15.py
+escribe:
+  # rutas reales de la implementación v0 (demo)
+  - sensor/sensor.py
+  - bench/tests/T15.py
+  # pendiente (ruta del plan, aún no implementada en el árbol v0)
+  - infra/observability/   # pendiente
+  - tablero de Grafana   # pendiente
+no_toca: [wp/, contracts/, verify/, evidence/, evidence-demo/, runs/, reports/, Makefile, AGENTS.md]
+entregable: "v0: métricas :9100/metrics servidas por sensor/sensor.py y muestreo en T15. Pendiente: infra/observability/ y paneles."
+hecho_cuando:
+  - make verify WP=A13 termina en 0 (solo comprobación de fuente; no hardware)
+  - "En host dedicado: make bench T=T15 (medición; 10 repeticiones por condición)"
+  - "evidence/A13/ pendiente: no se afirma evidencia; la verificación en host sigue PENDIENTE"
+limites: {intentos_por_fallo: 5, horas_de_trabajo: 4}
+escala_a: ORQ
+nota: "Sin compuerta ejecutada. Los paneles con exportador falso y con sensor real requieren host. Sin evidencia generada."

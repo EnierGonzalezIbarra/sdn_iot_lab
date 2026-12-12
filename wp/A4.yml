@@ -1,0 +1,29 @@
+id: A4
+titulo: Controlador base con microsegmentación por inventario
+agente: AG-CTL
+ola: 2
+depende_de: [A2, "G1 (asumida, no ejecutada)"]
+usa_mocks: []
+lee:
+  - contracts/devices.yml
+  - contracts/devices.json
+  - infra/lab.sh
+  - controller/controller.py
+escribe:
+  # rutas reales de la implementación v0 (demo)
+  - controller/controller.py
+  - controller/run.py
+  - controller/Dockerfile
+  # pendiente (ruta del plan, aún no implementada en el árbol v0)
+  - controller/app/base.py   # pendiente
+  - pruebas del plano de control separadas   # pendiente
+no_toca: [wp/, contracts/, verify/, evidence/, evidence-demo/, runs/, reports/, Makefile, AGENTS.md]
+entregable: "v0: reenvío, microsegmentación device→device, ARP suplantado descartado y registro de eventos en controller/controller.py. Pendiente: desdoblar en controller/app/base.py."
+hecho_cuando:
+  - make verify WP=A4 termina en 0 (solo comprobación de fuente; no hardware)
+  - "En host dedicado: make bench T=T02 (medición; 10 repeticiones por condición)"
+  - "En host dedicado: make bench T=T03 (medición; 10 repeticiones por condición)"
+  - "evidence/A4/ pendiente: no se afirma evidencia; la verificación en host sigue PENDIENTE"
+limites: {intentos_por_fallo: 5, horas_de_trabajo: 4}
+escala_a: ORQ
+nota: "G1 asumida, no ejecutada. FakeController se declara pendiente como módulo; la verificación de T02 requiere host. Sin evidencia generada."

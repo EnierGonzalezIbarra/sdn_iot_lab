@@ -1,0 +1,27 @@
+id: B5
+titulo: Inferencia y latencia
+agente: AG-ML
+ola: 4
+depende_de: [B4]
+usa_mocks: []
+lee:
+  - ml/inference.py
+  - models/v0/seed01.npz
+  - bench/tests/T10.py
+escribe:
+  # rutas reales de la implementación v0 (demo)
+  - ml/inference.py
+  - bench/tests/T10.py
+  # pendiente (ruta del plan, aún no implementada en el árbol v0)
+  - sensor/src/inference.py   # pendiente
+  - reports/latency.md   # pendiente
+  - cuaderno con coincidencia 1e-6   # pendiente
+no_toca: [wp/, contracts/, verify/, evidence/, evidence-demo/, runs/, reports/, Makefile, AGENTS.md]
+entregable: "v0: ml/inference.py carga modelos .npz y predice/probabilidades con softmax numpy. Pendiente: módulo del sensor e informe de latencia."
+hecho_cuando:
+  - make verify WP=B5 termina en 0 (solo comprobación de fuente; no hardware)
+  - "En host dedicado: make bench T=T10 (medición; 10 repeticiones por condición)"
+  - "evidence/B5/ pendiente: no se afirma evidencia; la verificación en host sigue PENDIENTE"
+limites: {intentos_por_fallo: 5, horas_de_trabajo: 4}
+escala_a: ORQ
+nota: "Sin compuerta ejecutada. La latencia p95 se mide en host. Sin evidencia generada."

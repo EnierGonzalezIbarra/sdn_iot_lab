@@ -1,0 +1,29 @@
+id: A1
+titulo: Host, comprobación previa y versiones
+agente: AG-NET
+ola: 1
+depende_de: []
+usa_mocks: []
+lee:
+  - AGENTS.md
+  - infra/host-check.sh
+  - docs/runbook.md
+escribe:
+  # rutas reales de la implementación v0 (demo)
+  - infra/host-check.sh
+  - infra/lab.sh
+  - infra/gen_devices.py
+  # pendiente (ruta del plan, aún no implementada en el árbol v0)
+  - infra/README-host.md   # pendiente
+  - versions.lock   # pendiente
+  - comprobación de KVM   # pendiente
+no_toca: [wp/, contracts/, verify/, evidence/, evidence-demo/, runs/, reports/, Makefile, AGENTS.md]
+entregable: "v0: infra/host-check.sh comprueba las herramientas del anfitrión. Pendiente: README-host, versions.lock con digest y comprobación de KVM."
+hecho_cuando:
+  - make verify WP=A1 termina en 0 (solo comprobación de fuente; no hardware)
+  - "En host dedicado: make bench T=T00 (medición; 10 repeticiones por condición)"
+  - "En host dedicado: make bench T=T01 (medición; 10 repeticiones por condición)"
+  - "evidence/A1/ pendiente: no se afirma evidencia; la verificación en host sigue PENDIENTE"
+limites: {intentos_por_fallo: 5, horas_de_trabajo: 4}
+escala_a: ORQ
+nota: "G0 asumida, no ejecutada. host-check no se ejecuta aquí: requiere Docker, OVS y herramientas de red. Sin evidencia generada."

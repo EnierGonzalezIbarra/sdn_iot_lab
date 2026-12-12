@@ -1,0 +1,25 @@
+id: A10
+titulo: Estadísticas OpenFlow del controlador
+agente: AG-CTL
+ola: 3
+depende_de: [A4]
+usa_mocks: []
+lee:
+  - controller/controller.py
+  - bench/tests/T08.py
+escribe:
+  # rutas reales de la implementación v0 (demo)
+  - controller/controller.py
+  - bench/tests/T08.py
+  # pendiente (ruta del plan, aún no implementada en el árbol v0)
+  - controller/app/stats.py   # pendiente
+  - informe de coste a 1, 5 y 10 s   # pendiente
+no_toca: [wp/, contracts/, verify/, evidence/, evidence-demo/, runs/, reports/, Makefile, AGENTS.md]
+entregable: "v0: multipart port_stats y REST de estadísticas en controller/controller.py; prueba T08. Pendiente: stats.py e informe de coste."
+hecho_cuando:
+  - make verify WP=A10 termina en 0 (solo comprobación de fuente; no hardware)
+  - "En host dedicado: make bench T=T08 (medición; 10 repeticiones por condición)"
+  - "evidence/A10/ pendiente: no se afirma evidencia; la verificación en host sigue PENDIENTE"
+limites: {intentos_por_fallo: 5, horas_de_trabajo: 4}
+escala_a: ORQ
+nota: "Sin compuerta ejecutada. La comparación con dump-ports requiere host. Sin evidencia generada."

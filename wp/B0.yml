@@ -1,0 +1,29 @@
+id: B0
+titulo: Entorno de datos y datasets congelados
+agente: AG-ML
+ola: 1
+depende_de: [W0.2]
+usa_mocks: []
+lee:
+  - data/gen_pcap.py
+  - data/lab_v0.pcap.sha256
+  - AGENTS.md
+escribe:
+  # rutas reales de la implementación v0 (demo)
+  - data/gen_pcap.py
+  - data/lab_v0.pcap
+  - data/lab_v0.pcap.sha256
+  - ml/train.py
+  # pendiente (ruta del plan, aún no implementada en el árbol v0)
+  - data/README.md   # pendiente
+  - CICIoT2023 e IoT-23 descargados y congelados   # pendiente
+  - make ml-env   # pendiente
+no_toca: [wp/, contracts/, verify/, evidence/, evidence-demo/, runs/, reports/, Makefile, AGENTS.md]
+entregable: "v0: PCAP sintético data/lab_v0.pcap con SHA-256 y generador reproducible. Pendiente: datasets reales tras G0 y data/README.md."
+hecho_cuando:
+  - make verify WP=B0 termina en 0 (solo comprobación de fuente; no hardware)
+  - "En host dedicado: make bench T=T00 (medición; 10 repeticiones por condición)"
+  - "evidence/B0/ pendiente: no se afirma evidencia; la verificación en host sigue PENDIENTE"
+limites: {intentos_por_fallo: 5, horas_de_trabajo: 4}
+escala_a: ORQ
+nota: "G0 asumida, no ejecutada (licencias de CICIoT2023/IoT-23 no confirmadas aquí). No se descarga nada. Sin evidencia generada."

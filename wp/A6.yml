@@ -1,0 +1,28 @@
+id: A6
+titulo: Suricata sobre espejo y reglas con hash
+agente: AG-DET
+ola: 3
+depende_de: [A3, A7]
+usa_mocks: []
+lee:
+  - sensor/rules/local.rules
+  - infra/lab.sh
+  - infra/docker-compose.yml
+escribe:
+  # rutas reales de la implementación v0 (demo)
+  - sensor/rules/local.rules
+  - sensor/Dockerfile
+  - infra/docker-compose.yml
+  - infra/lab.sh
+  # pendiente (ruta del plan, aún no implementada en el árbol v0)
+  - infra/suricata/   # pendiente
+  - reglas congeladas por hash verificadas en host   # pendiente
+no_toca: [wp/, contracts/, verify/, evidence/, evidence-demo/, runs/, reports/, Makefile, AGENTS.md]
+entregable: "v0: reglas locales con SID 1000001..1000004, perfil ids en compose y puerto mirhost. Pendiente: infra/suricata/ y medición de pérdida."
+hecho_cuando:
+  - make verify WP=A6 termina en 0 (solo comprobación de fuente; no hardware)
+  - "En host dedicado: make bench T=T05 (medición; 10 repeticiones por condición)"
+  - "evidence/A6/ pendiente: no se afirma evidencia; la verificación en host sigue PENDIENTE"
+limites: {intentos_por_fallo: 5, horas_de_trabajo: 4}
+escala_a: ORQ
+nota: "Sin compuerta ejecutada. El espejo y las alertas requieren host dedicado. Sin evidencia generada."

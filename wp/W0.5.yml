@@ -1,0 +1,32 @@
+id: W0.5
+titulo: Arnés de medición, planes pre-registrados y catálogo
+agente: VER
+ola: 0
+depende_de: [W0.2]
+usa_mocks: []
+lee:
+  - plan.md
+  - bench/plans/T02.yml
+  - AGENTS.md
+escribe:
+  # rutas reales de la implementación v0 (demo)
+  - bench/lib/harness.py
+  - bench/lib/check_prereg.py
+  - bench/lib/check_evidence.py
+  - bench/plans/T00.yml
+  - bench/tests/T00.py
+  - bench/k6/T04_http.js
+  - bench/k6/T07_api.js
+  - bench/demo_profile.json
+  - bench/run_all_demo.sh
+  # pendiente (ruta del plan, aún no implementada en el árbol v0)
+  - PUBLISH=1 ejecutado contra componentes reales en host   # pendiente
+no_toca: [wp/, contracts/, evidence/, evidence-demo/, runs/, reports/, Makefile, AGENTS.md]
+entregable: "v0: arnés con 10 repeticiones, semilla 20261120, warmup marcado, fallos conservados, CSV largo, check-prereg y check-evidence. Pendiente: corridas publicables sin --demo."
+hecho_cuando:
+  - make verify WP=W0.5 termina en 0 (solo comprobación de fuente; no hardware)
+  - "En host dedicado: make bench T=T00 (medición; 10 repeticiones por condición)"
+  - "evidence/W0.5/ pendiente: no se afirma evidencia; la verificación en host sigue PENDIENTE"
+limites: {intentos_por_fallo: 5, horas_de_trabajo: 4}
+escala_a: ORQ
+nota: "G0 asumida, no ejecutada. check-prereg puede fallar sobre evidence-demo historic por cambios de rutas (ver CHANGES/01.md). Sin evidencia publicable generada."

@@ -1,0 +1,27 @@
+id: B4
+titulo: Entrenamiento con división por captura
+agente: AG-ML
+ola: 3
+depende_de: [B1]
+usa_mocks: []
+lee:
+  - ml/train.py
+  - data/lab_v0/dataset.csv
+  - bench/tests/T10.py
+escribe:
+  # rutas reales de la implementación v0 (demo)
+  - ml/train.py
+  - models/v0/
+  - data/lab_v0/dataset.csv
+  # pendiente (ruta del plan, aún no implementada en el árbol v0)
+  - notebooks/01_train.ipynb   # pendiente
+  - preprocess.py separado   # pendiente
+no_toca: [wp/, contracts/, verify/, evidence/, evidence-demo/, runs/, reports/, Makefile, AGENTS.md]
+entregable: "v0: ml/train.py entrena 10 semillas guardadas en models/v0/*.npz con división por captura. Pendiente: cuaderno y preprocess.py."
+hecho_cuando:
+  - make verify WP=B4 termina en 0 (solo comprobación de fuente; no hardware)
+  - "En host dedicado: make bench T=T10 (medición; 10 repeticiones por condición)"
+  - "evidence/B4/ pendiente: no se afirma evidencia; la verificación en host sigue PENDIENTE"
+limites: {intentos_por_fallo: 5, horas_de_trabajo: 4}
+escala_a: ORQ
+nota: "Sin compuerta ejecutada. Las métricas reales salen de T10 en host. Sin evidencia generada."

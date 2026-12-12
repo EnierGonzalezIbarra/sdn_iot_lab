@@ -1,0 +1,28 @@
+id: A9
+titulo: API de mitigación del controlador
+agente: AG-CTL
+ola: 3
+depende_de: [A4]
+usa_mocks: [FakeController]
+lee:
+  - controller/controller.py
+  - bench/k6/T07_api.js
+  - contracts/devices.yml
+escribe:
+  # rutas reales de la implementación v0 (demo)
+  - controller/controller.py
+  - controller/run.py
+  - bench/k6/T07_api.js
+  # pendiente (ruta del plan, aún no implementada en el árbol v0)
+  - controller/app/mitigation.py   # pendiente
+  - contracts/openapi-controller.yaml   # pendiente
+  - FakeController como módulo   # pendiente
+no_toca: [wp/, contracts/, verify/, evidence/, evidence-demo/, runs/, reports/, Makefile, AGENTS.md]
+entregable: "v0: REST /mitigar con cuarentena, tasa, redirección, bloqueo y restablecer en controller/controller.py. Pendiente: módulo mitigation.py, OpenAPI y FakeController."
+hecho_cuando:
+  - make verify WP=A9 termina en 0 (solo comprobación de fuente; no hardware)
+  - "En host dedicado: make bench T=T07 (medición; 10 repeticiones por condición)"
+  - "evidence/A9/ pendiente: no se afirma evidencia; la verificación en host sigue PENDIENTE"
+limites: {intentos_por_fallo: 5, horas_de_trabajo: 4}
+escala_a: ORQ
+nota: "G3 asumida, no ejecutada (no se afirma revisión del registro). FakeController documentado como pendiente. Sin evidencia generada."

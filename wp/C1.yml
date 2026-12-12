@@ -1,0 +1,25 @@
+id: C1
+titulo: Perfiles de tráfico de dispositivos
+agente: AG-DEV
+ola: 2
+depende_de: [C0]
+usa_mocks: []
+lee:
+  - devices/device.py
+  - contracts/devices.yml
+  - bench/tests/T12.py
+escribe:
+  # rutas reales de la implementación v0 (demo)
+  - devices/device.py
+  - bench/tests/T12.py
+  # pendiente (ruta del plan, aún no implementada en el árbol v0)
+  - estabilidad de 1 h con 20 dispositivos medida en T12   # pendiente
+no_toca: [wp/, contracts/, verify/, evidence/, evidence-demo/, runs/, reports/, Makefile, AGENTS.md]
+entregable: "v0: periodos por tipo en devices/device.py según devices.yml y medición T12. Pendiente: ventana de estabilidad de 1 h."
+hecho_cuando:
+  - make verify WP=C1 termina en 0 (solo comprobación de fuente; no hardware)
+  - "En host dedicado: make bench T=T12 (medición; 10 repeticiones por condición)"
+  - "evidence/C1/ pendiente: no se afirma evidencia; la verificación en host sigue PENDIENTE"
+limites: {intentos_por_fallo: 5, horas_de_trabajo: 4}
+escala_a: ORQ
+nota: "Sin compuerta ejecutada. Los errores <1 % y el periodo dentro del 5 % se miden en host. Sin evidencia generada."

@@ -1,0 +1,28 @@
+id: A3
+titulo: Topología, lab-up y lab-down
+agente: AG-NET
+ola: 2
+depende_de: [A2, "G1 (asumida, no ejecutada)"]
+usa_mocks: []
+lee:
+  - infra/lab.sh
+  - contracts/devices.yml
+  - infra/gen_devices.py
+escribe:
+  # rutas reales de la implementación v0 (demo)
+  - infra/lab.sh
+  - infra/gen_devices.py
+  - infra/docker-compose.yml
+  # pendiente (ruta del plan, aún no implementada en el árbol v0)
+  - infra/topology.yml   # pendiente
+  - make lab-up / make lab-down (el Makefile usa lab-up/lab-down sobre infra/lab.sh)   # pendiente
+  - restos=0 confirmados en corrida completa   # pendiente
+no_toca: [wp/, contracts/, verify/, evidence/, evidence-demo/, runs/, reports/, Makefile, AGENTS.md]
+entregable: "v0: infra/lab.sh levanta y baja puentes, namespaces y veth; down() elimina mirhost. Pendiente: topology.yml y medición definitiva de restos=0."
+hecho_cuando:
+  - make verify WP=A3 termina en 0 (solo comprobación de fuente; no hardware)
+  - "En host dedicado: make bench T=T01 (medición; 10 repeticiones por condición)"
+  - "evidence/A3/ pendiente: no se afirma evidencia; la verificación en host sigue PENDIENTE"
+limites: {intentos_por_fallo: 5, horas_de_trabajo: 4}
+escala_a: ORQ
+nota: "G1 asumida, no ejecutada. No se ejecuta sudo infra/lab.sh aquí. Sin evidencia generada."

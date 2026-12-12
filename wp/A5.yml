@@ -1,0 +1,30 @@
+id: A5
+titulo: Servicios IoT: MQTT, TLS, DNS, HTTP y honeypot
+agente: AG-SVC
+ola: 2
+depende_de: [W0.2]
+usa_mocks: []
+lee:
+  - infra/docker-compose.yml
+  - contracts/devices.yml
+escribe:
+  # rutas reales de la implementación v0 (demo)
+  - infra/docker-compose.yml
+  - services/mosquitto.conf
+  - services/gen_certs.sh
+  - services/certs/server.crt
+  - services/www/download.bin
+  # pendiente (ruta del plan, aún no implementada en el árbol v0)
+  - infra/services/*   # pendiente
+  - make services-check   # pendiente
+  - servicio DNS y NTP independientes   # pendiente
+no_toca: [wp/, contracts/, verify/, evidence/, evidence-demo/, runs/, reports/, Makefile, AGENTS.md]
+entregable: "v0: mosquitto con TLS, HTTP y certificados de prueba montados por infra/docker-compose.yml. Pendiente: infra/services/ y services-check."
+hecho_cuando:
+  - make verify WP=A5 termina en 0 (solo comprobación de fuente; no hardware)
+  - "En host dedicado: make bench T=T03 (medición; 10 repeticiones por condición)"
+  - "En host dedicado: make bench T=T04 (medición; 10 repeticiones por condición)"
+  - "evidence/A5/ pendiente: no se afirma evidencia; la verificación en host sigue PENDIENTE"
+limites: {intentos_por_fallo: 5, horas_de_trabajo: 4}
+escala_a: ORQ
+nota: "Sin compuerta aplicable marcada como ejecutada. Los servicios no se arrancan aquí. Sin evidencia generada."

@@ -1,0 +1,28 @@
+id: W0.3
+titulo: Simuladores y comprobación de reloj
+agente: ORQ
+ola: 0
+depende_de: [W0.2]
+usa_mocks: []
+lee:
+  - contracts/devices.yml
+  - contracts/devices.json
+  - plan.md
+escribe:
+  # rutas reales de la implementación v0 (demo)
+  - tools/clock_check.sh
+  - data/lab_v0.pcap
+  - data/lab_v0.pcap.sha256
+  - sensor/eve_feed.py
+  # pendiente (ruta del plan, aún no implementada en el árbol v0)
+  - FakeController   # pendiente
+  - muestras sintéticas de EVE y estadísticas OpenFlow separadas   # pendiente
+no_toca: [verify/, evidence/, evidence-demo/, runs/, reports/, Makefile, AGENTS.md]
+entregable: "v0: PCAP sintético congelado con SHA-256, lector EVE y tools/clock_check.sh. Pendiente: FakeController como módulo independiente."
+hecho_cuando:
+  - make verify WP=W0.3 termina en 0 (solo comprobación de fuente; no hardware)
+  - "En host dedicado: make bench T=T00 (medición; 10 repeticiones por condición)"
+  - "evidence/W0.3/ pendiente: no se afirma evidencia; la verificación en host sigue PENDIENTE"
+limites: {intentos_por_fallo: 5, horas_de_trabajo: 4}
+escala_a: ORQ
+nota: "G0 asumida, no ejecutada. FakeController se declara pendiente: no se afirma que exista. Sin evidencia generada."

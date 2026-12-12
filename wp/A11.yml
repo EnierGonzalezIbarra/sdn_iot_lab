@@ -1,0 +1,25 @@
+id: A11
+titulo: Política de respuesta M0-M3
+agente: AG-POL
+ola: 1
+depende_de: [W0.3]
+usa_mocks: []
+lee:
+  - sensor/policy.py
+  - contracts/devices.yml
+escribe:
+  # rutas reales de la implementación v0 (demo)
+  - sensor/policy.py
+  # pendiente (ruta del plan, aún no implementada en el árbol v0)
+  - sensor/src/policy.py   # pendiente
+  - pruebas por tabla con cobertura ≥90 %   # pendiente
+no_toca: [wp/, contracts/, verify/, evidence/, evidence-demo/, runs/, reports/, Makefile, AGENTS.md]
+entregable: "v0: sensor/policy.py traduce eventos a decisiones M0..M3 y rechaza objetivos fuera de 10.20.*; propiedad comprobada por verify/A11.sh."
+hecho_cuando:
+  - make verify WP=A11 termina en 0 (solo comprobación de fuente; no hardware)
+  - "En host dedicado: make bench T=T00 (medición; 10 repeticiones por condición)"
+  - "En host dedicado: make bench T=T11 (medición; 10 repeticiones por condición)"
+  - "evidence/A11/ pendiente: no se afirma evidencia; la verificación en host sigue PENDIENTE"
+limites: {intentos_por_fallo: 5, horas_de_trabajo: 4}
+escala_a: ORQ
+nota: "Sin compuerta ejecutada. La cobertura y el efecto real de las decisiones se miden en host. Sin evidencia generada."

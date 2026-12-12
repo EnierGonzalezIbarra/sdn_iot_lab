@@ -1,0 +1,26 @@
+id: B9
+titulo: Experimento de día cero
+agente: AG-ML
+ola: 4
+depende_de: [B4]
+usa_mocks: []
+lee:
+  - ml/train.py
+  - ml/inference.py
+  - bench/tests/T10.py
+escribe:
+  # rutas reales de la implementación v0 (demo)
+  - ml/train.py
+  - ml/inference.py
+  # pendiente (ruta del plan, aún no implementada en el árbol v0)
+  - notebooks/E3_dia_cero.ipynb   # pendiente
+  - FPR informado junto al recall   # pendiente
+no_toca: [wp/, contracts/, verify/, evidence/, evidence-demo/, runs/, reports/, Makefile, AGENTS.md]
+entregable: "v0: modelo softmax y datos congelados que permiten el experimento. Pendiente: cuaderno E3 y sus cifras."
+hecho_cuando:
+  - make verify WP=B9 termina en 0 (solo comprobación de fuente; no hardware)
+  - "En host dedicado: make bench T=T10 (medición; 10 repeticiones por condición)"
+  - "evidence/B9/ pendiente: no se afirma evidencia; la verificación en host sigue PENDIENTE"
+limites: {intentos_por_fallo: 5, horas_de_trabajo: 4}
+escala_a: ORQ
+nota: "Sin compuerta ejecutada. Ninguna cifra de día cero se afirma sin cuaderno ejecutado. Sin evidencia generada."

@@ -1,0 +1,26 @@
+id: B2
+titulo: Captura y mapeo de características
+agente: AG-SENSOR
+ola: 1
+depende_de: [W0.2]
+usa_mocks: []
+lee:
+  - data/features.py
+  - bench/tests/T09.py
+escribe:
+  # rutas reales de la implementación v0 (demo)
+  - data/features.py
+  - data/features_ext.csv
+  - data/features_ref.csv
+  # pendiente (ruta del plan, aún no implementada en el árbol v0)
+  - sensor/src/capture.py   # pendiente
+  - docs/feature-mapping.md   # pendiente
+no_toca: [wp/, contracts/, verify/, evidence/, evidence-demo/, runs/, reports/, Makefile, AGENTS.md]
+entregable: "v0: data/features.py produce los CSV de características extensión y referencia. Pendiente: sensor/src/capture.py y mapeo documentado."
+hecho_cuando:
+  - make verify WP=B2 termina en 0 (solo comprobación de fuente; no hardware)
+  - "En host dedicado: make bench T=T00 (medición; 10 repeticiones por condición)"
+  - "evidence/B2/ pendiente: no se afirma evidencia; la verificación en host sigue PENDIENTE"
+limites: {intentos_por_fallo: 5, horas_de_trabajo: 4}
+escala_a: ORQ
+nota: "Sin compuerta ejecutada. Las pruebas por campo con scapy requieren host. Sin evidencia generada."

@@ -1,0 +1,26 @@
+id: C2
+titulo: Catálogo de ataques y guarda de seguridad
+agente: AG-ATK
+ola: 2
+depende_de: [C0]
+usa_mocks: []
+lee:
+  - attacks/attacks.py
+  - attacks/run.py
+  - contracts/devices.yml
+escribe:
+  # rutas reales de la implementación v0 (demo)
+  - attacks/attacks.py
+  - attacks/run.py
+  # pendiente (ruta del plan, aún no implementada en el árbol v0)
+  - attacks/catalog.md   # pendiente
+  - ficha por ataque y variante   # pendiente
+no_toca: [wp/, contracts/, verify/, evidence/, evidence-demo/, runs/, reports/, Makefile, AGENTS.md]
+entregable: "v0: catálogo escaneo/mqtt_flood/slowloris y guarda en attacks/run.py con rango 10.20.0.0/24 y tasa ≤5000 pps; verify/C2.sh comprueba la guarda."
+hecho_cuando:
+  - make verify WP=C2 termina en 0 (solo comprobación de fuente; no hardware)
+  - "En host dedicado: make bench T=T12 (medición; 10 repeticiones por condición)"
+  - "evidence/C2/ pendiente: no se afirma evidencia; la verificación en host sigue PENDIENTE"
+limites: {intentos_por_fallo: 5, horas_de_trabajo: 4}
+escala_a: ORQ
+nota: "G1 asumida, no ejecutada (revisión de la guarda no realizada aquí). G2 asumida, no ejecutada: malware real permanece desactivado. Sin evidencia generada."

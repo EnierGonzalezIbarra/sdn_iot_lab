@@ -1,0 +1,27 @@
+id: C3
+titulo: Replay de malware de IoT-23
+agente: AG-ATK
+ola: 2
+depende_de: [C0]
+usa_mocks: []
+lee:
+  - data/lab_v0.pcap
+  - attacks/attacks.py
+  - reports/pending-external-machine.md
+escribe:
+  # rutas reales de la implementación v0 (demo)
+  - data/lab_v0.pcap
+  - attacks/attacks.py
+  # pendiente (ruta del plan, aún no implementada en el árbol v0)
+  - attacks/malware/replay.py   # pendiente
+  - diferencia <1 % frente al PCAP original   # pendiente
+  - approvals/malware.yml firmado   # pendiente
+no_toca: [wp/, contracts/, verify/, evidence/, evidence-demo/, runs/, reports/, Makefile, AGENTS.md]
+entregable: "v0: PCAP sintético congelado para replay del catálogo. Pendiente: replay de una familia IoT-23 y aprobación firmada de G2."
+hecho_cuando:
+  - make verify WP=C3 termina en 0 (solo comprobación de fuente; no hardware)
+  - "En host dedicado: make bench T=T12 (medición; 10 repeticiones por condición)"
+  - "evidence/C3/ pendiente: no se afirma evidencia; la verificación en host sigue PENDIENTE"
+limites: {intentos_por_fallo: 5, horas_de_trabajo: 4}
+escala_a: ORQ
+nota: "G2 asumida, no ejecutada y malware real rechazado por defecto: no se habilita ni se afirma replayreal. Sin evidencia generada."

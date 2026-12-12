@@ -1,0 +1,25 @@
+id: C9a
+titulo: Metodología y descripción del laboratorio
+agente: AG-DOC
+ola: 1
+depende_de: []
+usa_mocks: []
+lee:
+  - plan.md
+  - AGENTS.md
+  - docs/runbook.md
+escribe:
+  # rutas reales de la implementación v0 (demo)
+  - docs/runbook.md
+  - docs/runbook-demo.md
+  # pendiente (ruta del plan, aún no implementada en el árbol v0)
+  - paper/ (borrador de metodología y paper/refs.bib)   # pendiente
+no_toca: [wp/, contracts/, verify/, evidence/, evidence-demo/, runs/, reports/, Makefile, AGENTS.md]
+entregable: "v0: descripción del laboratorio y reproducción en docs/runbook*.md, sin cifras. Pendiente: borrador en paper/ con refs.bib."
+hecho_cuando:
+  - make verify WP=C9a termina en 0 (solo comprobación de fuente; no hardware)
+  - "En host dedicado: make bench T=T00 (medición; 10 repeticiones por condición)"
+  - "evidence/C9a/ pendiente: no se afirma evidencia; la verificación en host sigue PENDIENTE"
+limites: {intentos_por_fallo: 5, horas_de_trabajo: 4}
+escala_a: ORQ
+nota: "Sin compuerta ejecutada. Ninguna afirmación del artículo se da por verificada. Sin evidencia generada."

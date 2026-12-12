@@ -1,0 +1,27 @@
+id: W0.4
+titulo: Compuertas de verificación por tarea
+agente: VER
+ola: 0
+depende_de: [W0.2]
+usa_mocks: []
+lee:
+  - plan.md
+  - AGENTS.md
+  - verify/X1.sh
+  - verify/X2.sh
+escribe:
+  # rutas reales de la implementación v0 (demo)
+  - verify/*.sh
+  - verify/README.md
+  - wp/*.yml
+  # pendiente (ruta del plan, aún no implementada en el árbol v0)
+  - verificación en worktree limpio por tarea   # pendiente
+no_toca: [wp/, contracts/, evidence/, evidence-demo/, runs/, reports/, Makefile, AGENTS.md]
+entregable: "v0: verify/<id>.sh y wp/<id>.yml para las 46 tareas del plan, comprobaciones de fuente baratas y líneas [HOST-ONLY]. Pendiente: reejecución por VER en worktree limpio."
+hecho_cuando:
+  - make verify WP=W0.4 termina en 0 (solo comprobación de fuente; no hardware)
+  - "En host dedicado: make bench T=T00 (medición; 10 repeticiones por condición)"
+  - "evidence/W0.4/ pendiente: no se afirma evidencia; la verificación en host sigue PENDIENTE"
+limites: {intentos_por_fallo: 5, horas_de_trabajo: 4}
+escala_a: ORQ
+nota: "G0 asumida, no ejecutada. Una compuerta verde no implica tarea verificada ni evidencia completa. Sin evidencia generada."

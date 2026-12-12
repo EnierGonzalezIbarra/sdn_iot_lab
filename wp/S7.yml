@@ -1,0 +1,26 @@
+id: S7
+titulo: Informe del plano de control
+agente: AG-CTL
+ola: 5
+depende_de: [A12, "G3 (asumida, no ejecutada)"]
+usa_mocks: []
+lee:
+  - bench/tests/T14.py
+  - infra/lab.sh
+  - controller/controller.py
+escribe:
+  # rutas reales de la implementación v0 (demo)
+  - bench/tests/T14.py
+  - infra/lab.sh
+  # pendiente (ruta del plan, aún no implementada en el árbol v0)
+  - reports/controlplane.md   # pendiente
+  - 10 repeticiones de T14   # pendiente
+no_toca: [wp/, contracts/, verify/, evidence/, evidence-demo/, runs/, reports/, Makefile, AGENTS.md]
+entregable: "v0: T14 mide caída del controlador y persistencia con fail_mode=secure. Pendiente: informe reports/controlplane.md con cifras de host."
+hecho_cuando:
+  - make verify WP=S7 termina en 0 (solo comprobación de fuente; no hardware)
+  - "En host dedicado: make bench T=T14 (medición; 10 repeticiones por condición)"
+  - "evidence/S7/ pendiente: no se afirma evidencia; la verificación en host sigue PENDIENTE"
+limites: {intentos_por_fallo: 5, horas_de_trabajo: 4}
+escala_a: ORQ
+nota: "G3 asumida, no ejecutada. Las cifras del informe no existen en este entorno. Sin evidencia generada."

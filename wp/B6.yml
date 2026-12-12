@@ -1,0 +1,24 @@
+id: B6
+titulo: Métricas del sensor
+agente: AG-SENSOR
+ola: 2
+depende_de: [W0.2]
+usa_mocks: []
+lee:
+  - sensor/sensor.py
+  - bench/tests/T06.py
+escribe:
+  # rutas reales de la implementación v0 (demo)
+  - sensor/sensor.py
+  # pendiente (ruta del plan, aún no implementada en el árbol v0)
+  - sensor/src/metrics.py   # pendiente
+  - nombres de métrica acordados validados con esquema de decisión   # pendiente
+no_toca: [wp/, contracts/, verify/, evidence/, evidence-demo/, runs/, reports/, Makefile, AGENTS.md]
+entregable: "v0: sensor/sensor.py expone alertas/eventos/decisiones/errores/fp en 127.0.0.1:9100/metrics. Pendiente: módulo metrics.py separado."
+hecho_cuando:
+  - make verify WP=B6 termina en 0 (solo comprobación de fuente; no hardware)
+  - "En host dedicado: make bench T=T00 (medición; 10 repeticiones por condición)"
+  - "evidence/B6/ pendiente: no se afirma evidencia; la verificación en host sigue PENDIENTE"
+limites: {intentos_por_fallo: 5, horas_de_trabajo: 4}
+escala_a: ORQ
+nota: "Sin compuerta ejecutada. curl a :9100 requiere el sensor en marcha en host. Sin evidencia generada."

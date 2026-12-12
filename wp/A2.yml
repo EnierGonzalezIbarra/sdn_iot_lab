@@ -1,0 +1,29 @@
+id: A2
+titulo: Prueba previa SDN con OVS y controlador
+agente: AG-NET
+ola: 1
+depende_de: [A1]
+usa_mocks: []
+lee:
+  - infra/lab.sh
+  - infra/docker-compose.yml
+  - controller/run.py
+escribe:
+  # rutas reales de la implementación v0 (demo)
+  - infra/lab.sh
+  - infra/docker-compose.yml
+  - controller/run.py
+  - controller/controller.py
+  # pendiente (ruta del plan, aún no implementada en el árbol v0)
+  - infra/spike-sdn.md   # pendiente
+  - resultado del medidor y compatibilidad os-ken registrado   # pendiente
+no_toca: [wp/, contracts/, verify/, evidence/, evidence-demo/, runs/, reports/, Makefile, AGENTS.md]
+entregable: "v0: br0 OpenFlow13 con fail_mode=secure, espejo mirhost y controlador os-ken 5.0. Pendiente: spike-sdn.md y hechos externos verificados."
+hecho_cuando:
+  - make verify WP=A2 termina en 0 (solo comprobación de fuente; no hardware)
+  - "En host dedicado: make bench T=T01 (medición; 10 repeticiones por condición)"
+  - "En host dedicado: make bench T=T03 (medición; 10 repeticiones por condición)"
+  - "evidence/A2/ pendiente: no se afirma evidencia; la verificación en host sigue PENDIENTE"
+limites: {intentos_por_fallo: 5, horas_de_trabajo: 4}
+escala_a: ORQ
+nota: "G1 asumida, no ejecutada. Los hechos externos (meters, os-ken) no se comprueban en este entorno. Sin evidencia generada."

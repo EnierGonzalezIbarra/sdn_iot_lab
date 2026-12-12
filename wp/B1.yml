@@ -1,0 +1,28 @@
+id: B1
+titulo: Extracción y etiquetado de flujos
+agente: AG-ML
+ola: 2
+depende_de: [B0, B2]
+usa_mocks: []
+lee:
+  - data/features.py
+  - data/reference_tshark.py
+  - data/dataset.py
+escribe:
+  # rutas reales de la implementación v0 (demo)
+  - data/features.py
+  - data/reference_tshark.py
+  - data/lab_v0/dataset.csv
+  # pendiente (ruta del plan, aún no implementada en el árbol v0)
+  - data/pipeline/   # pendiente
+  - docs/labeling.md   # pendiente
+  - contraste de 50 flujos con tshark   # pendiente
+no_toca: [wp/, contracts/, verify/, evidence/, evidence-demo/, runs/, reports/, Makefile, AGENTS.md]
+entregable: "v0: extractor data/features.py, referencia tshark y CSV etiquetado. Pendiente: pipeline y documentación de etiquetado."
+hecho_cuando:
+  - make verify WP=B1 termina en 0 (solo comprobación de fuente; no hardware)
+  - "En host dedicado: make bench T=T09 (medición; 10 repeticiones por condición)"
+  - "evidence/B1/ pendiente: no se afirma evidencia; la verificación en host sigue PENDIENTE"
+limites: {intentos_por_fallo: 5, horas_de_trabajo: 4}
+escala_a: ORQ
+nota: "Sin compuerta ejecutada. El contraste con tshark requiere host. Sin evidencia generada."

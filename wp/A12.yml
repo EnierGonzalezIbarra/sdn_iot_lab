@@ -1,0 +1,26 @@
+id: A12
+titulo: Pruebas del plano de control
+agente: AG-CTL
+ola: 4
+depende_de: [A4, A9]
+usa_mocks: []
+lee:
+  - bench/tests/T14.py
+  - infra/lab.sh
+  - controller/controller.py
+escribe:
+  # rutas reales de la implementación v0 (demo)
+  - bench/tests/T14.py
+  - controller/controller.py
+  # pendiente (ruta del plan, aún no implementada en el árbol v0)
+  - tests/controlplane/   # pendiente
+  - make smoke-response   # pendiente
+no_toca: [wp/, contracts/, verify/, evidence/, evidence-demo/, runs/, reports/, Makefile, AGENTS.md]
+entregable: "v0: escenarios de caída del controlador en bench/tests/T14.py con fail_mode=secure. Pendiente: tests/controlplane/ y smoke-response."
+hecho_cuando:
+  - make verify WP=A12 termina en 0 (solo comprobación de fuente; no hardware)
+  - "En host dedicado: make bench T=T14 (medición; 10 repeticiones por condición)"
+  - "evidence/A12/ pendiente: no se afirma evidencia; la verificación en host sigue PENDIENTE"
+limites: {intentos_por_fallo: 5, horas_de_trabajo: 4}
+escala_a: ORQ
+nota: "G3 asumida, no ejecutada. Las 10 repeticiones de T14 requieren host. Sin evidencia generada."

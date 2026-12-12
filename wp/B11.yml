@@ -1,0 +1,27 @@
+id: B11
+titulo: Experimentos E1 y E2 sobre el dataset propio
+agente: AG-ML
+ola: 5
+depende_de: [C6, B4, B7]
+usa_mocks: []
+lee:
+  - ml/train.py
+  - data/dataset.py
+  - bench/tests/T13.py
+escribe:
+  # rutas reales de la implementación v0 (demo)
+  - ml/train.py
+  - data/dataset.py
+  - bench/tests/T13.py
+  # pendiente (ruta del plan, aún no implementada en el árbol v0)
+  - notebooks/E1_y_E2.ipynb   # pendiente
+  - FPR por hora sobre data/lab_v1   # pendiente
+no_toca: [wp/, contracts/, verify/, evidence/, evidence-demo/, runs/, reports/, Makefile, AGENTS.md]
+entregable: "v0: dataset v0 etiquetado por hash de 5-tupla y prueba T13. Pendiente: cuadernos E1/E2 y dataset propio de G2."
+hecho_cuando:
+  - make verify WP=B11 termina en 0 (solo comprobación de fuente; no hardware)
+  - "En host dedicado: make bench T=T13 (medición; 10 repeticiones por condición)"
+  - "evidence/B11/ pendiente: no se afirma evidencia; la verificación en host sigue PENDIENTE"
+limites: {intentos_por_fallo: 5, horas_de_trabajo: 4}
+escala_a: ORQ
+nota: "G2 asumida, no ejecutada (recolección del dataset propio no autorizada aquí). Sin evidencia generada."
