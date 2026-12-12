@@ -1,0 +1,57 @@
+prueba: T10
+titulo: "Entrenamiento con 10 semillas y latencia de inferencia por tamaño de lote"
+tareas: [B4, B5, B9]
+dueno_componente: [AG-ML, AG-SENSOR]
+agente_ejecutor: VER
+script: bench/tests/T10.py
+script_hash: null
+version: 1
+estado: propuesto
+congelado: {fecha: null, hash: null}
+
+hipotesis:
+  H1: "El macro-F1 del detector (división por captura) es ≥ 0,90 (mediana de 10 semillas)."
+  H2: "El recall por clase de ataque es ≥ 0,90 para cada clase."
+  H3: "El FPR es ≤ 0,10 (mediana) y se informa siempre junto al recall."
+  H4: "La latencia p95 de inferencia es ≤ 10 ms a lote 1, ≤ 50 ms a lote 100 y ≤ 200 ms a lote 1 000 (propuestos)."
+
+variables:
+  independientes:
+    - {nombre: tamaño_lote, unidad: flujos, niveles: [1, 100, 1000]}
+  controladas:
+    - "división por captura 70/15/15 entrenamiento/validación/prueba, FIJA entre semillas: solo cambia la inicialización y el orden de los datos"
+    - "entorno ML congelado (versions.lock); dataset congelado con su SHA-256"
+    - "1 000 inferencias por tamaño de lote con flujos preprocesados idénticos"
+  aleatorizacion: "la semilla de entrenamiento es la repetición (maestra 20261120 + k); las 3 medidas de latencia se barajan dentro de cada repetición"
+
+metricas:
+  - {nombre: macro_f1, unidad: adimensional, definicion: "macro-F1 en la partición de prueba"}
+  - {nombre: recall_clase, unidad: adimensional, definicion: "recall de cada clase (una fila por clase en el CSV)"}
+  - {nombre: fpr, unidad: adimensional, definicion: "falsos positivos / (falsos positivos + verdaderos negativos)"}
+  - {nombre: lat_p95, unidad: ms, definicion: "p95 de las 1 000 inferencias del lote"}
+
+protocolo:
+  estado_inicial: "sin laboratorio: entorno ML congelado"
+  repeticiones: 10
+  duracion_repeticion: "entrenamiento + evaluación + inferencia (sin límite de reloj; el tiempo medido se registra en commands.log)"
+
+criterio_aceptacion:
+  - "macro_f1: mediana ≥ 0,90 (propuesto, ajustable en G1 vía CHANGES)"
+  - "recall_clase: mediana ≥ 0,90 para cada clase de ataque"
+  - "fpr: mediana ≤ 0,10 y siempre reportado junto al recall (criterio de B9)"
+  - "lat_p95: mediana bajo los umbrales de H4"
+  - "la varianza entre semillas se informa: IC95 del macro-F1 es parte obligatoria del cuaderno E1"
+
+analisis_estadistico:
+  descriptivo: "mediana, IQR, media, desviación e IC95 bootstrap (10 000, semilla 20261120) por métrica y clase"
+  comparaciones: "para lat_p95: Friedman pareado entre tamaños de lote con post-hoc Wilcoxon y Holm; para el resto, descriptivo"
+  potencia_n10: "con n=10 la precisión del macro-F1 es su IC95; diferencias entre configuraciones menores a ≈1 σ se declaran no concluyentes"
+  faltantes: "una semilla que no converge se conserva con estado=fallo y se repite aparte; se exigen 10 válidas"
+
+salida_csv:
+  condicion: tamaño_lote (latencias) o clase (recall)
+  metricas_fila: [macro_f1, recall_clase, fpr, lat_p95]
+
+entorno: "env.json + versions.lock; hash del modelo resultante en manifest.sha256; PUBLISH=1 marca real=true"
+
+notas: "La división por captura fija aísla la varianza de entrenamiento de la varianza de datos; el contraste de E3 (B9) usa el modelo con mejor macro-F1 mediano, no el máximo."

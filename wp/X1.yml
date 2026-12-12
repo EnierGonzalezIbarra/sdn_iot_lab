@@ -1,0 +1,11 @@
+id: X1
+titulo: Tarjeta de juguete 1 (contratos)
+agente: VER
+ola: 0
+depende_de: []
+usa_mocks: []
+entregable: Contratos válidos y validador funcionando
+hecho_cuando:
+  - bash verify/X1.sh termina en 0
+limites: {intentos_por_fallo: 5, horas_de_trabajo: 1}
+escala_a: ORQ

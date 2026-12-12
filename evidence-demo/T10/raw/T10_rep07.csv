@@ -1,0 +1,12 @@
+repeticion,condicion,serie,clases,fpr,lat,macro_f1,seed,test,total,train
+7,entrenamiento,dataset,"['escaneo', 'mqtt_flood', 'normal', 'slowloris']",,,,,34,171,96
+7,entrenamiento,semilla,,0.0,"{""1"": 0.049, ""100"": 0.07, ""1000"": 0.204}",1.0,1,,,
+7,entrenamiento,semilla,,0.0,"{""1"": 0.058, ""100"": 0.047, ""1000"": 0.217}",1.0,2,,,
+7,entrenamiento,semilla,,0.0,"{""1"": 0.048, ""100"": 0.087, ""1000"": 0.265}",1.0,3,,,
+7,entrenamiento,semilla,,0.0,"{""1"": 0.026, ""100"": 0.071, ""1000"": 0.194}",1.0,4,,,
+7,entrenamiento,semilla,,0.0,"{""1"": 0.032, ""100"": 0.063, ""1000"": 0.183}",1.0,5,,,
+7,entrenamiento,semilla,,0.0,"{""1"": 0.06, ""100"": 0.051, ""1000"": 0.225}",1.0,6,,,
+7,entrenamiento,semilla,,0.0,"{""1"": 0.037, ""100"": 0.059, ""1000"": 0.161}",1.0,7,,,
+7,entrenamiento,semilla,,0.0,"{""1"": 0.05, ""100"": 0.061, ""1000"": 0.215}",1.0,8,,,
+7,entrenamiento,semilla,,0.0,"{""1"": 0.046, ""100"": 0.044, ""1000"": 0.162}",1.0,9,,,
+7,entrenamiento,semilla,,0.0,"{""1"": 0.037, ""100"": 0.073, ""1000"": 0.18}",1.0,10,,,

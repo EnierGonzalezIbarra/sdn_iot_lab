@@ -1,0 +1,50 @@
+prueba: T09
+titulo: "Fidelidad de características: K-S por campo entre el extractor y la referencia"
+tareas: [B1, B3]
+dueno_componente: [AG-ML, AG-SENSOR]
+agente_ejecutor: VER
+script: bench/tests/T09.py
+script_hash: null
+version: 1
+estado: propuesto
+congelado: {fecha: null, hash: null}
+
+hipotesis:
+  H1: "En los campos equivalentes declarados discriminantes, la distribución del extractor (B2/NFStream) y la de la referencia (tshark sobre el mismo PCAP) no difieren: IC95 de D < 0,1."
+
+variables:
+  independientes:
+    - {nombre: campo, niveles: "la lista de campos equivalentes discriminantes congelada en G0 desde docs/feature-mapping.md (propuesta: 10-20 campos)"}
+  controladas:
+    - "mismo PCAP congelado con hash para ambos extractores; misma ventana temporal"
+    - "referencia: extracción con tshark según docs/feature-mapping.md (verdad de campo por campo)"
+    - "remuestreo: 10 000 flujos con reemplazo, la misma semilla para ambos lados dentro de cada repetición"
+  aleatorizacion: "cada repetición es un remuestreo con semilla distinta (maestra 20261120 + repetición); los campos no se barajan porque no se comparan entre sí"
+
+metricas:
+  - {nombre: D_ks, unidad: adimensional, definicion: "estadístico D de Kolmogorov-Smirnov entre las muestras remuestreadas de ambos extractores"}
+  - {nombre: p_ks, unidad: adimensional, definicion: "p-valor del mismo contraste (se informa, no se usa como criterio)"}
+  - {nombre: n_flujos, unidad: conteo, definicion: "flujos válidos tras el filtro común de ambos extractores"}
+
+protocolo:
+  estado_inicial: "sin laboratorio: entorno ML congelado y PCAP congelado"
+  repeticiones: 10
+  duracion_repeticion: "extracción en memoria + K-S ≈ 2 min"
+
+criterio_aceptacion:
+  - "para cada campo discriminante equivalente: IC95 de D_ks < 0,1 (umbral del plan original, ajustable en G1 vía CHANGES)"
+  - "los campos que no lo cumplan quedan clasificados en reports/feature_validation.md como aproximados o descartados, con su D informado"
+
+analisis_estadistico:
+  descriptivo: "mediana, IQR y IC95 bootstrap de D_ks por campo a lo largo de las 10 repeticiones"
+  comparaciones: "ninguna entre campos: el contraste es extractor frente a referencia dentro de cada campo"
+  potencia_n10: "la precisión es el ancho del IC95 del D; con 10 000 flujos por remuestreo el IC es estrecho y el n=10 de repeticiones protege contra la varianza del remuestreo"
+  faltantes: "estado=fallo se conserva; se exigen 10 válidas por campo"
+
+salida_csv:
+  condicion: campo
+  metricas_fila: [D_ks, p_ks, n_flujos]
+
+entorno: "env.json + versions.lock; versions de NFStream y tshark fijadas; PUBLISH=1 marca real=true"
+
+notas: "Cierra el punto por verificar 'características reproducibles de CICIoT2023'; alimenta la clasificación de B3 (reproducido / aproximado / descartado)."

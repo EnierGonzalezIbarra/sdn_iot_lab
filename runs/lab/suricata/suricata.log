@@ -1,0 +1,96 @@
+[1 - Suricata-Main] 2026-11-21 22:18:42 Notice: suricata: This is Suricata version 8.0.8 RELEASE running in SYSTEM mode
+[1 - Suricata-Main] 2026-11-21 22:18:42 Info: cpu: CPUs/cores online: 4
+[1 - Suricata-Main] 2026-11-21 22:18:42 Info: suricata: Setting engine mode to IDS mode by default
+[1 - Suricata-Main] 2026-11-21 22:18:42 Info: exception-policy: master exception-policy set to: auto
+[1 - Suricata-Main] 2026-11-21 22:18:43 Info: conf: Running in live mode, activating unix socket
+[1 - Suricata-Main] 2026-11-21 22:18:43 Info: logopenfile: fast output device (regular) initialized: fast.log
+[1 - Suricata-Main] 2026-11-21 22:18:43 Info: logopenfile: eve-log output device (regular) initialized: eve.json
+[1 - Suricata-Main] 2026-11-21 22:18:43 Info: logopenfile: stats output device (regular) initialized: stats.log
+[1 - Suricata-Main] 2026-11-21 22:18:43 Error: detect-parse: protocol "arp" cannot be used in a signature.  Either detection for this protocol is not yet supported OR detection has been disabled for protocol through the yaml option app-layer.protocols.arp.detection-enabled
+[1 - Suricata-Main] 2026-11-21 22:18:43 Error: detect: error parsing signature "alert arp $EXTERNAL_NET any -> $HOME_NET any (msg:"ARP anómalo"; arp_spa:![10.20.0.0/24]; sid:1000004; rev:1;)" from file /etc/suricata/rules/local.rules at line 6
+[1 - Suricata-Main] 2026-11-21 22:18:43 Info: detect: 1 rule files processed. 3 rules successfully loaded, 1 rules failed, 0 rules skipped
+[1 - Suricata-Main] 2026-11-21 22:18:43 Info: threshold-config: Threshold config parsed: 0 rule(s) found
+[1 - Suricata-Main] 2026-11-21 22:18:43 Info: detect: 3 signatures processed. 0 are IP-only rules, 0 are inspecting packet payload, 0 inspect application layer, 0 are decoder event only
+[1 - Suricata-Main] 2026-11-21 22:18:43 Warning: detect: rule 1000002: SYN-only to port(s) 1883:1883 w/o direction specified, disabling for toclient direction
+[1 - Suricata-Main] 2026-11-21 22:18:43 Warning: detect: rule 1000003: SYN-only to port(s) 8080:8080 w/o direction specified, disabling for toclient direction
+[1 - Suricata-Main] 2026-11-21 22:18:43 Info: unix-manager: unix socket '/var/run/suricata/suricata-command.socket'
+[1 - Suricata-Main] 2026-11-21 22:18:43 Info: runmodes: mirhost: creating 4 threads
+[17 - W#01-mirhost] 2026-11-21 22:18:43 Info: ioctl: mirhost: MTU 1500
+[1 - Suricata-Main] 2026-11-21 22:18:43 Notice: threads: Threads created -> W: 4 FM: 1 FR: 1   Engine started.
+[1 - Suricata-Main] 2026-11-21 22:18:43 Notice: suricata: Signal Received.  Stopping engine.
+[1 - Suricata-Main] 2026-11-21 22:18:44 Info: suricata: time elapsed 1.043s
+[1 - Suricata-Main] 2026-11-21 22:18:45 Info: counters: Alerts: 0
+[16 - US] 2026-11-21 22:18:45 Info: unix-manager: unix socket '/var/run/suricata/suricata-command.socket' closed
+[1 - Suricata-Main] 2026-11-21 22:18:45 Notice: device: mirhost: packets: 38, drops: 4 (10.53%), invalid chksum: 0
+[1 - Suricata-Main] 2026-11-21 22:19:14 Notice: suricata: This is Suricata version 8.0.8 RELEASE running in SYSTEM mode
+[1 - Suricata-Main] 2026-11-21 22:19:14 Info: cpu: CPUs/cores online: 4
+[1 - Suricata-Main] 2026-11-21 22:19:14 Info: suricata: Setting engine mode to IDS mode by default
+[1 - Suricata-Main] 2026-11-21 22:19:14 Info: exception-policy: master exception-policy set to: auto
+[1 - Suricata-Main] 2026-11-21 22:19:14 Info: conf: Running in live mode, activating unix socket
+[1 - Suricata-Main] 2026-11-21 22:19:14 Info: logopenfile: fast output device (regular) initialized: fast.log
+[1 - Suricata-Main] 2026-11-21 22:19:14 Info: logopenfile: eve-log output device (regular) initialized: eve.json
+[1 - Suricata-Main] 2026-11-21 22:19:14 Info: logopenfile: stats output device (regular) initialized: stats.log
+[1 - Suricata-Main] 2026-11-21 22:19:14 Error: detect-parse: protocol "arp" cannot be used in a signature.  Either detection for this protocol is not yet supported OR detection has been disabled for protocol through the yaml option app-layer.protocols.arp.detection-enabled
+[1 - Suricata-Main] 2026-11-21 22:19:14 Error: detect: error parsing signature "alert arp $EXTERNAL_NET any -> $HOME_NET any (msg:"ARP anómalo"; arp_spa:![10.20.0.0/24]; sid:1000004; rev:1;)" from file /etc/suricata/rules/local.rules at line 6
+[1 - Suricata-Main] 2026-11-21 22:19:14 Info: detect: 1 rule files processed. 3 rules successfully loaded, 1 rules failed, 0 rules skipped
+[1 - Suricata-Main] 2026-11-21 22:19:14 Info: threshold-config: Threshold config parsed: 0 rule(s) found
+[1 - Suricata-Main] 2026-11-21 22:19:14 Info: detect: 3 signatures processed. 0 are IP-only rules, 0 are inspecting packet payload, 0 inspect application layer, 0 are decoder event only
+[1 - Suricata-Main] 2026-11-21 22:19:14 Warning: detect: rule 1000002: SYN-only to port(s) 1883:1883 w/o direction specified, disabling for toclient direction
+[1 - Suricata-Main] 2026-11-21 22:19:14 Warning: detect: rule 1000003: SYN-only to port(s) 8080:8080 w/o direction specified, disabling for toclient direction
+[1 - Suricata-Main] 2026-11-21 22:19:14 Info: unix-manager: unix socket '/var/run/suricata/suricata-command.socket'
+[1 - Suricata-Main] 2026-11-21 22:19:14 Info: runmodes: mirhost: creating 4 threads
+[17 - W#01-mirhost] 2026-11-21 22:19:14 Info: ioctl: mirhost: MTU 1500
+[1 - Suricata-Main] 2026-11-21 22:19:14 Notice: threads: Threads created -> W: 4 FM: 1 FR: 1   Engine started.
+[1 - Suricata-Main] 2026-11-21 22:19:38 Notice: suricata: Signal Received.  Stopping engine.
+[1 - Suricata-Main] 2026-11-21 22:19:38 Info: suricata: time elapsed 23.987s
+[1 - Suricata-Main] 2026-11-21 22:19:39 Info: counters: Alerts: 0
+[16 - US] 2026-11-21 22:19:39 Info: unix-manager: unix socket '/var/run/suricata/suricata-command.socket' closed
+[1 - Suricata-Main] 2026-11-21 22:19:39 Notice: device: mirhost: packets: 784, drops: 0 (0.00%), invalid chksum: 0
+[1 - Suricata-Main] 2026-11-21 22:20:36 Notice: suricata: This is Suricata version 8.0.8 RELEASE running in SYSTEM mode
+[1 - Suricata-Main] 2026-11-21 22:20:36 Info: cpu: CPUs/cores online: 4
+[1 - Suricata-Main] 2026-11-21 22:20:36 Info: suricata: Setting engine mode to IDS mode by default
+[1 - Suricata-Main] 2026-11-21 22:20:36 Info: exception-policy: master exception-policy set to: auto
+[1 - Suricata-Main] 2026-11-21 22:20:36 Info: conf: Running in live mode, activating unix socket
+[1 - Suricata-Main] 2026-11-21 22:20:36 Info: logopenfile: fast output device (regular) initialized: fast.log
+[1 - Suricata-Main] 2026-11-21 22:20:36 Info: logopenfile: eve-log output device (regular) initialized: eve.json
+[1 - Suricata-Main] 2026-11-21 22:20:36 Info: logopenfile: stats output device (regular) initialized: stats.log
+[1 - Suricata-Main] 2026-11-21 22:20:36 Error: detect-parse: protocol "arp" cannot be used in a signature.  Either detection for this protocol is not yet supported OR detection has been disabled for protocol through the yaml option app-layer.protocols.arp.detection-enabled
+[1 - Suricata-Main] 2026-11-21 22:20:36 Error: detect: error parsing signature "alert arp $EXTERNAL_NET any -> $HOME_NET any (msg:"ARP anómalo"; arp_spa:![10.20.0.0/24]; sid:1000004; rev:1;)" from file /etc/suricata/rules/local.rules at line 6
+[1 - Suricata-Main] 2026-11-21 22:20:36 Info: detect: 1 rule files processed. 3 rules successfully loaded, 1 rules failed, 0 rules skipped
+[1 - Suricata-Main] 2026-11-21 22:20:36 Info: threshold-config: Threshold config parsed: 0 rule(s) found
+[1 - Suricata-Main] 2026-11-21 22:20:36 Info: detect: 3 signatures processed. 0 are IP-only rules, 0 are inspecting packet payload, 0 inspect application layer, 0 are decoder event only
+[1 - Suricata-Main] 2026-11-21 22:20:36 Warning: detect: rule 1000002: SYN-only to port(s) 1883:1883 w/o direction specified, disabling for toclient direction
+[1 - Suricata-Main] 2026-11-21 22:20:36 Warning: detect: rule 1000003: SYN-only to port(s) 8080:8080 w/o direction specified, disabling for toclient direction
+[1 - Suricata-Main] 2026-11-21 22:20:36 Info: unix-manager: unix socket '/var/run/suricata/suricata-command.socket'
+[1 - Suricata-Main] 2026-11-21 22:20:36 Info: runmodes: mirhost: creating 4 threads
+[17 - W#01-mirhost] 2026-11-21 22:20:36 Info: ioctl: mirhost: MTU 1500
+[1 - Suricata-Main] 2026-11-21 22:20:36 Notice: threads: Threads created -> W: 4 FM: 1 FR: 1   Engine started.
+[1 - Suricata-Main] 2026-11-21 22:21:00 Notice: suricata: Signal Received.  Stopping engine.
+[1 - Suricata-Main] 2026-11-21 22:21:01 Info: suricata: time elapsed 24.972s
+[1 - Suricata-Main] 2026-11-21 22:21:02 Info: counters: Alerts: 0
+[16 - US] 2026-11-21 22:21:02 Info: unix-manager: unix socket '/var/run/suricata/suricata-command.socket' closed
+[1 - Suricata-Main] 2026-11-21 22:21:02 Notice: device: mirhost: packets: 2102, drops: 0 (0.00%), invalid chksum: 0
+[1 - Suricata-Main] 2026-11-21 22:21:41 Notice: suricata: This is Suricata version 8.0.8 RELEASE running in SYSTEM mode
+[1 - Suricata-Main] 2026-11-21 22:21:41 Info: cpu: CPUs/cores online: 4
+[1 - Suricata-Main] 2026-11-21 22:21:41 Info: suricata: Setting engine mode to IDS mode by default
+[1 - Suricata-Main] 2026-11-21 22:21:41 Info: exception-policy: master exception-policy set to: auto
+[1 - Suricata-Main] 2026-11-21 22:21:41 Info: conf: Running in live mode, activating unix socket
+[1 - Suricata-Main] 2026-11-21 22:21:41 Info: logopenfile: fast output device (regular) initialized: fast.log
+[1 - Suricata-Main] 2026-11-21 22:21:41 Info: logopenfile: eve-log output device (regular) initialized: eve.json
+[1 - Suricata-Main] 2026-11-21 22:21:41 Info: logopenfile: stats output device (regular) initialized: stats.log
+[1 - Suricata-Main] 2026-11-21 22:21:41 Error: detect-parse: protocol "arp" cannot be used in a signature.  Either detection for this protocol is not yet supported OR detection has been disabled for protocol through the yaml option app-layer.protocols.arp.detection-enabled
+[1 - Suricata-Main] 2026-11-21 22:21:41 Error: detect: error parsing signature "alert arp $EXTERNAL_NET any -> $HOME_NET any (msg:"ARP anómalo"; arp_spa:![10.20.0.0/24]; sid:1000004; rev:1;)" from file /etc/suricata/rules/local.rules at line 6
+[1 - Suricata-Main] 2026-11-21 22:21:41 Info: detect: 1 rule files processed. 3 rules successfully loaded, 1 rules failed, 0 rules skipped
+[1 - Suricata-Main] 2026-11-21 22:21:41 Info: threshold-config: Threshold config parsed: 0 rule(s) found
+[1 - Suricata-Main] 2026-11-21 22:21:41 Info: detect: 3 signatures processed. 0 are IP-only rules, 0 are inspecting packet payload, 0 inspect application layer, 0 are decoder event only
+[1 - Suricata-Main] 2026-11-21 22:21:41 Warning: detect: rule 1000002: SYN-only to port(s) 1883:1883 w/o direction specified, disabling for toclient direction
+[1 - Suricata-Main] 2026-11-21 22:21:41 Warning: detect: rule 1000003: SYN-only to port(s) 8080:8080 w/o direction specified, disabling for toclient direction
+[1 - Suricata-Main] 2026-11-21 22:21:41 Info: unix-manager: unix socket '/var/run/suricata/suricata-command.socket'
+[1 - Suricata-Main] 2026-11-21 22:21:41 Info: runmodes: mirhost: creating 4 threads
+[17 - W#01-mirhost] 2026-11-21 22:21:41 Info: ioctl: mirhost: MTU 1500
+[1 - Suricata-Main] 2026-11-21 22:21:42 Notice: threads: Threads created -> W: 4 FM: 1 FR: 1   Engine started.
+[1 - Suricata-Main] 2026-11-21 22:22:17 Notice: suricata: Signal Received.  Stopping engine.
+[1 - Suricata-Main] 2026-11-21 22:22:17 Info: suricata: time elapsed 35.980s
+[1 - Suricata-Main] 2026-11-21 22:22:18 Info: counters: Alerts: 0
+[16 - US] 2026-11-21 22:22:18 Info: unix-manager: unix socket '/var/run/suricata/suricata-command.socket' closed
+[1 - Suricata-Main] 2026-11-21 22:22:18 Notice: device: mirhost: packets: 2279, drops: 0 (0.00%), invalid chksum: 0

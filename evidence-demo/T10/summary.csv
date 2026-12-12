@@ -1,0 +1,11 @@
+prueba,condicion,metrica,unidad,n,mediana,q1,q3,iqr,media,desv,ic95_lo,ic95_hi
+T10,clase=escaneo,recall_clase,adimensional,100,1.0,1.0,1.0,0.0,1.0,0.0,1.0,1.0
+T10,clase=mqtt_flood,recall_clase,adimensional,100,1.0,1.0,1.0,0.0,1.0,0.0,1.0,1.0
+T10,clase=normal,recall_clase,adimensional,100,1.0,1.0,1.0,0.0,1.0,0.0,1.0,1.0
+T10,clase=slowloris,recall_clase,adimensional,100,1.0,1.0,1.0,0.0,1.0,0.0,1.0,1.0
+T10,dataset,n_flujos,conteo,10,171.0,171.0,171.0,0.0,171.0,0.0,171.0,171.0
+T10,entrenamiento,fpr,adimensional,100,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+T10,entrenamiento,macro_f1,adimensional,100,1.0,1.0,1.0,0.0,1.0,0.0,1.0,1.0
+T10,lote=1,lat_p95,ms,100,0.045,0.03525,0.051,0.01575,0.0432,0.010356,0.0405,0.047
+T10,lote=100,lat_p95,ms,100,0.066,0.056,0.072,0.016,0.064,0.011533,0.0625,0.0685
+T10,lote=1000,lat_p95,ms,100,0.191,0.17425,0.211,0.03675,0.19671,0.032653,0.187,0.198

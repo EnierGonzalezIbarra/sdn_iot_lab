@@ -1,0 +1,11 @@
+repeticion,condicion,serie,ataque,errores,modo,ram0,ram1,t_dec,t_mit
+7,E5|modo=M0|ataque=mqtt_flood,ventana,mqtt_flood,,M0,,,-1.0,-1.0
+7,E5|modo=M2|ataque=mqtt_flood,ventana,mqtt_flood,,M2,,,1.942,0.031
+7,E5|modo=M3|ataque=mqtt_flood,ventana,mqtt_flood,,M3,,,1.956,0.036
+7,E5|modo=M1|ataque=mqtt_flood,ventana,mqtt_flood,,M1,,,-1.0,-1.0
+7,E6|carga=3x,ventana,mqtt_flood,,M3,,,1.987,0.114
+7,E6|carga=1x,ventana,mqtt_flood,,M3,,,-1.0,-1.0
+7,E6|carga=5x,ventana,mqtt_flood,,M3,,,1.989,0.034
+7,E7|timeout=10s,ventana,mqtt_flood,,M3,,,-1.0,-1.0
+7,E7|timeout=5s,ventana,mqtt_flood,,M3,,,1.938,0.036
+7,estabilidad,estabilidad,,0,,-1,-1,,

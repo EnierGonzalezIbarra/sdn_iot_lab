@@ -1,0 +1,59 @@
+prueba: T05
+titulo: "Pérdida en el espejo y tiempo de detección de Suricata"
+tareas: [A6]
+dueno_componente: [AG-DET, AG-NET]
+agente_ejecutor: VER
+script: bench/tests/T05.py      # orquesta tcpreplay y cuenta en eve.json
+script_hash: null
+version: 1
+estado: propuesto
+congelado: {fecha: null, hash: null}
+
+hipotesis:
+  H1: "A 1 000 y 10 000 paquetes/s, la pérdida total (enviados → procesados por Suricata) es ≤ 1 %."
+  H2: "A 50 000 paquetes/s la pérdida se mide y se informa sin umbral: es un hallazgo, no un criterio."
+  H3: "Un escaneo nmap contra un dispositivo genera alerta en ≤ 5 s (mediana)."
+
+variables:
+  independientes:
+    - {nombre: tasa_replay, unidad: "paquetes/s", niveles: [1000, 10000, 50000]}
+  controladas:
+    - "PCAP de referencia de 60 s (perfil benigno + ataque) congelado con hash antes de la prueba; tcpreplay en bucle hasta cubrir la ventana"
+    - "make mirror-on activo y sin otras reglas de captura; make lease exclusivo"
+    - "Suricata sin cambios de configuración entre repeticiones (hash de eve.yaml en env.json)"
+  aleatorizacion: "el arnés baraja el orden de las 3 tasas dentro de cada repetición"
+
+metricas:
+  - {nombre: p_enviados, unidad: conteo, definicion: "paquetes que reporta tcpreplay como enviados en la ventana"}
+  - {nombre: p_vistos_espejo, unidad: conteo, definicion: "paquetes en el contador de la interfaz espejo en la misma ventana"}
+  - {nombre: p_procesados_suricata, unidad: conteo, definicion: "capture.kernel_pcap + kernel_drop offsets de stats.log entre inicio y fin de ventana"}
+  - {nombre: perdida_espejo, unidad: "%", definicion: "(p_enviados − p_vistos_espejo) / p_enviados"}
+  - {nombre: perdida_total, unidad: "%", definicion: "(p_enviados − p_procesados_suricata) / p_enviados"}
+  - {nombre: t_deteccion_nmap, unidad: s, definicion: "desde el primer SYN del escaneo hasta la primera línea de alerta en eve.json (seguimiento con tail)"}
+
+protocolo:
+  estado_inicial: "make reset-lab; make mirror-on; make lease"
+  warmup: "10 s de replay a la tasa de la condición, marcado warmup=1"
+  ventana_condicion: "60 s por tasa"
+  repeticiones: 10
+  extra: "1 escaneo nmap (plantilla del catálogo C2, intensidad fija) por repetición, a carga 1×, después de las ventanas"
+  duracion_repeticion: "3 ventanas × 60 s + escaneo ≈ 6 min"
+
+criterio_aceptacion:
+  - "perdida_total: mediana ≤ 1 % a 1 000 y 10 000 pps (propuesto)"
+  - "a 50 000 pps: se informa la mediana con su IC95 sin umbral"
+  - "t_deteccion_nmap: mediana ≤ 5 s (propuesto)"
+
+analisis_estadistico:
+  descriptivo: "mediana, IQR, media, desviación e IC95 bootstrap (10 000, semilla 20261120) por tasa"
+  comparaciones: "Friedman pareado entre tasas para perdida_total; post-hoc Wilcoxon por pares con Holm; efecto r = Z/√n. t_deteccion_nmap solo descriptivo"
+  potencia_n10: "con n=10 y α=0,05 (pareada) la potencia ≈0,8 exige un efecto grande; los umbrales se evalúan contra el IC"
+  faltantes: "estado=fallo se conserva; se exigen 10 válidas por tasa"
+
+salida_csv:
+  condicion: tasa_replay
+  metricas_fila: [perdida_espejo, perdida_total, t_deteccion_nmap]
+
+entorno: "env.json + versions.lock; tcpreplay y nmap en versions.lock; PUBLISH=1 marca real=true"
+
+notas: "Cierra el punto por verificar 'pérdidas de Suricata sobre el espejo' del plan original; el resultado alimenta docs/verified-facts.md y el criterio de A6 (< 1 % en el rango que G0 congele)."

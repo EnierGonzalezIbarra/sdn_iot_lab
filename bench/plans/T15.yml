@@ -1,0 +1,58 @@
+prueba: T15
+titulo: "Escala (10/50/100 dispositivos), recursos por componente y runbook seguido sin contexto"
+tareas: [A13, A14, S8]
+dueno_componente: [AG-OBS, AG-NET, AG-CTL, AG-DET]
+agente_ejecutor: VER
+script: bench/tests/T15.py     # orquesta; el tráfico HTTP del perfil corre bench/k6/T15_http.js
+script_k6: bench/k6/T15_http.js
+script_hash: null
+version: 1
+estado: propuesto
+congelado: {fecha: null, hash: null}
+
+hipotesis:
+  H1: "A 100 dispositivos, el CPU p95 de Suricata es ≤ 60 % y el RAM p95 del sensor ≤ 2 GB (propuestos)."
+  H2: "CPU y RAM crecen de forma monótona con la escala y las curvas se informan con IC (S8)."
+  H3: "Un agente sin contexto previo levanta el laboratorio siguiendo solo docs/runbook.md, con éxito en ≤ 120 min (mediana)."
+
+variables:
+  independientes:
+    - {nombre: escala, unidad: dispositivos, niveles: [10, 50, 100]}
+  controladas:
+    - "misma topología parametrizada (A3/A13) y mismo perfil de tráfico por dispositivo (C1) en las 3 escalas"
+    - "CPU y gobernador fijados; make lease exclusivo; muestreo de cgroup v2 cada 5 s"
+    - "runbook: clon limpio en worktree aparte, agente nuevo sin historial, sin ayuda externa; se registra commands.log completo"
+  aleatorizacion: "el arnés baraja el orden de las 3 escalas dentro de cada repetición; el test de runbook corre aparte (una vez por repetición, con el laboratorio en la escala base)"
+
+metricas:
+  - {nombre: cpu_p95, unidad: "%", definicion: "p95 del cpu.stat de cada contenedor (suricata, sensor, controlador) en la ventana (una fila por componente)"}
+  - {nombre: ram_p95, unidad: MB, definicion: "p95 del RSS de cada contenedor en la ventana"}
+  - {nombre: t_runbook, unidad: min, definicion: "tiempo del agente nuevo desde el clon limpio hasta make smoke en verde"}
+  - {nombre: runbook_exito, unidad: bool, definicion: "make smoke termina en 0 siguiendo solo el runbook"}
+
+protocolo:
+  estado_inicial: "make reset-lab; make lease"
+  warmup: "5 min a la escala de la condición marcados warmup=1 (convergencia de flujos y métricas)"
+  ventana_condicion: "15 min por escala"
+  repeticiones: 10
+  extra: "1 ejecución del runbook por un agente sin contexto por repetición"
+  duracion_repeticion: "3 escalas × 15 min + runbook ≈ 1,25 h"
+
+criterio_aceptacion:
+  - "a 100 dispositivos: cpu_p95 de Suricata ≤ 60 % y ram_p95 del sensor ≤ 2 GB (propuestos)"
+  - "runbook_exito: 10/10 y t_runbook mediana ≤ 120 min (propuesto)"
+  - "las curvas de escala se informan con IC (criterio de S8); el tablero de A13 muestra las mismas métricas sin paneles vacíos (puerta funcional aparte)"
+
+analisis_estadistico:
+  descriptivo: "mediana, IQR, media, desviación e IC95 bootstrap (10 000, semilla 20261120) por escala y componente"
+  comparaciones: "Friedman pareado entre escalas por componente con post-hoc Wilcoxon y Holm; efecto r = Z/√n. El runbook es descriptivo + binomial"
+  potencia_n10: "con n=10 y α=0,05 (pareada) la potencia ≈0,8 exige un efecto grande; las curvas se declaran con su IC"
+  faltantes: "estado=fallo se conserva; se exigen 10 válidas por escala y para el runbook"
+
+salida_csv:
+  condicion: "escala|componente"
+  metricas_fila: [cpu_p95, ram_p95, t_runbook, runbook_exito]
+
+entorno: "env.json + versions.lock; k6 en versions.lock; PUBLISH=1 marca real=true"
+
+notas: "El test de runbook es el criterio de A14 y el que valida todos los demás runbooks por muestreo en las compuertas. Un fracaso del runbook es una fila estado=fallo y abre informe de bloqueo contra AG-OBS."

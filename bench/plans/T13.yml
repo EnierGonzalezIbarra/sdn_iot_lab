@@ -1,0 +1,61 @@
+prueba: T13
+titulo: "Falsos positivos por hora, recall por escenario (S1-S6) y validación del dataset propio"
+tareas: [B11, C5, C6, C8]
+dueno_componente: [AG-ML, AG-SENSOR, AG-EVAL]
+agente_ejecutor: VER
+script: bench/tests/T13.py
+script_hash: null
+version: 1
+estado: propuesto
+congelado: {fecha: null, hash: null}
+
+hipotesis:
+  H1: "El FPR por hora con tráfico benigno real es ≤ 1 decisión errónea/h (mediana)."
+  H2: "El recall mediano por escenario S1-S6 es ≥ 0,90 sobre flujos etiquetados."
+  H3: "La división del dataset propio (C6) no tiene solapamiento de corridas entre particiones (condición dura)."
+
+variables:
+  independientes:
+    - {nombre: escenario, niveles: [S1, S2, S3, S4, S5, S6]}
+  controladas:
+    - "fase benigna: perfil completo de C1 a escala base durante 1 h, sensor en modo respuesta"
+    - "fase escenarios: 1 corrida de C5 por escenario (5 min), con ground truth del label de C5"
+    - "modelo y umbrales congelados (los de T10); dataset propio con su SHA-256"
+    - "make lease exclusivo; make verify-egress al inicio de cada fase"
+  aleatorizacion: "el arnés baraja el orden de los 6 escenarios dentro de cada repetición; la fase benigna corre siempre primero"
+
+metricas:
+  - {nombre: fp_por_hora, unidad: "1/h", definicion: "decisiones sobre dispositivos o flujos benignos / horas de la fase benigna"}
+  - {nombre: recall_escenario, unidad: adimensional, definicion: "flujos del escenario detectados como ataque / flujos de ataque del ground truth (una fila por escenario)"}
+  - {nombre: balance_clases, unidad: conteo, definicion: "flujos por clase en data/lab_v1 (chequeo determinista por repetición)"}
+  - {nombre: solapamiento_division, unidad: conteo, definicion: "corridas presentes en más de una partición (debe ser 0)"}
+
+protocolo:
+  estado_inicial: "make reset-lab; make lease; make verify-egress"
+  warmup: "10 min de perfil benigno marcados warmup=1 antes de la fase benigna"
+  fases:
+    benigna: "1 h (medición de FP/h)"
+    escenarios: "S1-S6, 5 min por escenario"
+    dataset: "chequeo de balance, división y SHA-256 (determinista)"
+  repeticiones: 10
+  duracion_repeticion: "benigna 60 min + escenarios 30 min + chequeos ≈ 1,5 h (ventanas nocturnas)"
+
+criterio_aceptacion:
+  - "fp_por_hora: mediana ≤ 1 (propuesto, ajustable en G1 vía CHANGES)"
+  - "recall_escenario: mediana ≥ 0,90 en cada escenario (propuesto)"
+  - "solapamiento_division: 0 en 10/10 (condición dura)"
+  - "el balance del dataset se informa en DATASHEET.md desde estos CSV, nunca a mano"
+
+analisis_estadistico:
+  descriptivo: "mediana, IQR, media, desviación e IC95 bootstrap (10 000, semilla 20261120) por métrica y escenario"
+  comparaciones: "no se comparan escenarios entre sí (descriptivo por escenario); B11 (E1/E2) usa estos CSV como entrada"
+  potencia_n10: "el recall por escenario se evalúa contra su IC95; con n=10 la precisión es el IC, no un umbral binomial por corrida"
+  faltantes: "estado=fallo se conserva; se exigen 10 válidas por fase; una fase abortada repite solo esa fase"
+
+salida_csv:
+  condicion: "fase|escenario"
+  metricas_fila: [fp_por_hora, recall_escenario, balance_clases, solapamiento_division]
+
+entorno: "env.json + versions.lock; PUBLISH=1 marca real=true"
+
+notas: "Los FP se atribuyen con el registro de decisiones (contrato de decisión): cada FP conserva su evidencia para el análisis cualitativo de B9/E3."

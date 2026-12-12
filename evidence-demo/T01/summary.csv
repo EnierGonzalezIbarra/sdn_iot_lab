@@ -1,0 +1,4 @@
+prueba,condicion,metrica,unidad,n,mediana,q1,q3,iqr,media,desv,ic95_lo,ic95_hi
+T01,ciclo_completo,restos,conteo,10,3.0,3.0,3.0,0.0,3.0,0.0,3.0,3.0
+T01,ciclo_completo,t_controlador_conectado,s,10,8.093,7.8895,10.42475,2.53525,9.5462,3.042981,7.89,11.3945
+T01,ciclo_completo,t_ping_matriz,s,10,0.5215,0.511,0.55725,0.04625,0.655,0.419267,0.5085,0.552

@@ -1,0 +1,13 @@
+prueba,condicion,metrica,unidad,n,mediana,q1,q3,iqr,media,desv,ic95_lo,ic95_hi
+T14,fallo=caida_proceso,perdida_benigna,%,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+T14,fallo=caida_proceso,reglas_persisten,bool,10,1.0,1.0,1.0,0.0,1.0,0.0,1.0,1.0
+T14,fallo=caida_proceso,t_recuperacion_deteccion,s,10,7.2405,-1.0,7.31425,8.31425,4.8015,4.003753,-1.0,7.31
+T14,fallo=caida_proceso,t_sin_deteccion,s,10,8.0,8.0,8.0,0.0,8.0,0.0,8.0,8.0
+T14,fallo=latencia_alta,perdida_benigna,%,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+T14,fallo=latencia_alta,reglas_persisten,bool,10,1.0,1.0,1.0,0.0,1.0,0.0,1.0,1.0
+T14,fallo=latencia_alta,t_recuperacion_deteccion,s,10,-1.0,-1.0,7.24575,8.24575,1.4852,4.001627,-1.0,7.224
+T14,fallo=latencia_alta,t_sin_deteccion,s,10,4.0,4.0,4.0,0.0,4.0,0.0,4.0,4.0
+T14,fallo=reinicio,perdida_benigna,%,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+T14,fallo=reinicio,reglas_persisten,bool,10,1.0,1.0,1.0,0.0,1.0,0.0,1.0,1.0
+T14,fallo=reinicio,t_recuperacion_deteccion,s,10,-1.0,-1.0,-1.0,0.0,-0.1639,2.64398,-1.0,-1.0
+T14,fallo=reinicio,t_sin_deteccion,s,10,8.0,8.0,8.0,0.0,8.0,0.0,8.0,8.0

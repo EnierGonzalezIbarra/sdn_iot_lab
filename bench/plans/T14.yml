@@ -1,0 +1,58 @@
+prueba: T14
+titulo: "Fallos del plano de control: efecto sobre la detección y las cuarentenas instaladas"
+tareas: [A12, S7]
+dueno_componente: [AG-CTL]
+agente_ejecutor: VER
+script: bench/tests/T14.py
+script_hash: null
+version: 1
+estado: propuesto
+congelado: {fecha: null, hash: null}
+
+hipotesis:
+  H1: "Las cuarentenas vigentes sobreviven a la caída del controlador: ninguna regla se elimina por el fallo (10/10)."
+  H2: "Tras reiniciar el controlador, la detección se recupera en ≤ 30 s (mediana)."
+  H3: "Durante el fallo, el tráfico benigno del datapath no se degrada más de 1 % de pérdida."
+
+variables:
+  independientes:
+    - {nombre: escenario_fallo, niveles: [caida_proceso, latencia_alta, reinicio]}
+  controladas:
+    - "caida_proceso: docker stop del controlador durante 60 s; reinicio: stop + start con la misma imagen"
+    - "latencia_alta: tc netem delay 500 ms en el enlace del controlador durante 60 s (pérdida 0)"
+    - "antes de cada escenario: 1 ataque del catálogo detectado y mitigado (cuarentena vigente), y perfil benigno activo"
+    - "make lease exclusivo; CPU fijada"
+  aleatorizacion: "el arnés baraja el orden de los 3 escenarios dentro de cada repetición"
+
+metricas:
+  - {nombre: reglas_persisten, unidad: bool, definicion: "todas las reglas con cookie de cuarentena presentes en dump-flows justo antes y justo después del fallo"}
+  - {nombre: t_recuperacion_deteccion, unidad: s, definicion: "desde que el controlador vuelve hasta la primera alerta nueva de Suricata/sensor"}
+  - {nombre: t_sin_deteccion, unidad: s, definicion: "duración de la ventana del fallo sin detección posible (informada, esperada ≠ 0)"}
+  - {nombre: perdida_benigna, unidad: "%", definicion: "pérdida del perfil benigno durante la ventana de fallo"}
+
+protocolo:
+  estado_inicial: "make reset-lab; make lease"
+  warmup: "5 min de perfil benigno + 1 ataque mitigado antes de cada escenario, marcado warmup=1"
+  ventana_condicion: "10 min por escenario (60 s de fallo + recuperación + observación)"
+  repeticiones: 10
+  duracion_repeticion: "3 escenarios × 10 min + preámbulo ≈ 35 min"
+
+criterio_aceptacion:
+  - "reglas_persisten: 10/10 en cada escenario (condición dura)"
+  - "t_recuperacion_deteccion: mediana ≤ 30 s tras reinicio (propuesto)"
+  - "perdida_benigna ≤ 1 % durante el fallo (mediana)"
+  - "t_sin_deteccion se informa con su IC: es la consecuencia esperada del fallo, no un defecto"
+
+analisis_estadistico:
+  descriptivo: "mediana, IQR, media, desviación e IC95 bootstrap (10 000, semilla 20261120) por escenario"
+  comparaciones: "Friedman pareado entre escenarios para t_recuperacion_deteccion con post-hoc Holm; reglas_persisten es binomial exacta"
+  potencia_n10: "con n=10 y α=0,05 (pareada) la potencia ≈0,8 exige un efecto grande; se declara el IC de cada diferencia"
+  faltantes: "estado=fallo se conserva; se exigen 10 válidas por escenario"
+
+salida_csv:
+  condicion: escenario_fallo
+  metricas_fila: [reglas_persisten, t_recuperacion_deteccion, t_sin_deteccion, perdida_benigna]
+
+entorno: "env.json + versions.lock; PUBLISH=1 marca real=true"
+
+notas: "Los hallazgos alimentan reports/controlplane.md (S7). Las cuarentenas con hard_timeout ya expirado no cuentan como pérdida: solo se exige persistencia de las vigentes."

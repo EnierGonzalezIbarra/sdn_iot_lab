@@ -1,0 +1,87 @@
+[2026-11-20T20:09:06Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T20:09:54Z] exit=0 (16.944s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo mqtt_flood --objetivo 10.20.0.200 --variante reducida --duracion 8
+[2026-11-20T20:10:15Z] exit=0 (14.797s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo slowloris --objetivo 10.20.0.200 --variante reducida --duracion 8
+[2026-11-20T20:10:41Z] exit=0 (19.362s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.200 --variante lenta --duracion 8
+[2026-11-20T20:11:02Z] exit=0 (14.059s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo mqtt_flood --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-20T20:11:22Z] exit=0 (14.813s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-20T20:11:41Z] exit=0 (13.819s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo slowloris --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-20T20:27:56Z] exit=1 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T20:28:19Z] exit=1 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T20:28:34Z] exit=1 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T23:27:19Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T23:27:59Z] exit=0 (9.131s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo mqtt_flood --objetivo 10.20.0.200 --variante reducida --duracion 8
+[2026-11-20T23:28:14Z] exit=0 (9.888s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo slowloris --objetivo 10.20.0.200 --variante reducida --duracion 8
+[2026-11-20T23:28:28Z] exit=0 (8.88s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.200 --variante lenta --duracion 8
+[2026-11-20T23:28:42Z] exit=0 (9.164s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo mqtt_flood --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-20T23:28:56Z] exit=0 (8.941s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-20T23:29:11Z] exit=0 (9.841s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo slowloris --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-21T06:21:23Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T06:22:03Z] exit=0 (9.252s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo mqtt_flood --objetivo 10.20.0.200 --variante reducida --duracion 8
+[2026-11-21T06:22:19Z] exit=0 (10.113s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo slowloris --objetivo 10.20.0.200 --variante reducida --duracion 8
+[2026-11-21T06:22:33Z] exit=0 (9.291s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.200 --variante lenta --duracion 8
+[2026-11-21T06:23:34Z] exit=0 (56.571s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo mqtt_flood --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-21T06:23:49Z] exit=0 (9.375s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-21T06:24:03Z] exit=0 (9.212s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo slowloris --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-21T06:24:48Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T06:25:28Z] exit=0 (9.342s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo mqtt_flood --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-21T06:25:42Z] exit=0 (9.13s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo slowloris --objetivo 10.20.0.200 --variante reducida --duracion 8
+[2026-11-21T06:25:56Z] exit=0 (9.152s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-21T06:26:10Z] exit=0 (9.192s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo slowloris --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-21T06:26:25Z] exit=0 (9.278s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.200 --variante lenta --duracion 8
+[2026-11-21T06:27:26Z] exit=0 (56.427s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo mqtt_flood --objetivo 10.20.0.200 --variante reducida --duracion 8
+[2026-11-21T06:28:10Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T06:28:50Z] exit=0 (9.338s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo mqtt_flood --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-21T06:29:04Z] exit=0 (9.239s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.200 --variante lenta --duracion 8
+[2026-11-21T06:29:18Z] exit=0 (9.148s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo slowloris --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-21T06:30:06Z] exit=0 (42.444s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo mqtt_flood --objetivo 10.20.0.200 --variante reducida --duracion 8
+[2026-11-21T06:30:21Z] exit=0 (10.093s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo slowloris --objetivo 10.20.0.200 --variante reducida --duracion 8
+[2026-11-21T06:30:35Z] exit=0 (9.307s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-21T06:31:18Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T06:31:59Z] exit=0 (9.242s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.200 --variante lenta --duracion 8
+[2026-11-21T06:33:00Z] exit=0 (56.51s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo mqtt_flood --objetivo 10.20.0.200 --variante reducida --duracion 8
+[2026-11-21T06:33:15Z] exit=0 (9.32s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo mqtt_flood --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-21T06:33:29Z] exit=0 (9.203s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-21T06:33:43Z] exit=0 (9.231s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo slowloris --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-21T06:33:57Z] exit=0 (9.193s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo slowloris --objetivo 10.20.0.200 --variante reducida --duracion 8
+[2026-11-21T06:34:48Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T06:35:28Z] exit=0 (9.34s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.200 --variante lenta --duracion 8
+[2026-11-21T06:36:28Z] exit=0 (55.439s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo mqtt_flood --objetivo 10.20.0.200 --variante reducida --duracion 8
+[2026-11-21T06:36:43Z] exit=0 (9.384s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo mqtt_flood --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-21T06:36:57Z] exit=0 (9.292s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo slowloris --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-21T06:37:11Z] exit=0 (9.149s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-21T06:37:26Z] exit=0 (9.333s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo slowloris --objetivo 10.20.0.200 --variante reducida --duracion 8
+[2026-11-21T06:38:10Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T06:38:51Z] exit=0 (10.186s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo slowloris --objetivo 10.20.0.200 --variante reducida --duracion 8
+[2026-11-21T06:39:06Z] exit=0 (9.215s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo mqtt_flood --objetivo 10.20.0.200 --variante reducida --duracion 8
+[2026-11-21T06:39:20Z] exit=0 (9.167s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-21T06:40:21Z] exit=0 (56.594s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo mqtt_flood --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-21T06:40:36Z] exit=0 (9.643s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo slowloris --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-21T06:40:50Z] exit=0 (9.159s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.200 --variante lenta --duracion 8
+[2026-11-21T06:41:34Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T06:42:14Z] exit=0 (9.148s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-21T06:42:28Z] exit=0 (9.292s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo slowloris --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-21T06:42:43Z] exit=0 (9.169s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.200 --variante lenta --duracion 8
+[2026-11-21T06:43:44Z] exit=0 (56.705s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo mqtt_flood --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-21T06:43:59Z] exit=0 (9.16s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo mqtt_flood --objetivo 10.20.0.200 --variante reducida --duracion 8
+[2026-11-21T06:44:14Z] exit=0 (10.228s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo slowloris --objetivo 10.20.0.200 --variante reducida --duracion 8
+[2026-11-21T06:45:02Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T06:45:43Z] exit=0 (9.219s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-21T06:45:57Z] exit=0 (9.269s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo slowloris --objetivo 10.20.0.200 --variante reducida --duracion 8
+[2026-11-21T06:46:43Z] exit=0 (41.604s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo mqtt_flood --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-21T06:46:58Z] exit=0 (9.292s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo mqtt_flood --objetivo 10.20.0.200 --variante reducida --duracion 8
+[2026-11-21T06:47:12Z] exit=0 (9.239s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.200 --variante lenta --duracion 8
+[2026-11-21T06:47:26Z] exit=0 (9.173s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo slowloris --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-21T06:48:10Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T06:48:50Z] exit=0 (9.164s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-21T06:49:05Z] exit=0 (9.284s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo slowloris --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-21T06:49:51Z] exit=0 (41.496s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo mqtt_flood --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-21T06:50:06Z] exit=0 (10.113s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo slowloris --objetivo 10.20.0.200 --variante reducida --duracion 8
+[2026-11-21T06:50:21Z] exit=0 (9.229s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo mqtt_flood --objetivo 10.20.0.200 --variante reducida --duracion 8
+[2026-11-21T06:50:35Z] exit=0 (9.227s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.200 --variante lenta --duracion 8
+[2026-11-21T06:51:25Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T06:52:06Z] exit=0 (9.256s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo mqtt_flood --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-21T06:52:20Z] exit=0 (9.215s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.200 --variante lenta --duracion 8
+[2026-11-21T06:52:34Z] exit=0 (9.127s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.200 --variante default --duracion 8
+[2026-11-21T06:53:35Z] exit=0 (56.422s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo mqtt_flood --objetivo 10.20.0.200 --variante reducida --duracion 8
+[2026-11-21T06:53:51Z] exit=0 (10.238s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo slowloris --objetivo 10.20.0.200 --variante reducida --duracion 8
+[2026-11-21T06:54:05Z] exit=0 (9.481s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo slowloris --objetivo 10.20.0.200 --variante default --duracion 8

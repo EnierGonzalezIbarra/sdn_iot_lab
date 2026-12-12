@@ -1,0 +1,7 @@
+repeticion,condicion,serie,componente,cpu,escala,ram_mb
+10,escala=10,recursos,suricata,1.01,10,43.61
+10,escala=10,recursos,controller,0.12,10,34.5
+10,escala=100,recursos,suricata,1.01,100,45.08
+10,escala=100,recursos,controller,0.41,100,34.75
+10,escala=50,recursos,suricata,1.18,50,44.48
+10,escala=50,recursos,controller,0.28,50,35.2

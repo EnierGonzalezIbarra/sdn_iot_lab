@@ -1,0 +1,5 @@
+repeticion,condicion,serie,detectado,enviados,kernel_drops,procesados,t_s,vistos
+9,tasa=1000,contadores,,30001,0,30697,,30012
+9,tasa=20000,contadores,,600001,0,572965,,600004
+9,tasa=10000,contadores,,300001,0,305519,,300001
+9,nmap,deteccion,1,,,,6.108,

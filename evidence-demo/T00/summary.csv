@@ -1,0 +1,5 @@
+prueba,condicion,metrica,unidad,n,mediana,q1,q3,iqr,media,desv,ic95_lo,ic95_hi
+T00,X1,duracion,s,10,0.21,0.18175,0.2505,0.06875,0.2221,0.050622,0.182,0.2655
+T00,X1,resultado,bool,10,1.0,1.0,1.0,0.0,1.0,0.0,1.0,1.0
+T00,X2,duracion,s,10,0.2435,0.21375,0.2715,0.05775,0.246,0.052797,0.2045,0.285
+T00,X2,resultado,bool,10,1.0,1.0,1.0,0.0,1.0,0.0,1.0,1.0

@@ -1,0 +1,61 @@
+prueba: T07
+titulo: "API de mitigación: latencia por acción, instalación de regla y caducidad real"
+tareas: [A9]
+dueno_componente: [AG-CTL]
+agente_ejecutor: VER
+script: bench/tests/T07.py      # orquesta; las llamadas REST corren bench/k6/T07_api.js
+script_k6: bench/k6/T07_api.js
+script_hash: null
+version: 1
+estado: propuesto
+congelado: {fecha: null, hash: null}
+
+hipotesis:
+  H1: "La latencia p95 de cada acción de la API es ≤ 100 ms."
+  H2: "La regla aparece en dump-flows en ≤ 200 ms desde la respuesta 2xx de la API."
+  H3: "La caducidad real difiere del timeout pedido en ≤ 1 s."
+  H4: "El dispositivo vecino sigue funcionando tras cada acción (no le afecta la regla)."
+
+variables:
+  independientes:
+    - {nombre: accion, niveles: [cuarentena, tasa, redireccion, bloqueo, restablecer]}
+  controladas:
+    - "timeout pedido fijo de 60 s en las 5 acciones (para H3)"
+    - "regla identificada por el cookie acordado en el contrato de decisión"
+    - "sondeo de dump-flows cada 100 ms (instalación) y cada 250 ms (caducidad); las cuantizaciones se declaran en el artículo"
+    - "objetivo y vecino fijos de devices.yml; make lease exclusivo"
+  aleatorizacion: "el arnés baraja el orden de las 5 acciones dentro de cada repetición"
+
+metricas:
+  - {nombre: api_p95, unidad: ms, definicion: "p95 de las 20 llamadas REST de la acción en la ventana"}
+  - {nombre: t_regla_en_flows, unidad: ms, definicion: "desde la respuesta 2xx hasta que el cookie aparece en ovs-ofctl dump-flows"}
+  - {nombre: t_caducidad_real, unidad: s, definicion: "desde la instalación hasta que el cookie desaparece de dump-flows"}
+  - {nombre: desviacion_timeout, unidad: s, definicion: "t_caducidad_real − timeout pedido (con signo)"}
+  - {nombre: vecino_intacto, unidad: bool, definicion: "el vecino responde durante toda la ventana de la acción"}
+
+protocolo:
+  estado_inicial: "make reset-lab; make lease"
+  warmup: "1 llamada de cada acción marcada warmup=1 antes de la ventana"
+  ventana_condicion: "20 llamadas por acción + espera de caducidad (timeout 60 s + margen)"
+  repeticiones: 10
+  duracion_repeticion: "5 acciones × (llamadas + 60 s de caducidad) ≈ 15 min"
+
+criterio_aceptacion:
+  - "api_p95: mediana ≤ 100 ms por acción (propuesto)"
+  - "t_regla_en_flows: mediana ≤ 200 ms por acción (propuesto)"
+  - "|desviacion_timeout|: mediana ≤ 1 s por acción"
+  - "vecino_intacto: 10/10 en cada acción"
+
+analisis_estadistico:
+  descriptivo: "mediana, IQR, media, desviación e IC95 bootstrap (10 000, semilla 20261120) por acción"
+  comparaciones: "Friedman pareado entre las 5 acciones para api_p95 y t_regla_en_flows; post-hoc Wilcoxon por pares (10 contrastes) con corrección de Holm; efecto r = Z/√n"
+  potencia_n10: "con n=10 y α=0,05 (pareada) la potencia ≈0,8 exige un efecto grande; se declara el IC de cada diferencia"
+  faltantes: "estado=fallo se conserva; se exigen 10 válidas por acción"
+
+salida_csv:
+  condicion: accion
+  metricas_fila: [api_p95, t_regla_en_flows, t_caducidad_real, desviacion_timeout, vecino_intacto]
+
+entorno: "env.json + versions.lock; k6 en versions.lock; PUBLISH=1 exige el controlador real (el mismo test contra FakeController es solo desarrollo y no genera CSV publicable)"
+
+notas: "El mismo protocolo corre contra FakeController en las pruebas de desarrollo de A9; solo las filas real=true son publicables."

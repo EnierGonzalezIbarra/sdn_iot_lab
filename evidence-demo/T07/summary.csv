@@ -1,0 +1,14 @@
+prueba,condicion,metrica,unidad,n,mediana,q1,q3,iqr,media,desv,ic95_lo,ic95_hi
+T07,accion=bloqueo,api_p95,ms,10,3.76,2.07,77.5475,75.4775,61.574,123.217238,1.985,149.53
+T07,accion=bloqueo,t_regla_en_flows,ms,10,34.565,30.4,49.38,18.98,40.759,16.555385,29.45,52.075
+T07,accion=cuarentena,api_p95,ms,10,3.22,2.135,263.1625,261.0275,110.19,184.10692,2.08,218.1
+T07,accion=cuarentena,desviacion_timeout,s,10,0.1525,0.031,0.23675,0.20575,0.1623,0.15029,0.031,0.2595
+T07,accion=cuarentena,t_regla_en_flows,ms,10,36.18,32.135,39.3475,7.2125,35.237,5.703299,30.29,39.625
+T07,accion=redireccion,api_p95,ms,10,4.385,2.55,5.215,2.665,35.274,99.699816,2.7,5.205
+T07,accion=redireccion,desviacion_timeout,s,10,0.181,0.114,0.2345,0.1205,0.1727,0.090136,0.0955,0.241
+T07,accion=redireccion,t_regla_en_flows,ms,10,33.52,24.5475,36.85,12.3025,33.308,10.695864,24.585,36.85
+T07,accion=restablecer,api_p95,ms,10,4.38,2.345,5.185,2.84,4.459,2.483105,2.51,5.18
+T07,accion=tasa,api_p95,ms,10,4.93,3.83,79.8175,75.9875,72.709,145.273386,3.78,152.345
+T07,accion=tasa,desviacion_timeout,s,10,0.099,0.055,0.2155,0.1605,0.1472,0.167095,0.048,0.213
+T07,accion=tasa,t_regla_en_flows,ms,10,38.995,31.735,51.2875,19.5525,48.106,29.39062,31.145,57.795
+T07,vecino,vecino_intacto,bool,10,1.0,1.0,1.0,0.0,1.0,0.0,1.0,1.0

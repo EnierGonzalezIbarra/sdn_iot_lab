@@ -1,0 +1,8 @@
+repeticion,condicion,serie,ataque,detectado,escaneo,gt_nuevos,mqtt_flood,normal,s,slowloris,variante
+3,escenario=S2,escenario,mqtt_flood,1,,1,,,S2,,default
+3,escenario=S4,escenario,escaneo,1,,1,,,S4,,lenta
+3,escenario=S3,escenario,slowloris,0,,1,,,S3,,default
+3,escenario=S5,escenario,mqtt_flood,0,,1,,,S5,,reducida
+3,escenario=S6,escenario,slowloris,0,,1,,,S6,,reducida
+3,escenario=S1,escenario,escaneo,1,,1,,,S1,,default
+3,dataset,dataset,,,60,,7,59,,45,

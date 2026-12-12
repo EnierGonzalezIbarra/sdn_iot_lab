@@ -1,0 +1,59 @@
+prueba: T04
+titulo: "Servicios: latencia HTTP bajo carga y latencia MQTT de publicación a recepción"
+tareas: [A5]
+dueno_componente: [AG-SVC]
+agente_ejecutor: VER
+script: bench/tests/T04.py     # orquesta; el HTTP corre bench/k6/T04_http.js
+script_k6: bench/k6/T04_http.js
+script_hash: null
+version: 1
+estado: propuesto
+congelado: {fecha: null, hash: null}
+
+hipotesis:
+  H1: "A 50 usuarios virtuales durante 60 s, la latencia p95 HTTP es ≤ 200 ms con tasa de error < 1 %."
+  H2: "La latencia p95 MQTT de publicación a recepción es ≤ 50 ms con QoS 0 y ≤ 80 ms con QoS 1 (sin TLS)."
+  H3: "TLS añade ≤ 30 ms de p95 en ambas QoS."
+
+variables:
+  independientes:
+    - {nombre: condicion_mqtt, niveles: [qos0|sin_tls, qos0|tls, qos1|sin_tls, qos1|tls]}
+    - {nombre: condicion_http, niveles: [carga_fija_50vu]}
+  controladas:
+    - "suscripción permanente de un receptor por tema; latencia = t_recepción − t_inserción en el payload (mismo reloj de host)"
+    - "10 mensajes/s por conexión, payload fijo de 256 B, broker y receptor en las mismas máquinas de siempre"
+    - "k6 con opciones fijas: 50 VU, ramp-up 10 s, sostenido 60 s, sin staging posterior"
+    - "make lease exclusivo"
+  aleatorizacion: "el arnés baraja el orden de las 4 condiciones MQTT dentro de cada repetición; HTTP corre aparte, una vez por repetición"
+
+metricas:
+  - {nombre: http_p95, unidad: ms, definicion: "p95 de latencia de solicitud reportado por k6 en la ventana medida"}
+  - {nombre: http_tasa_error, unidad: "%", definicion: "respuestas 5xx o timeout / total de solicitudes"}
+  - {nombre: mqtt_lat_p50, unidad: ms, definicion: "p50 de (t_recepción − t_envío) sobre los mensajes de la ventana"}
+  - {nombre: mqtt_lat_p95, unidad: ms, definicion: "p95 de lo mismo"}
+
+protocolo:
+  estado_inicial: "make reset-lab; make lease"
+  warmup: "HTTP: 30 s de k6 marcado warmup=1. MQTT: 20 mensajes por condición marcados warmup=1"
+  ventana_condicion: "HTTP 60 s medidos; MQTT 60 s por condición (600 muestras)"
+  repeticiones: 10
+  duracion_repeticion: "HTTP ≈ 90 s + MQTT 4 × 60 s ≈ 6 min"
+
+criterio_aceptacion:
+  - "http_p95: mediana ≤ 200 ms y http_tasa_error < 1 % (propuesto)"
+  - "mqtt_lat_p95 sin TLS: mediana ≤ 50 ms (QoS 0) y ≤ 80 ms (QoS 1) (propuesto)"
+  - "sobreprecio TLS: mediana de la diferencia pareada ≤ 30 ms de p95 (propuesto)"
+
+analisis_estadistico:
+  descriptivo: "mediana, IQR, media, desviación e IC95 bootstrap (10 000, semilla 20261120) por condición"
+  comparaciones: "Friedman pareado entre las 4 condiciones MQTT para mqtt_lat_p95; post-hoc Wilcoxon por pares (6 contrastes) con corrección de Holm; efecto r = Z/√n. HTTP solo descriptivo"
+  potencia_n10: "con n=10 y α=0,05 (pareada) la potencia ≈0,8 exige un efecto grande; se declara el IC de cada diferencia"
+  faltantes: "estado=fallo se conserva; se exigen 10 válidas por condición"
+
+salida_csv:
+  condicion: "http o condicion_mqtt"
+  metricas_fila: [http_p95, http_tasa_error, mqtt_lat_p50, mqtt_lat_p95]
+
+entorno: "env.json + versions.lock; k6 y paho-mqtt en versions.lock; PUBLISH=1 marca real=true"
+
+notas: "El receptor marca t_recepción al deserializar el payload, no al poll: se declara en el artículo la resolución del bucle (≤ 5 ms)."

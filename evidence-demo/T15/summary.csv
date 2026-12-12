@@ -1,0 +1,15 @@
+prueba,condicion,metrica,unidad,n,mediana,q1,q3,iqr,media,desv,ic95_lo,ic95_hi
+T15,escala=100|componente=controller,cpu_p95,%,10,0.535,0.2775,1.1525,0.875,0.659,0.431752,0.28,1.13
+T15,escala=100|componente=controller,ram_p95,MB,10,34.54,34.5175,34.7425,0.225,34.601,0.105562,34.52,34.74
+T15,escala=100|componente=suricata,cpu_p95,%,10,1.6,1.07,3.19,2.12,2.057,1.04552,1.09,3.24
+T15,escala=100|componente=suricata,ram_p95,MB,10,45.08,44.875,45.2425,0.3675,45.042,0.292491,44.825,45.22
+T15,escala=10|componente=controller,cpu_p95,%,10,0.18,0.135,0.3,0.165,0.239,0.1852,0.14,0.36
+T15,escala=10|componente=controller,ram_p95,MB,10,34.26,34.1375,34.4225,0.285,34.284,0.160776,34.135,34.44
+T15,escala=10|componente=suricata,cpu_p95,%,10,1.435,1.07,2.32,1.25,1.66,0.708018,1.065,2.335
+T15,escala=10|componente=suricata,ram_p95,MB,10,43.525,43.33,43.7,0.37,43.523,0.200668,43.33,43.68
+T15,escala=50|componente=controller,cpu_p95,%,10,0.495,0.2975,1.1975,0.9,0.698,0.511486,0.3,1.09
+T15,escala=50|componente=controller,ram_p95,MB,10,34.435,34.3625,34.6825,0.32,34.507,0.29926,34.31,34.68
+T15,escala=50|componente=suricata,cpu_p95,%,10,1.71,1.14,2.7025,1.5625,1.894,0.750307,1.18,2.65
+T15,escala=50|componente=suricata,ram_p95,MB,10,45.29,44.8325,46.115,1.2825,45.557,1.018311,44.89,46.12
+T15,runbook,runbook_exito,bool,10,1.0,1.0,1.0,0.0,1.0,0.0,1.0,1.0
+T15,runbook,t_runbook,min,10,1.45,1.345,1.5125,0.1675,1.431,0.097234,1.35,1.505

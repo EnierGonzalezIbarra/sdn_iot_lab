@@ -1,0 +1,171 @@
+[2026-11-20T18:27:20Z] exit=2 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T18:27:30Z] exit=2 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T18:27:40Z] exit=2 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T18:27:49Z] exit=2 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T18:27:59Z] exit=2 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T18:28:09Z] exit=2 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T18:28:21Z] exit=2 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T18:28:32Z] exit=2 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T18:28:46Z] exit=2 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T18:28:57Z] exit=2 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T18:29:08Z] exit=2 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T18:29:18Z] exit=2 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T18:29:27Z] exit=2 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T18:29:39Z] exit=2 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T18:29:56Z] exit=2 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T18:34:04Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T18:34:11Z] exit=0 (6.4s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 500 --ventana 2
+[2026-11-20T18:34:25Z] exit=0 (14.188s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 500 --ventana 10
+[2026-11-20T18:34:32Z] exit=0 (6.892s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 10 --ventana 2
+[2026-11-20T18:34:48Z] exit=0 (16.05s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 10 --ventana 10
+[2026-11-20T18:34:56Z] exit=0 (7.674s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 100 --ventana 2
+[2026-11-20T18:35:16Z] exit=0 (20.863s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 100 --ventana 10
+[2026-11-20T18:35:24Z] exit=0 (7.074s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py arp-spoof --iface atkh --spa 10.20.0.50 --smac 02:00:00:00:00:77 --tpa 10.20.0.200
+[2026-11-20T18:46:13Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T18:46:20Z] exit=0 (7.389s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 500 --ventana 2
+[2026-11-20T18:46:33Z] exit=0 (13.549s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 500 --ventana 10
+[2026-11-20T18:46:40Z] exit=0 (6.68s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 10 --ventana 2
+[2026-11-20T18:46:53Z] exit=0 (12.768s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 10 --ventana 10
+[2026-11-20T18:47:08Z] exit=0 (14.711s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 100 --ventana 2
+[2026-11-20T18:47:27Z] exit=0 (18.771s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 100 --ventana 10
+[2026-11-20T18:47:35Z] exit=0 (8.366s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py arp-spoof --iface atkh --spa 10.20.0.50 --smac 02:00:00:00:00:77 --tpa 10.20.0.200
+[2026-11-20T18:50:14Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T18:50:22Z] exit=0 (8.271s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 500 --ventana 2
+[2026-11-20T18:50:35Z] exit=0 (12.916s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 500 --ventana 10
+[2026-11-20T18:50:46Z] exit=0 (11.055s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 10 --ventana 2
+[2026-11-20T18:51:01Z] exit=0 (14.072s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 10 --ventana 10
+[2026-11-20T18:51:13Z] exit=0 (10.397s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 100 --ventana 2
+[2026-11-20T18:51:29Z] exit=0 (16.037s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 100 --ventana 10
+[2026-11-20T18:51:34Z] exit=0 (4.211s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py arp-spoof --iface atkh --spa 10.20.0.50 --smac 02:00:00:00:00:77 --tpa 10.20.0.200
+[2026-11-20T18:54:41Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T18:54:50Z] exit=0 (8.245s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 500 --ventana 2
+[2026-11-20T18:54:50Z] exit=0 (0.177s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-20T18:55:05Z] exit=0 (15.379s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 500 --ventana 10
+[2026-11-20T18:55:15Z] exit=0 (9.916s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 10 --ventana 2
+[2026-11-20T18:55:16Z] exit=0 (0.688s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-20T18:55:29Z] exit=0 (13.575s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 10 --ventana 10
+[2026-11-20T18:55:37Z] exit=0 (7.824s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 100 --ventana 2
+[2026-11-20T18:55:38Z] exit=0 (0.109s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-20T18:55:50Z] exit=0 (12.637s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 100 --ventana 10
+[2026-11-20T18:55:56Z] exit=0 (5.719s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py arp-spoof --iface atkh --spa 10.20.0.50 --smac 02:00:00:00:00:77 --tpa 10.20.0.200
+[2026-11-20T18:58:42Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T18:58:47Z] exit=0 (5.215s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 500 --ventana 2
+[2026-11-20T18:58:48Z] exit=0 (0.367s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-20T18:59:02Z] exit=0 (13.961s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 500 --ventana 10
+[2026-11-20T18:59:06Z] exit=0 (4.476s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 10 --ventana 2
+[2026-11-20T18:59:07Z] exit=0 (0.117s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-20T18:59:19Z] exit=0 (12.493s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 10 --ventana 10
+[2026-11-20T18:59:23Z] exit=0 (3.855s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 100 --ventana 2
+[2026-11-20T18:59:23Z] exit=0 (0.098s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-20T18:59:36Z] exit=0 (12.988s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 100 --ventana 10
+[2026-11-20T18:59:39Z] exit=0 (2.464s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py arp-spoof --iface atkh --spa 10.20.0.50 --smac 02:00:00:00:00:77 --tpa 10.20.0.200
+[2026-11-21T02:36:23Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T02:36:27Z] exit=0 (4.174s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 500 --ventana 2
+[2026-11-21T02:36:27Z] exit=0 (0.106s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-21T02:36:39Z] exit=0 (11.472s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 500 --ventana 10
+[2026-11-21T02:36:42Z] exit=0 (3.302s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 10 --ventana 2
+[2026-11-21T02:36:42Z] exit=0 (0.062s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-21T02:36:54Z] exit=0 (11.427s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 10 --ventana 10
+[2026-11-21T02:36:57Z] exit=0 (3.574s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 100 --ventana 2
+[2026-11-21T02:36:57Z] exit=0 (0.081s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-21T02:37:09Z] exit=0 (11.386s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 100 --ventana 10
+[2026-11-21T02:37:10Z] exit=0 (0.969s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py arp-spoof --iface atkh --spa 10.20.0.50 --smac 02:00:00:00:00:77 --tpa 10.20.0.200
+[2026-11-21T02:37:46Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T02:37:49Z] exit=0 (3.415s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 10 --ventana 2
+[2026-11-21T02:37:49Z] exit=0 (0.051s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-21T02:38:00Z] exit=0 (10.924s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 10 --ventana 10
+[2026-11-21T02:38:03Z] exit=0 (2.938s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 100 --ventana 2
+[2026-11-21T02:38:03Z] exit=0 (0.039s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-21T02:38:14Z] exit=0 (10.924s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 100 --ventana 10
+[2026-11-21T02:38:17Z] exit=0 (3.105s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 500 --ventana 2
+[2026-11-21T02:38:17Z] exit=0 (0.076s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-21T02:38:28Z] exit=0 (10.992s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 500 --ventana 10
+[2026-11-21T02:38:29Z] exit=0 (1.067s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py arp-spoof --iface atkh --spa 10.20.0.50 --smac 02:00:00:00:00:77 --tpa 10.20.0.200
+[2026-11-21T02:39:04Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T02:39:07Z] exit=0 (3.458s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 100 --ventana 2
+[2026-11-21T02:39:07Z] exit=0 (0.059s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-21T02:39:18Z] exit=0 (10.99s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 100 --ventana 10
+[2026-11-21T02:39:21Z] exit=0 (2.91s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 500 --ventana 2
+[2026-11-21T02:39:21Z] exit=0 (0.039s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-21T02:39:32Z] exit=0 (10.914s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 500 --ventana 10
+[2026-11-21T02:39:35Z] exit=0 (3.006s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 10 --ventana 2
+[2026-11-21T02:39:35Z] exit=0 (0.04s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-21T02:39:46Z] exit=0 (10.884s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 10 --ventana 10
+[2026-11-21T02:39:47Z] exit=0 (0.888s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py arp-spoof --iface atkh --spa 10.20.0.50 --smac 02:00:00:00:00:77 --tpa 10.20.0.200
+[2026-11-21T02:40:22Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T02:40:26Z] exit=0 (3.674s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 10 --ventana 2
+[2026-11-21T02:40:26Z] exit=0 (0.053s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-21T02:40:37Z] exit=0 (11.226s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 10 --ventana 10
+[2026-11-21T02:40:41Z] exit=0 (3.437s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 100 --ventana 2
+[2026-11-21T02:40:41Z] exit=0 (0.059s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-21T02:40:52Z] exit=0 (11.237s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 100 --ventana 10
+[2026-11-21T02:40:55Z] exit=0 (3.318s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 500 --ventana 2
+[2026-11-21T02:40:56Z] exit=0 (0.047s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-21T02:41:07Z] exit=0 (11.251s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 500 --ventana 10
+[2026-11-21T02:41:08Z] exit=0 (0.966s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py arp-spoof --iface atkh --spa 10.20.0.50 --smac 02:00:00:00:00:77 --tpa 10.20.0.200
+[2026-11-21T02:41:42Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T02:41:46Z] exit=0 (3.279s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 100 --ventana 2
+[2026-11-21T02:41:46Z] exit=0 (0.044s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-21T02:41:57Z] exit=0 (10.942s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 100 --ventana 10
+[2026-11-21T02:42:00Z] exit=0 (2.904s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 10 --ventana 2
+[2026-11-21T02:42:00Z] exit=0 (0.046s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-21T02:42:10Z] exit=0 (10.892s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 10 --ventana 10
+[2026-11-21T02:42:13Z] exit=0 (2.89s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 500 --ventana 2
+[2026-11-21T02:42:13Z] exit=0 (0.042s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-21T02:42:25Z] exit=0 (11.182s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 500 --ventana 10
+[2026-11-21T02:42:30Z] exit=0 (5.501s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py arp-spoof --iface atkh --spa 10.20.0.50 --smac 02:00:00:00:00:77 --tpa 10.20.0.200
+[2026-11-21T02:43:14Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T02:43:18Z] exit=0 (3.65s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 10 --ventana 2
+[2026-11-21T02:43:18Z] exit=0 (0.061s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-21T02:43:29Z] exit=0 (11.275s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 10 --ventana 10
+[2026-11-21T02:43:32Z] exit=0 (3.007s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 500 --ventana 2
+[2026-11-21T02:43:33Z] exit=0 (0.045s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-21T02:43:44Z] exit=0 (11.083s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 500 --ventana 10
+[2026-11-21T02:43:47Z] exit=0 (3.114s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 100 --ventana 2
+[2026-11-21T02:43:47Z] exit=0 (0.066s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-21T02:43:58Z] exit=0 (11.596s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 100 --ventana 10
+[2026-11-21T02:44:01Z] exit=0 (2.209s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py arp-spoof --iface atkh --spa 10.20.0.50 --smac 02:00:00:00:00:77 --tpa 10.20.0.200
+[2026-11-21T02:44:49Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T02:44:52Z] exit=0 (3.455s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 100 --ventana 2
+[2026-11-21T02:44:52Z] exit=0 (0.059s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-21T02:45:03Z] exit=0 (11.189s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 100 --ventana 10
+[2026-11-21T02:45:07Z] exit=0 (3.092s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 10 --ventana 2
+[2026-11-21T02:45:07Z] exit=0 (0.048s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-21T02:45:18Z] exit=0 (11.052s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 10 --ventana 10
+[2026-11-21T02:45:21Z] exit=0 (3.163s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 500 --ventana 2
+[2026-11-21T02:45:21Z] exit=0 (0.055s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-21T02:45:32Z] exit=0 (11.14s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 500 --ventana 10
+[2026-11-21T02:45:34Z] exit=0 (1.888s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py arp-spoof --iface atkh --spa 10.20.0.50 --smac 02:00:00:00:00:77 --tpa 10.20.0.200
+[2026-11-21T02:46:11Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T02:46:15Z] exit=0 (4.185s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 10 --ventana 2
+[2026-11-21T02:46:15Z] exit=0 (0.085s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-21T02:46:27Z] exit=0 (11.663s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 10 --ventana 10
+[2026-11-21T02:46:30Z] exit=0 (3.5s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 500 --ventana 2
+[2026-11-21T02:46:30Z] exit=0 (0.058s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-21T02:46:42Z] exit=0 (11.258s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 500 --ventana 10
+[2026-11-21T02:46:45Z] exit=0 (3.329s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 100 --ventana 2
+[2026-11-21T02:46:45Z] exit=0 (0.052s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-21T02:46:56Z] exit=0 (11.181s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 100 --ventana 10
+[2026-11-21T02:46:58Z] exit=0 (1.386s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py arp-spoof --iface atkh --spa 10.20.0.50 --smac 02:00:00:00:00:77 --tpa 10.20.0.200
+[2026-11-21T02:47:46Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T02:47:49Z] exit=0 (3.553s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 10 --ventana 2
+[2026-11-21T02:47:49Z] exit=0 (0.058s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-21T02:48:00Z] exit=0 (11.283s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 10 --ventana 10
+[2026-11-21T02:48:04Z] exit=0 (3.169s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 500 --ventana 2
+[2026-11-21T02:48:04Z] exit=0 (0.082s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-21T02:48:15Z] exit=0 (11.357s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 500 --ventana 10
+[2026-11-21T02:48:19Z] exit=0 (3.505s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 100 --ventana 2
+[2026-11-21T02:48:19Z] exit=0 (0.054s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-21T02:48:30Z] exit=0 (11.159s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 100 --ventana 10
+[2026-11-21T02:48:31Z] exit=0 (1.453s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py arp-spoof --iface atkh --spa 10.20.0.50 --smac 02:00:00:00:00:77 --tpa 10.20.0.200
+[2026-11-21T02:49:16Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T02:49:20Z] exit=0 (4.68s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 10 --ventana 2
+[2026-11-21T02:49:20Z] exit=0 (0.063s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-21T02:49:33Z] exit=0 (11.752s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 10 --ventana 10
+[2026-11-21T02:49:36Z] exit=0 (3.517s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 500 --ventana 2
+[2026-11-21T02:49:36Z] exit=0 (0.045s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-21T02:49:47Z] exit=0 (11.137s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 500 --ventana 10
+[2026-11-21T02:49:51Z] exit=0 (3.14s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 100 --ventana 2
+[2026-11-21T02:49:51Z] exit=0 (0.04s) sudo ovs-ofctl -O OpenFlow13 del-flows br0 cookie=0x100/-1
+[2026-11-21T02:50:02Z] exit=0 (11.183s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pacer --iface atkh --src-ip 10.20.0.66 --src-mac 02:00:00:00:00:42 --dst-ip 10.20.0.200 --dst-mac 02:00:00:00:00:c8 --tasa 100 --ventana 10
+[2026-11-21T02:50:03Z] exit=0 (1.154s) sudo -E ip netns exec lab-atk python3 /home/enier/Projects/sdn/bench/tests/sendtools.py arp-spoof --iface atkh --spa 10.20.0.50 --smac 02:00:00:00:00:77 --tpa 10.20.0.200

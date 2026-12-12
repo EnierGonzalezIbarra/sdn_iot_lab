@@ -1,0 +1,4 @@
+repeticion,condicion,serie,esc,reglas_despues,reglas_durante,t_rec
+2,fallo=caida_proceso,escenario,caida_proceso,1,1,7.286
+2,fallo=latencia_alta,escenario,latencia_alta,1,1,-1.0
+2,fallo=reinicio,escenario,reinicio,1,1,-1.0

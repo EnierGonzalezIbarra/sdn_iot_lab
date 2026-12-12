@@ -1,0 +1,11 @@
+id: X2
+titulo: Tarjeta de juguete 2 (planes pre-registrados)
+agente: VER
+ola: 0
+depende_de: [X1]
+usa_mocks: []
+entregable: 16 planes con 10 repeticiones declaradas
+hecho_cuando:
+  - bash verify/X2.sh termina en 0
+limites: {intentos_por_fallo: 5, horas_de_trabajo: 1}
+escala_a: ORQ

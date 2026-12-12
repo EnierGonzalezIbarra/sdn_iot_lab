@@ -1,0 +1,523 @@
+[2026-11-20T19:01:41Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T19:01:41Z] exit=0 (0.226s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-20T19:01:42Z] exit=0 (0.584s) docker start sdn-controller
+[2026-11-20T19:02:30Z] exit=1 (45.05s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-20T19:03:42Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T19:03:57Z] exit=0 (15.37s) docker stop sdn-controller
+[2026-11-20T19:03:57Z] exit=0 (0.197s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,arp,actions=NORMAL
+[2026-11-20T19:03:57Z] exit=0 (0.109s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,in_port=24,dl_src=02:00:00:00:00:42,actions=NORMAL
+[2026-11-20T19:03:57Z] exit=0 (0.144s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,actions=NORMAL
+[2026-11-20T19:04:07Z] exit=0 (10.136s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-20T19:04:13Z] exit=0 (5.353s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-20T19:04:14Z] exit=0 (0.8s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-20T19:04:14Z] exit=0 (0.697s) docker start sdn-controller
+[2026-11-20T19:04:17Z] exit=0 (0.083s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-20T19:04:18Z] exit=0 (0.864s) docker start sdn-controller
+[2026-11-20T19:04:36Z] exit=1 (14.581s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-20T19:05:41Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T19:05:42Z] exit=0 (0.938s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-20T19:05:42Z] exit=0 (0.166s) docker start sdn-controller
+[2026-11-20T19:06:30Z] exit=1 (45.057s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-20T19:07:24Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T19:07:25Z] exit=0 (0.303s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-20T19:07:25Z] exit=0 (0.419s) docker start sdn-controller
+[2026-11-20T19:08:07Z] exit=1 (38.894s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-20T19:09:01Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T19:09:12Z] exit=0 (10.975s) docker stop sdn-controller
+[2026-11-20T19:09:12Z] exit=0 (0.282s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,arp,actions=NORMAL
+[2026-11-20T19:09:12Z] exit=0 (0.215s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,in_port=24,dl_src=02:00:00:00:00:42,actions=NORMAL
+[2026-11-20T19:09:12Z] exit=0 (0.128s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,actions=NORMAL
+[2026-11-20T19:09:27Z] exit=0 (15.204s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-20T19:09:35Z] exit=0 (7.313s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-20T19:09:35Z] exit=0 (0.58s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-20T19:09:39Z] exit=0 (3.489s) docker start sdn-controller
+[2026-11-20T19:09:42Z] exit=0 (0.123s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-20T19:09:42Z] exit=0 (0.219s) docker start sdn-controller
+[2026-11-20T19:10:02Z] exit=0 (16.935s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-20T19:10:09Z] exit=0 (7.25s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-20T19:10:24Z] exit=0 (15.04s) docker stop sdn-controller
+[2026-11-20T19:10:25Z] exit=0 (0.196s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,arp,actions=NORMAL
+[2026-11-20T19:10:25Z] exit=0 (0.211s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,in_port=24,dl_src=02:00:00:00:00:42,actions=NORMAL
+[2026-11-20T19:10:25Z] exit=0 (0.313s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,actions=NORMAL
+[2026-11-20T19:10:35Z] exit=0 (10.205s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-20T19:10:40Z] exit=0 (5.123s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-20T19:10:41Z] exit=0 (0.08s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-20T19:10:41Z] exit=0 (0.429s) docker start sdn-controller
+[2026-11-20T19:10:44Z] exit=0 (0.079s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-20T19:10:44Z] exit=0 (0.114s) docker start sdn-controller
+[2026-11-20T19:10:57Z] exit=0 (10.068s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-20T19:11:02Z] exit=0 (4.757s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-20T19:21:38Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T19:21:38Z] exit=0 (0.251s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-20T19:21:39Z] exit=0 (0.34s) docker start sdn-controller
+[2026-11-20T19:22:21Z] exit=1 (38.869s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-20T19:23:34Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T19:23:45Z] exit=0 (10.567s) docker stop sdn-controller
+[2026-11-20T19:23:45Z] exit=0 (0.13s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,arp,actions=NORMAL
+[2026-11-20T19:23:45Z] exit=0 (0.107s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,in_port=24,dl_src=02:00:00:00:00:42,actions=NORMAL
+[2026-11-20T19:23:45Z] exit=0 (0.085s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,actions=NORMAL
+[2026-11-20T19:23:55Z] exit=0 (10.066s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-20T19:24:02Z] exit=0 (6.719s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-20T19:24:02Z] exit=0 (0.169s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-20T19:24:03Z] exit=0 (0.709s) docker start sdn-controller
+[2026-11-20T19:24:06Z] exit=0 (0.154s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-20T19:24:06Z] exit=0 (0.335s) docker start sdn-controller
+[2026-11-20T19:24:19Z] exit=0 (10.141s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-20T19:24:26Z] exit=0 (6.724s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-20T19:24:26Z] exit=0 (0.125s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-20T19:24:26Z] exit=0 (0.142s) docker start sdn-controller
+[2026-11-20T19:25:08Z] exit=1 (38.997s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-20T19:25:56Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T19:25:56Z] exit=0 (0.093s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-20T19:25:56Z] exit=0 (0.123s) docker start sdn-controller
+[2026-11-20T19:26:38Z] exit=1 (38.789s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-20T19:27:31Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T19:27:31Z] exit=0 (0.109s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-20T19:27:31Z] exit=0 (0.276s) docker start sdn-controller
+[2026-11-20T19:28:20Z] exit=1 (45.049s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-20T19:29:11Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T19:29:21Z] exit=0 (10.439s) docker stop sdn-controller
+[2026-11-20T19:29:22Z] exit=0 (0.149s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,arp,actions=NORMAL
+[2026-11-20T19:29:22Z] exit=0 (0.108s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,in_port=24,dl_src=02:00:00:00:00:42,actions=NORMAL
+[2026-11-20T19:29:22Z] exit=0 (0.128s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,actions=NORMAL
+[2026-11-20T19:29:37Z] exit=0 (15.085s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-20T19:29:43Z] exit=0 (5.895s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-20T19:29:43Z] exit=0 (0.229s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-20T19:29:43Z] exit=0 (0.504s) docker start sdn-controller
+[2026-11-20T19:29:47Z] exit=0 (0.087s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-20T19:29:47Z] exit=0 (0.184s) docker start sdn-controller
+[2026-11-20T19:30:35Z] exit=1 (45.052s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-20T19:31:41Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T19:31:41Z] exit=0 (0.208s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-20T19:31:41Z] exit=0 (0.309s) docker start sdn-controller
+[2026-11-20T19:37:31Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T19:37:31Z] exit=0 (0.166s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-20T19:37:31Z] exit=0 (0.219s) docker start sdn-controller
+[2026-11-20T19:38:19Z] exit=1 (45.049s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-20T19:39:42Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T19:39:53Z] exit=0 (10.736s) docker stop sdn-controller
+[2026-11-20T19:39:53Z] exit=0 (0.293s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,arp,actions=NORMAL
+[2026-11-20T19:39:54Z] exit=0 (0.238s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,in_port=24,dl_src=02:00:00:00:00:42,actions=NORMAL
+[2026-11-20T19:39:54Z] exit=0 (0.235s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,actions=NORMAL
+[2026-11-20T19:40:04Z] exit=0 (10.524s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-20T19:40:14Z] exit=0 (9.232s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-20T19:40:14Z] exit=0 (0.437s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-20T19:40:15Z] exit=0 (1.227s) docker start sdn-controller
+[2026-11-20T19:40:20Z] exit=0 (1.912s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-20T19:40:21Z] exit=0 (0.851s) docker start sdn-controller
+[2026-11-20T19:40:37Z] exit=0 (12.247s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-20T19:40:47Z] exit=0 (10.966s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-20T19:40:48Z] exit=0 (0.241s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-20T19:40:48Z] exit=0 (0.519s) docker start sdn-controller
+[2026-11-20T19:41:31Z] exit=1 (39.483s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-20T19:42:40Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T19:42:40Z] exit=0 (0.17s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-20T19:42:41Z] exit=0 (0.993s) docker start sdn-controller
+[2026-11-20T19:43:29Z] exit=1 (45.058s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-20T20:23:41Z] exit=1 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T20:24:05Z] exit=1 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T20:24:23Z] exit=1 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T22:58:27Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T22:58:28Z] exit=0 (0.372s) docker restart sdn-iperf3
+[2026-11-20T22:58:30Z] exit=0 (0.053s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-20T22:58:30Z] exit=0 (0.079s) docker start sdn-controller
+[2026-11-20T22:58:56Z] exit=1 (22.838s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-20T22:59:41Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T22:59:41Z] exit=0 (0.301s) docker restart sdn-iperf3
+[2026-11-20T22:59:53Z] exit=0 (10.277s) docker stop sdn-controller
+[2026-11-20T22:59:54Z] exit=0 (0.05s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,arp,actions=NORMAL
+[2026-11-20T22:59:54Z] exit=0 (0.045s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,in_port=24,dl_src=02:00:00:00:00:42,actions=NORMAL
+[2026-11-20T22:59:54Z] exit=0 (0.048s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,actions=NORMAL
+[2026-11-20T23:00:04Z] exit=0 (10.048s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-20T23:00:08Z] exit=0 (4.167s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-20T23:00:08Z] exit=0 (0.046s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-20T23:00:08Z] exit=0 (0.224s) docker start sdn-controller
+[2026-11-20T23:00:11Z] exit=0 (0.061s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-20T23:00:11Z] exit=0 (0.077s) docker start sdn-controller
+[2026-11-20T23:00:37Z] exit=1 (22.794s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-20T23:01:11Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T23:01:11Z] exit=0 (0.369s) docker restart sdn-iperf3
+[2026-11-20T23:01:13Z] exit=0 (0.047s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-20T23:01:13Z] exit=0 (0.081s) docker start sdn-controller
+[2026-11-20T23:01:55Z] exit=1 (39.131s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-21T01:40:22Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T01:40:23Z] exit=1 (0.152s) docker rm -sf sdn-iperf3
+[2026-11-21T01:40:23Z] exit=0 (0.48s) docker compose -f infra/docker-compose.yml up -d iperf3srv
+[2026-11-21T01:40:25Z] exit=0 (1.049s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 1 -J
+[2026-11-21T01:40:25Z] exit=0 (0.071s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T01:40:25Z] exit=0 (0.093s) docker start sdn-controller
+[2026-11-21T01:41:07Z] exit=1 (38.956s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-21T01:41:56Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T01:41:56Z] exit=1 (0.175s) docker rm -sf sdn-iperf3
+[2026-11-21T01:41:57Z] exit=0 (0.467s) docker compose -f infra/docker-compose.yml up -d iperf3srv
+[2026-11-21T01:41:59Z] exit=0 (1.043s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 1 -J
+[2026-11-21T01:42:09Z] exit=0 (10.318s) docker stop sdn-controller
+[2026-11-21T01:42:09Z] exit=0 (0.084s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,arp,actions=NORMAL
+[2026-11-21T01:42:09Z] exit=0 (0.057s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,in_port=24,dl_src=02:00:00:00:00:42,actions=NORMAL
+[2026-11-21T01:42:09Z] exit=0 (0.065s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,actions=NORMAL
+[2026-11-21T01:42:19Z] exit=0 (10.032s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-21T01:42:23Z] exit=0 (4.128s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T01:42:23Z] exit=0 (0.066s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T01:42:24Z] exit=0 (0.243s) docker start sdn-controller
+[2026-11-21T01:42:27Z] exit=0 (0.051s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T01:42:27Z] exit=0 (0.087s) docker start sdn-controller
+[2026-11-21T01:43:10Z] exit=1 (40.042s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-21T01:43:47Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T01:43:47Z] exit=1 (0.144s) docker rm -sf sdn-iperf3
+[2026-11-21T01:43:47Z] exit=0 (0.526s) docker compose -f infra/docker-compose.yml up -d iperf3srv
+[2026-11-21T01:43:49Z] exit=0 (1.04s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 1 -J
+[2026-11-21T01:43:50Z] exit=0 (0.071s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T01:43:50Z] exit=0 (0.088s) docker start sdn-controller
+[2026-11-21T01:45:04Z] exit=1 (71.179s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-21T02:10:40Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T02:10:41Z] exit=1 (0.106s) docker rm -sf sdn-iperf3
+[2026-11-21T02:10:41Z] exit=0 (0.395s) docker compose -f infra/docker-compose.yml up -d iperf3srv
+[2026-11-21T02:10:43Z] exit=0 (1.03s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 1 -J
+[2026-11-21T02:10:43Z] exit=0 (0.06s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T02:10:43Z] exit=0 (0.074s) docker start sdn-controller
+[2026-11-21T02:10:46Z] exit=0 (0.04s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T02:11:01Z] exit=0 (15.035s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-21T02:11:05Z] exit=0 (3.586s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T02:11:15Z] exit=0 (10.247s) docker stop sdn-controller
+[2026-11-21T02:11:15Z] exit=0 (0.053s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,arp,actions=NORMAL
+[2026-11-21T02:11:15Z] exit=0 (0.071s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,in_port=24,dl_src=02:00:00:00:00:42,actions=NORMAL
+[2026-11-21T02:11:15Z] exit=0 (0.057s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,actions=NORMAL
+[2026-11-21T02:11:30Z] exit=0 (15.04s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-21T02:11:34Z] exit=0 (4.173s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T02:11:34Z] exit=0 (0.061s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T02:11:36Z] exit=0 (1.775s) docker start sdn-controller
+[2026-11-21T02:11:39Z] exit=0 (0.062s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T02:11:39Z] exit=0 (0.061s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T02:11:39Z] exit=0 (0.103s) docker start sdn-controller
+[2026-11-21T02:11:43Z] exit=0 (0.065s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T02:11:53Z] exit=0 (10.061s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-21T02:11:57Z] exit=0 (4.543s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T02:12:08Z] exit=0 (10.658s) docker stop sdn-controller
+[2026-11-21T02:12:08Z] exit=0 (0.13s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,arp,actions=NORMAL
+[2026-11-21T02:12:08Z] exit=0 (0.11s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,in_port=24,dl_src=02:00:00:00:00:42,actions=NORMAL
+[2026-11-21T02:12:08Z] exit=0 (0.105s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,actions=NORMAL
+[2026-11-21T02:12:18Z] exit=0 (10.09s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-21T02:12:22Z] exit=0 (4.186s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T02:12:23Z] exit=0 (0.057s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T02:12:23Z] exit=0 (0.302s) docker start sdn-controller
+[2026-11-21T02:12:26Z] exit=0 (0.059s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T02:51:10Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T02:51:11Z] exit=1 (0.805s) docker rm -sf sdn-iperf3
+[2026-11-21T02:51:13Z] exit=0 (1.607s) docker compose -f infra/docker-compose.yml up -d iperf3srv
+[2026-11-21T02:51:15Z] exit=0 (1.173s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 1 -J
+[2026-11-21T02:51:15Z] exit=0 (0.268s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T02:51:16Z] exit=0 (0.461s) docker start sdn-controller
+[2026-11-21T02:51:19Z] exit=0 (0.071s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T02:51:34Z] exit=0 (15.055s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-21T02:51:38Z] exit=0 (4.253s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T02:51:48Z] exit=0 (10.323s) docker stop sdn-controller
+[2026-11-21T02:51:48Z] exit=0 (0.095s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,arp,actions=NORMAL
+[2026-11-21T02:51:48Z] exit=0 (0.041s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,in_port=24,dl_src=02:00:00:00:00:42,actions=NORMAL
+[2026-11-21T02:51:49Z] exit=0 (0.042s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,actions=NORMAL
+[2026-11-21T02:52:04Z] exit=0 (15.037s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-21T02:52:07Z] exit=0 (3.781s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T02:52:07Z] exit=0 (0.055s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T02:52:08Z] exit=0 (0.246s) docker start sdn-controller
+[2026-11-21T02:52:11Z] exit=0 (0.048s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T02:52:11Z] exit=0 (0.051s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T02:52:11Z] exit=0 (0.086s) docker start sdn-controller
+[2026-11-21T02:52:14Z] exit=0 (0.066s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T02:52:24Z] exit=0 (10.069s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-21T02:52:29Z] exit=0 (5.293s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T02:52:40Z] exit=0 (10.452s) docker stop sdn-controller
+[2026-11-21T02:52:40Z] exit=0 (0.058s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,arp,actions=NORMAL
+[2026-11-21T02:52:40Z] exit=0 (0.057s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,in_port=24,dl_src=02:00:00:00:00:42,actions=NORMAL
+[2026-11-21T02:52:40Z] exit=0 (0.049s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,actions=NORMAL
+[2026-11-21T02:52:50Z] exit=0 (10.033s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-21T02:52:54Z] exit=0 (4.166s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T02:52:54Z] exit=0 (0.053s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T02:52:54Z] exit=0 (0.271s) docker start sdn-controller
+[2026-11-21T02:52:57Z] exit=0 (0.059s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T02:53:49Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T02:53:49Z] exit=1 (0.197s) docker rm -sf sdn-iperf3
+[2026-11-21T02:53:50Z] exit=0 (0.549s) docker compose -f infra/docker-compose.yml up -d iperf3srv
+[2026-11-21T02:53:52Z] exit=0 (1.072s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 1 -J
+[2026-11-21T02:54:04Z] exit=0 (11.831s) docker stop sdn-controller
+[2026-11-21T02:54:04Z] exit=0 (0.143s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,arp,actions=NORMAL
+[2026-11-21T02:54:04Z] exit=0 (0.173s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,in_port=24,dl_src=02:00:00:00:00:42,actions=NORMAL
+[2026-11-21T02:54:04Z] exit=0 (0.11s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,actions=NORMAL
+[2026-11-21T02:54:14Z] exit=0 (10.065s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-21T02:54:28Z] exit=0 (13.757s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T02:54:31Z] exit=0 (2.921s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T02:54:33Z] exit=0 (2.007s) docker start sdn-controller
+[2026-11-21T02:54:36Z] exit=0 (0.065s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T02:54:36Z] exit=0 (0.063s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T02:54:36Z] exit=0 (0.102s) docker start sdn-controller
+[2026-11-21T02:54:39Z] exit=0 (0.056s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T02:54:49Z] exit=0 (10.058s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-21T02:54:54Z] exit=0 (4.301s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T02:54:54Z] exit=0 (0.055s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T02:54:54Z] exit=0 (0.09s) docker start sdn-controller
+[2026-11-21T02:54:57Z] exit=0 (0.059s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T02:55:12Z] exit=0 (15.055s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-21T02:55:16Z] exit=0 (4.221s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T02:55:26Z] exit=0 (10.267s) docker stop sdn-controller
+[2026-11-21T02:55:27Z] exit=0 (0.057s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,arp,actions=NORMAL
+[2026-11-21T02:55:27Z] exit=0 (0.059s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,in_port=24,dl_src=02:00:00:00:00:42,actions=NORMAL
+[2026-11-21T02:55:27Z] exit=0 (0.054s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,actions=NORMAL
+[2026-11-21T02:55:42Z] exit=0 (15.042s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-21T02:55:46Z] exit=0 (4.344s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T02:55:46Z] exit=0 (0.059s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T02:55:46Z] exit=0 (0.265s) docker start sdn-controller
+[2026-11-21T02:55:49Z] exit=0 (0.064s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T02:56:39Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T02:56:39Z] exit=1 (0.172s) docker rm -sf sdn-iperf3
+[2026-11-21T02:56:40Z] exit=0 (0.625s) docker compose -f infra/docker-compose.yml up -d iperf3srv
+[2026-11-21T02:56:42Z] exit=0 (1.038s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 1 -J
+[2026-11-21T02:56:42Z] exit=0 (0.058s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T02:56:42Z] exit=0 (0.102s) docker start sdn-controller
+[2026-11-21T02:56:45Z] exit=0 (0.075s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T02:57:00Z] exit=0 (15.078s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-21T02:57:04Z] exit=0 (3.842s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T02:57:14Z] exit=0 (10.247s) docker stop sdn-controller
+[2026-11-21T02:57:14Z] exit=0 (0.061s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,arp,actions=NORMAL
+[2026-11-21T02:57:14Z] exit=0 (0.044s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,in_port=24,dl_src=02:00:00:00:00:42,actions=NORMAL
+[2026-11-21T02:57:14Z] exit=0 (0.049s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,actions=NORMAL
+[2026-11-21T02:57:24Z] exit=0 (10.042s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-21T02:57:28Z] exit=0 (3.954s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T02:57:28Z] exit=0 (0.046s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T02:57:28Z] exit=0 (0.248s) docker start sdn-controller
+[2026-11-21T02:57:31Z] exit=0 (0.048s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T02:57:42Z] exit=0 (10.283s) docker stop sdn-controller
+[2026-11-21T02:57:42Z] exit=0 (0.045s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,arp,actions=NORMAL
+[2026-11-21T02:57:42Z] exit=0 (0.044s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,in_port=24,dl_src=02:00:00:00:00:42,actions=NORMAL
+[2026-11-21T02:57:42Z] exit=0 (0.047s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,actions=NORMAL
+[2026-11-21T02:57:57Z] exit=0 (15.033s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-21T02:58:01Z] exit=0 (3.772s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T02:58:01Z] exit=0 (0.048s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T02:58:01Z] exit=0 (0.206s) docker start sdn-controller
+[2026-11-21T02:58:04Z] exit=0 (0.047s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T02:58:04Z] exit=0 (0.052s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T02:58:04Z] exit=0 (0.086s) docker start sdn-controller
+[2026-11-21T02:58:07Z] exit=0 (0.044s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T02:58:17Z] exit=0 (10.043s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-21T02:58:21Z] exit=0 (3.859s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T02:59:02Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T02:59:02Z] exit=1 (0.084s) docker rm -sf sdn-iperf3
+[2026-11-21T02:59:03Z] exit=0 (0.349s) docker compose -f infra/docker-compose.yml up -d iperf3srv
+[2026-11-21T02:59:05Z] exit=0 (1.058s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 1 -J
+[2026-11-21T02:59:05Z] exit=0 (0.06s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T02:59:05Z] exit=0 (0.088s) docker start sdn-controller
+[2026-11-21T02:59:08Z] exit=0 (0.045s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T02:59:23Z] exit=0 (15.057s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-21T02:59:27Z] exit=0 (3.846s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T02:59:27Z] exit=0 (0.052s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T02:59:27Z] exit=0 (0.071s) docker start sdn-controller
+[2026-11-21T02:59:30Z] exit=0 (0.051s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T02:59:40Z] exit=0 (10.041s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-21T02:59:44Z] exit=0 (3.878s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T02:59:54Z] exit=0 (10.33s) docker stop sdn-controller
+[2026-11-21T02:59:54Z] exit=0 (0.047s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,arp,actions=NORMAL
+[2026-11-21T02:59:54Z] exit=0 (0.052s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,in_port=24,dl_src=02:00:00:00:00:42,actions=NORMAL
+[2026-11-21T02:59:54Z] exit=0 (0.044s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,actions=NORMAL
+[2026-11-21T03:00:09Z] exit=0 (15.033s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-21T03:00:14Z] exit=0 (4.411s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T03:00:14Z] exit=0 (0.054s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T03:00:14Z] exit=0 (0.26s) docker start sdn-controller
+[2026-11-21T03:00:17Z] exit=0 (0.062s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T03:00:28Z] exit=0 (10.337s) docker stop sdn-controller
+[2026-11-21T03:00:28Z] exit=0 (0.058s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,arp,actions=NORMAL
+[2026-11-21T03:00:28Z] exit=0 (0.059s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,in_port=24,dl_src=02:00:00:00:00:42,actions=NORMAL
+[2026-11-21T03:00:28Z] exit=0 (0.068s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,actions=NORMAL
+[2026-11-21T03:00:38Z] exit=0 (10.045s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-21T03:00:42Z] exit=0 (4.315s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T03:00:42Z] exit=0 (0.049s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T03:00:42Z] exit=0 (0.191s) docker start sdn-controller
+[2026-11-21T03:00:45Z] exit=0 (0.048s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T03:01:22Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T03:01:22Z] exit=1 (0.259s) docker rm -sf sdn-iperf3
+[2026-11-21T03:01:23Z] exit=0 (0.633s) docker compose -f infra/docker-compose.yml up -d iperf3srv
+[2026-11-21T03:01:25Z] exit=0 (1.054s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 1 -J
+[2026-11-21T03:01:35Z] exit=0 (10.28s) docker stop sdn-controller
+[2026-11-21T03:01:35Z] exit=0 (0.038s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,arp,actions=NORMAL
+[2026-11-21T03:01:35Z] exit=0 (0.042s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,in_port=24,dl_src=02:00:00:00:00:42,actions=NORMAL
+[2026-11-21T03:01:35Z] exit=0 (0.038s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,actions=NORMAL
+[2026-11-21T03:01:50Z] exit=0 (15.031s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-21T03:01:54Z] exit=0 (3.818s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T03:01:54Z] exit=0 (0.058s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T03:01:54Z] exit=0 (0.211s) docker start sdn-controller
+[2026-11-21T03:01:57Z] exit=0 (0.051s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T03:01:57Z] exit=0 (0.054s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T03:01:57Z] exit=0 (0.093s) docker start sdn-controller
+[2026-11-21T03:02:01Z] exit=0 (0.06s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T03:02:16Z] exit=0 (15.056s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-21T03:02:20Z] exit=0 (4.095s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T03:02:30Z] exit=0 (10.292s) docker stop sdn-controller
+[2026-11-21T03:02:30Z] exit=0 (0.055s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,arp,actions=NORMAL
+[2026-11-21T03:02:30Z] exit=0 (0.051s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,in_port=24,dl_src=02:00:00:00:00:42,actions=NORMAL
+[2026-11-21T03:02:30Z] exit=0 (0.061s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,actions=NORMAL
+[2026-11-21T03:02:40Z] exit=0 (10.049s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-21T03:02:44Z] exit=0 (4.108s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T03:02:44Z] exit=0 (0.055s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T03:02:45Z] exit=0 (0.249s) docker start sdn-controller
+[2026-11-21T03:02:48Z] exit=0 (0.051s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T03:02:48Z] exit=0 (0.06s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T03:02:48Z] exit=0 (0.095s) docker start sdn-controller
+[2026-11-21T03:02:51Z] exit=0 (0.048s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T03:03:01Z] exit=0 (10.052s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-21T03:03:05Z] exit=0 (4.078s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T03:03:45Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T03:03:46Z] exit=1 (0.246s) docker rm -sf sdn-iperf3
+[2026-11-21T03:03:46Z] exit=0 (0.586s) docker compose -f infra/docker-compose.yml up -d iperf3srv
+[2026-11-21T03:03:48Z] exit=0 (1.047s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 1 -J
+[2026-11-21T03:03:48Z] exit=0 (0.062s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T03:03:49Z] exit=0 (0.103s) docker start sdn-controller
+[2026-11-21T03:03:52Z] exit=0 (0.059s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T03:04:02Z] exit=0 (10.054s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-21T03:04:06Z] exit=0 (4.172s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T03:04:06Z] exit=0 (0.057s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T03:04:06Z] exit=0 (0.085s) docker start sdn-controller
+[2026-11-21T03:04:09Z] exit=0 (0.056s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T03:04:24Z] exit=0 (15.052s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-21T03:04:28Z] exit=0 (4.298s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T03:04:39Z] exit=0 (10.237s) docker stop sdn-controller
+[2026-11-21T03:04:39Z] exit=0 (0.053s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,arp,actions=NORMAL
+[2026-11-21T03:04:39Z] exit=0 (0.068s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,in_port=24,dl_src=02:00:00:00:00:42,actions=NORMAL
+[2026-11-21T03:04:39Z] exit=0 (0.071s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,actions=NORMAL
+[2026-11-21T03:04:49Z] exit=0 (10.042s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-21T03:04:53Z] exit=0 (4.447s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T03:04:53Z] exit=0 (0.109s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T03:04:54Z] exit=0 (0.716s) docker start sdn-controller
+[2026-11-21T03:04:57Z] exit=0 (0.049s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T03:05:07Z] exit=0 (10.342s) docker stop sdn-controller
+[2026-11-21T03:05:08Z] exit=0 (0.063s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,arp,actions=NORMAL
+[2026-11-21T03:05:08Z] exit=0 (0.056s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,in_port=24,dl_src=02:00:00:00:00:42,actions=NORMAL
+[2026-11-21T03:05:08Z] exit=0 (0.059s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,actions=NORMAL
+[2026-11-21T03:05:23Z] exit=0 (15.058s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-21T03:05:27Z] exit=0 (4.122s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T03:05:27Z] exit=0 (0.056s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T03:05:27Z] exit=0 (0.229s) docker start sdn-controller
+[2026-11-21T03:05:30Z] exit=0 (0.051s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T03:08:15Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T03:08:16Z] exit=1 (0.654s) docker rm -sf sdn-iperf3
+[2026-11-21T03:08:18Z] exit=0 (2.206s) docker compose -f infra/docker-compose.yml up -d iperf3srv
+[2026-11-21T03:08:21Z] exit=0 (1.783s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 1 -J
+[2026-11-21T03:08:21Z] exit=0 (0.367s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T03:08:22Z] exit=0 (0.421s) docker start sdn-controller
+[2026-11-21T03:08:25Z] exit=0 (0.371s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T03:08:35Z] exit=0 (10.358s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-21T03:08:48Z] exit=0 (13.067s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T03:09:00Z] exit=0 (11.834s) docker stop sdn-controller
+[2026-11-21T03:09:01Z] exit=0 (0.394s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,arp,actions=NORMAL
+[2026-11-21T03:09:01Z] exit=0 (0.358s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,in_port=24,dl_src=02:00:00:00:00:42,actions=NORMAL
+[2026-11-21T03:09:01Z] exit=0 (0.229s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,actions=NORMAL
+[2026-11-21T03:09:11Z] exit=0 (10.145s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-21T03:09:21Z] exit=0 (9.403s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T03:09:21Z] exit=0 (0.257s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T03:09:22Z] exit=0 (1.017s) docker start sdn-controller
+[2026-11-21T03:09:26Z] exit=0 (0.432s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T03:09:37Z] exit=0 (11.081s) docker stop sdn-controller
+[2026-11-21T03:09:37Z] exit=0 (0.329s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,arp,actions=NORMAL
+[2026-11-21T03:09:37Z] exit=0 (0.284s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,in_port=24,dl_src=02:00:00:00:00:42,actions=NORMAL
+[2026-11-21T03:09:37Z] exit=0 (0.228s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,actions=NORMAL
+[2026-11-21T03:09:53Z] exit=0 (15.136s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-21T03:10:02Z] exit=0 (9.098s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T03:10:02Z] exit=0 (0.279s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T03:10:03Z] exit=0 (1.248s) docker start sdn-controller
+[2026-11-21T03:10:07Z] exit=0 (0.273s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T03:10:07Z] exit=0 (0.256s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T03:10:07Z] exit=0 (0.471s) docker start sdn-controller
+[2026-11-21T03:10:10Z] exit=0 (0.211s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T03:10:26Z] exit=0 (15.207s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-21T03:10:35Z] exit=0 (8.942s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T03:11:53Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T03:11:53Z] exit=1 (0.112s) docker rm -sf sdn-iperf3
+[2026-11-21T03:11:54Z] exit=0 (0.626s) docker compose -f infra/docker-compose.yml up -d iperf3srv
+[2026-11-21T03:11:56Z] exit=0 (1.05s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 1 -J
+[2026-11-21T03:11:56Z] exit=0 (0.059s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T03:11:56Z] exit=0 (0.094s) docker start sdn-controller
+[2026-11-21T03:11:59Z] exit=0 (0.058s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T03:12:09Z] exit=0 (10.043s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-21T03:12:13Z] exit=0 (3.997s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T03:12:23Z] exit=0 (10.243s) docker stop sdn-controller
+[2026-11-21T03:12:23Z] exit=0 (0.06s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,arp,actions=NORMAL
+[2026-11-21T03:12:23Z] exit=0 (0.061s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,in_port=24,dl_src=02:00:00:00:00:42,actions=NORMAL
+[2026-11-21T03:12:23Z] exit=0 (0.067s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,actions=NORMAL
+[2026-11-21T03:12:38Z] exit=0 (15.05s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-21T03:12:43Z] exit=0 (4.118s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T03:12:43Z] exit=0 (0.06s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T03:12:43Z] exit=0 (0.263s) docker start sdn-controller
+[2026-11-21T03:12:46Z] exit=0 (0.052s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T03:12:46Z] exit=0 (0.047s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T03:12:46Z] exit=0 (0.085s) docker start sdn-controller
+[2026-11-21T03:12:49Z] exit=0 (0.056s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T03:13:04Z] exit=0 (15.051s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-21T03:13:08Z] exit=0 (4.068s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T03:13:18Z] exit=0 (10.212s) docker stop sdn-controller
+[2026-11-21T03:13:19Z] exit=0 (0.065s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,arp,actions=NORMAL
+[2026-11-21T03:13:19Z] exit=0 (0.062s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,in_port=24,dl_src=02:00:00:00:00:42,actions=NORMAL
+[2026-11-21T03:13:19Z] exit=0 (0.07s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,actions=NORMAL
+[2026-11-21T03:13:29Z] exit=0 (10.045s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-21T03:13:33Z] exit=0 (4.268s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T03:13:33Z] exit=0 (0.059s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T03:13:33Z] exit=0 (0.255s) docker start sdn-controller
+[2026-11-21T03:13:36Z] exit=0 (0.057s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T03:14:16Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T03:14:17Z] exit=1 (0.169s) docker rm -sf sdn-iperf3
+[2026-11-21T03:14:17Z] exit=0 (0.559s) docker compose -f infra/docker-compose.yml up -d iperf3srv
+[2026-11-21T03:14:19Z] exit=0 (1.066s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 1 -J
+[2026-11-21T03:14:19Z] exit=0 (0.062s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T03:14:19Z] exit=0 (0.109s) docker start sdn-controller
+[2026-11-21T03:14:22Z] exit=0 (0.045s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T03:14:32Z] exit=0 (10.062s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-21T03:14:37Z] exit=0 (4.166s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T03:14:37Z] exit=0 (0.054s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T03:14:37Z] exit=0 (0.105s) docker start sdn-controller
+[2026-11-21T03:14:40Z] exit=0 (0.057s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T03:14:55Z] exit=0 (15.057s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-21T03:14:59Z] exit=0 (4.041s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T03:15:09Z] exit=0 (10.239s) docker stop sdn-controller
+[2026-11-21T03:15:09Z] exit=0 (0.054s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,arp,actions=NORMAL
+[2026-11-21T03:15:09Z] exit=0 (0.063s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,in_port=24,dl_src=02:00:00:00:00:42,actions=NORMAL
+[2026-11-21T03:15:09Z] exit=0 (0.058s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,actions=NORMAL
+[2026-11-21T03:15:19Z] exit=0 (10.05s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-21T03:15:24Z] exit=0 (4.184s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T03:15:24Z] exit=0 (0.067s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T03:15:24Z] exit=0 (0.262s) docker start sdn-controller
+[2026-11-21T03:15:27Z] exit=0 (0.055s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T03:15:37Z] exit=0 (10.31s) docker stop sdn-controller
+[2026-11-21T03:15:37Z] exit=0 (0.053s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,arp,actions=NORMAL
+[2026-11-21T03:15:37Z] exit=0 (0.056s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,in_port=24,dl_src=02:00:00:00:00:42,actions=NORMAL
+[2026-11-21T03:15:37Z] exit=0 (0.066s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,actions=NORMAL
+[2026-11-21T03:15:52Z] exit=0 (15.043s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-21T03:15:57Z] exit=0 (4.191s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T03:15:57Z] exit=0 (0.058s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T03:15:57Z] exit=0 (0.261s) docker start sdn-controller
+[2026-11-21T03:16:00Z] exit=0 (0.06s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T03:16:40Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T03:16:40Z] exit=1 (0.151s) docker rm -sf sdn-iperf3
+[2026-11-21T03:16:41Z] exit=0 (0.598s) docker compose -f infra/docker-compose.yml up -d iperf3srv
+[2026-11-21T03:16:43Z] exit=0 (1.042s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 1 -J
+[2026-11-21T03:16:43Z] exit=0 (0.081s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T03:16:43Z] exit=0 (0.107s) docker start sdn-controller
+[2026-11-21T03:16:46Z] exit=0 (0.053s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T03:16:56Z] exit=0 (10.051s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-21T03:17:00Z] exit=0 (4.229s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T03:17:11Z] exit=0 (10.245s) docker stop sdn-controller
+[2026-11-21T03:17:11Z] exit=0 (0.062s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,arp,actions=NORMAL
+[2026-11-21T03:17:11Z] exit=0 (0.066s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,in_port=24,dl_src=02:00:00:00:00:42,actions=NORMAL
+[2026-11-21T03:17:11Z] exit=0 (0.131s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,actions=NORMAL
+[2026-11-21T03:17:26Z] exit=0 (15.043s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-21T03:17:30Z] exit=0 (4.091s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T03:17:30Z] exit=0 (0.057s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T03:17:30Z] exit=0 (0.237s) docker start sdn-controller
+[2026-11-21T03:17:33Z] exit=0 (0.055s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T03:17:33Z] exit=0 (0.065s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T03:17:34Z] exit=0 (0.103s) docker start sdn-controller
+[2026-11-21T03:17:37Z] exit=0 (0.062s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)
+[2026-11-21T03:17:52Z] exit=0 (15.057s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -u -b 100M -t 15 -J
+[2026-11-21T03:17:56Z] exit=0 (4.2s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T03:18:06Z] exit=0 (10.23s) docker stop sdn-controller
+[2026-11-21T03:18:06Z] exit=0 (0.05s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,arp,actions=NORMAL
+[2026-11-21T03:18:06Z] exit=0 (0.049s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,in_port=24,dl_src=02:00:00:00:00:42,actions=NORMAL
+[2026-11-21T03:18:06Z] exit=0 (0.058s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=100,ip,actions=NORMAL
+[2026-11-21T03:18:16Z] exit=0 (10.042s) sudo -E ip netns exec lab-dev01 iperf3 -c 10.20.0.200 -t 10 -J
+[2026-11-21T03:18:20Z] exit=0 (3.965s) sudo -E ip netns exec lab-dev02 python3 /home/enier/Projects/sdn/bench/tests/sendtools.py pings --dst 10.20.0.200 --n 50
+[2026-11-21T03:18:20Z] exit=0 (0.056s) sudo ovs-ofctl -O OpenFlow13 del-flows br0
+[2026-11-21T03:18:21Z] exit=0 (0.241s) docker start sdn-controller
+[2026-11-21T03:18:24Z] exit=0 (0.054s) sudo ovs-ofctl -O OpenFlow13 add-flow br0 priority=0,actions=controller(max_len=65509)

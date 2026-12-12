@@ -1,0 +1,9 @@
+repeticion,condicion,serie,accion,p95_ms,real_s,timeout_s
+5,accion=bloqueo,k6,bloqueo,294.59,,
+5,accion=restablecer,k6,restablecer,3.89,,
+5,accion=tasa,k6,tasa,4.13,,
+5,accion=tasa,caducidad,,,10.127,10
+5,accion=redireccion,k6,redireccion,2.7,,
+5,accion=redireccion,caducidad,,,10.141,10
+5,accion=cuarentena,k6,cuarentena,2.48,,
+5,accion=cuarentena,caducidad,,,10.347,10

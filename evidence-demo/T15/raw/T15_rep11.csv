@@ -1,0 +1,4 @@
+repeticion,condicion,serie,componente,cpu,escala,ram_mb
+11,escala=100,recursos,controller,0.64,100,34.23
+11,escala=50,recursos,controller,4.36,50,34.23
+11,escala=10,recursos,controller,0.45,10,34.21

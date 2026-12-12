@@ -1,0 +1,91 @@
+run_id,prueba,tarea,commit,repeticion,condicion,metrica,valor,unidad,warmup,real,estado,semilla,inicio_utc,fin_utc,notas
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,1,benigna,fp_por_hora,0.0,1/h,0,true,ok,20261120001,2026-11-21T06:20:36Z,2026-11-21T06:24:07Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,1,escenario=S5,recall_escenario,0,adimensional,0,true,ok,20261120001,2026-11-21T06:20:36Z,2026-11-21T06:24:07Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,1,escenario=S6,recall_escenario,0,adimensional,0,true,ok,20261120001,2026-11-21T06:20:36Z,2026-11-21T06:24:07Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,1,escenario=S4,recall_escenario,1,adimensional,0,true,ok,20261120001,2026-11-21T06:20:36Z,2026-11-21T06:24:07Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,1,escenario=S2,recall_escenario,0,adimensional,0,true,ok,20261120001,2026-11-21T06:20:36Z,2026-11-21T06:24:07Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,1,escenario=S1,recall_escenario,1,adimensional,0,true,ok,20261120001,2026-11-21T06:20:36Z,2026-11-21T06:24:07Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,1,escenario=S3,recall_escenario,0,adimensional,0,true,ok,20261120001,2026-11-21T06:20:36Z,2026-11-21T06:24:07Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,1,dataset,balance_clases,"{""normal"": 59, ""mqtt_flood"": 7, ""escaneo"": 60, ""slowloris"": 45}",conteo,0,true,ok,20261120001,2026-11-21T06:20:36Z,2026-11-21T06:24:07Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,1,dataset,solapamiento_division,0,conteo,0,true,ok,20261120001,2026-11-21T06:20:36Z,2026-11-21T06:24:07Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,2,benigna,fp_por_hora,0.0,1/h,0,true,ok,20261120002,2026-11-21T06:24:07Z,2026-11-21T06:27:30Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,2,escenario=S2,recall_escenario,1,adimensional,0,true,ok,20261120002,2026-11-21T06:24:07Z,2026-11-21T06:27:30Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,2,escenario=S6,recall_escenario,0,adimensional,0,true,ok,20261120002,2026-11-21T06:24:07Z,2026-11-21T06:27:30Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,2,escenario=S1,recall_escenario,1,adimensional,0,true,ok,20261120002,2026-11-21T06:24:07Z,2026-11-21T06:27:30Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,2,escenario=S3,recall_escenario,0,adimensional,0,true,ok,20261120002,2026-11-21T06:24:07Z,2026-11-21T06:27:30Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,2,escenario=S4,recall_escenario,1,adimensional,0,true,ok,20261120002,2026-11-21T06:24:07Z,2026-11-21T06:27:30Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,2,escenario=S5,recall_escenario,0,adimensional,0,true,ok,20261120002,2026-11-21T06:24:07Z,2026-11-21T06:27:30Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,2,dataset,balance_clases,"{""normal"": 59, ""mqtt_flood"": 7, ""escaneo"": 60, ""slowloris"": 45}",conteo,0,true,ok,20261120002,2026-11-21T06:24:07Z,2026-11-21T06:27:30Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,2,dataset,solapamiento_division,0,conteo,0,true,ok,20261120002,2026-11-21T06:24:07Z,2026-11-21T06:27:30Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,3,benigna,fp_por_hora,0.0,1/h,0,true,ok,20261120003,2026-11-21T06:27:30Z,2026-11-21T06:30:39Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,3,escenario=S2,recall_escenario,1,adimensional,0,true,ok,20261120003,2026-11-21T06:27:30Z,2026-11-21T06:30:39Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,3,escenario=S4,recall_escenario,1,adimensional,0,true,ok,20261120003,2026-11-21T06:27:30Z,2026-11-21T06:30:39Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,3,escenario=S3,recall_escenario,0,adimensional,0,true,ok,20261120003,2026-11-21T06:27:30Z,2026-11-21T06:30:39Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,3,escenario=S5,recall_escenario,0,adimensional,0,true,ok,20261120003,2026-11-21T06:27:30Z,2026-11-21T06:30:39Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,3,escenario=S6,recall_escenario,0,adimensional,0,true,ok,20261120003,2026-11-21T06:27:30Z,2026-11-21T06:30:39Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,3,escenario=S1,recall_escenario,1,adimensional,0,true,ok,20261120003,2026-11-21T06:27:30Z,2026-11-21T06:30:39Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,3,dataset,balance_clases,"{""normal"": 59, ""mqtt_flood"": 7, ""escaneo"": 60, ""slowloris"": 45}",conteo,0,true,ok,20261120003,2026-11-21T06:27:30Z,2026-11-21T06:30:39Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,3,dataset,solapamiento_division,0,conteo,0,true,ok,20261120003,2026-11-21T06:27:30Z,2026-11-21T06:30:39Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,4,benigna,fp_por_hora,0.0,1/h,0,true,ok,20261120004,2026-11-21T06:30:39Z,2026-11-21T06:34:01Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,4,escenario=S4,recall_escenario,1,adimensional,0,true,ok,20261120004,2026-11-21T06:30:39Z,2026-11-21T06:34:01Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,4,escenario=S5,recall_escenario,0,adimensional,0,true,ok,20261120004,2026-11-21T06:30:39Z,2026-11-21T06:34:01Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,4,escenario=S2,recall_escenario,1,adimensional,0,true,ok,20261120004,2026-11-21T06:30:39Z,2026-11-21T06:34:01Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,4,escenario=S1,recall_escenario,1,adimensional,0,true,ok,20261120004,2026-11-21T06:30:39Z,2026-11-21T06:34:01Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,4,escenario=S3,recall_escenario,0,adimensional,0,true,ok,20261120004,2026-11-21T06:30:39Z,2026-11-21T06:34:01Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,4,escenario=S6,recall_escenario,0,adimensional,0,true,ok,20261120004,2026-11-21T06:30:39Z,2026-11-21T06:34:01Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,4,dataset,balance_clases,"{""normal"": 59, ""mqtt_flood"": 7, ""escaneo"": 60, ""slowloris"": 45}",conteo,0,true,ok,20261120004,2026-11-21T06:30:39Z,2026-11-21T06:34:01Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,4,dataset,solapamiento_division,0,conteo,0,true,ok,20261120004,2026-11-21T06:30:39Z,2026-11-21T06:34:01Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,5,benigna,fp_por_hora,0.0,1/h,0,true,ok,20261120005,2026-11-21T06:34:01Z,2026-11-21T06:37:30Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,5,escenario=S4,recall_escenario,1,adimensional,0,true,ok,20261120005,2026-11-21T06:34:01Z,2026-11-21T06:37:30Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,5,escenario=S5,recall_escenario,0,adimensional,0,true,ok,20261120005,2026-11-21T06:34:01Z,2026-11-21T06:37:30Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,5,escenario=S2,recall_escenario,1,adimensional,0,true,ok,20261120005,2026-11-21T06:34:01Z,2026-11-21T06:37:30Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,5,escenario=S3,recall_escenario,0,adimensional,0,true,ok,20261120005,2026-11-21T06:34:01Z,2026-11-21T06:37:30Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,5,escenario=S1,recall_escenario,1,adimensional,0,true,ok,20261120005,2026-11-21T06:34:01Z,2026-11-21T06:37:30Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,5,escenario=S6,recall_escenario,0,adimensional,0,true,ok,20261120005,2026-11-21T06:34:01Z,2026-11-21T06:37:30Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,5,dataset,balance_clases,"{""normal"": 59, ""mqtt_flood"": 7, ""escaneo"": 60, ""slowloris"": 45}",conteo,0,true,ok,20261120005,2026-11-21T06:34:01Z,2026-11-21T06:37:30Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,5,dataset,solapamiento_division,0,conteo,0,true,ok,20261120005,2026-11-21T06:34:01Z,2026-11-21T06:37:30Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,6,benigna,fp_por_hora,0.0,1/h,0,true,ok,20261120006,2026-11-21T06:37:30Z,2026-11-21T06:40:54Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,6,escenario=S6,recall_escenario,0,adimensional,0,true,ok,20261120006,2026-11-21T06:37:30Z,2026-11-21T06:40:54Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,6,escenario=S5,recall_escenario,0,adimensional,0,true,ok,20261120006,2026-11-21T06:37:30Z,2026-11-21T06:40:54Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,6,escenario=S1,recall_escenario,1,adimensional,0,true,ok,20261120006,2026-11-21T06:37:30Z,2026-11-21T06:40:54Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,6,escenario=S2,recall_escenario,0,adimensional,0,true,ok,20261120006,2026-11-21T06:37:30Z,2026-11-21T06:40:54Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,6,escenario=S3,recall_escenario,1,adimensional,0,true,ok,20261120006,2026-11-21T06:37:30Z,2026-11-21T06:40:54Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,6,escenario=S4,recall_escenario,1,adimensional,0,true,ok,20261120006,2026-11-21T06:37:30Z,2026-11-21T06:40:54Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,6,dataset,balance_clases,"{""normal"": 59, ""mqtt_flood"": 7, ""escaneo"": 60, ""slowloris"": 45}",conteo,0,true,ok,20261120006,2026-11-21T06:37:30Z,2026-11-21T06:40:54Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,6,dataset,solapamiento_division,0,conteo,0,true,ok,20261120006,2026-11-21T06:37:30Z,2026-11-21T06:40:54Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,7,benigna,fp_por_hora,0.0,1/h,0,true,ok,20261120007,2026-11-21T06:40:54Z,2026-11-21T06:44:18Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,7,escenario=S1,recall_escenario,1,adimensional,0,true,ok,20261120007,2026-11-21T06:40:54Z,2026-11-21T06:44:18Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,7,escenario=S3,recall_escenario,0,adimensional,0,true,ok,20261120007,2026-11-21T06:40:54Z,2026-11-21T06:44:18Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,7,escenario=S4,recall_escenario,1,adimensional,0,true,ok,20261120007,2026-11-21T06:40:54Z,2026-11-21T06:44:18Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,7,escenario=S2,recall_escenario,0,adimensional,0,true,ok,20261120007,2026-11-21T06:40:54Z,2026-11-21T06:44:18Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,7,escenario=S5,recall_escenario,0,adimensional,0,true,ok,20261120007,2026-11-21T06:40:54Z,2026-11-21T06:44:18Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,7,escenario=S6,recall_escenario,0,adimensional,0,true,ok,20261120007,2026-11-21T06:40:54Z,2026-11-21T06:44:18Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,7,dataset,balance_clases,"{""normal"": 59, ""mqtt_flood"": 7, ""escaneo"": 60, ""slowloris"": 45}",conteo,0,true,ok,20261120007,2026-11-21T06:40:54Z,2026-11-21T06:44:18Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,7,dataset,solapamiento_division,0,conteo,0,true,ok,20261120007,2026-11-21T06:40:54Z,2026-11-21T06:44:18Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,8,benigna,fp_por_hora,0.0,1/h,0,true,ok,20261120008,2026-11-21T06:44:18Z,2026-11-21T06:47:30Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,8,escenario=S1,recall_escenario,1,adimensional,0,true,ok,20261120008,2026-11-21T06:44:18Z,2026-11-21T06:47:30Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,8,escenario=S6,recall_escenario,0,adimensional,0,true,ok,20261120008,2026-11-21T06:44:18Z,2026-11-21T06:47:30Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,8,escenario=S2,recall_escenario,0,adimensional,0,true,ok,20261120008,2026-11-21T06:44:18Z,2026-11-21T06:47:30Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,8,escenario=S5,recall_escenario,0,adimensional,0,true,ok,20261120008,2026-11-21T06:44:18Z,2026-11-21T06:47:30Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,8,escenario=S4,recall_escenario,1,adimensional,0,true,ok,20261120008,2026-11-21T06:44:18Z,2026-11-21T06:47:30Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,8,escenario=S3,recall_escenario,0,adimensional,0,true,ok,20261120008,2026-11-21T06:44:18Z,2026-11-21T06:47:30Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,8,dataset,balance_clases,"{""normal"": 59, ""mqtt_flood"": 7, ""escaneo"": 60, ""slowloris"": 45}",conteo,0,true,ok,20261120008,2026-11-21T06:44:18Z,2026-11-21T06:47:30Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,8,dataset,solapamiento_division,0,conteo,0,true,ok,20261120008,2026-11-21T06:44:18Z,2026-11-21T06:47:30Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,9,benigna,fp_por_hora,0.0,1/h,0,true,ok,20261120009,2026-11-21T06:47:30Z,2026-11-21T06:50:39Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,9,escenario=S1,recall_escenario,1,adimensional,0,true,ok,20261120009,2026-11-21T06:47:30Z,2026-11-21T06:50:39Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,9,escenario=S3,recall_escenario,0,adimensional,0,true,ok,20261120009,2026-11-21T06:47:30Z,2026-11-21T06:50:39Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,9,escenario=S2,recall_escenario,0,adimensional,0,true,ok,20261120009,2026-11-21T06:47:30Z,2026-11-21T06:50:39Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,9,escenario=S6,recall_escenario,0,adimensional,0,true,ok,20261120009,2026-11-21T06:47:30Z,2026-11-21T06:50:39Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,9,escenario=S5,recall_escenario,0,adimensional,0,true,ok,20261120009,2026-11-21T06:47:30Z,2026-11-21T06:50:39Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,9,escenario=S4,recall_escenario,1,adimensional,0,true,ok,20261120009,2026-11-21T06:47:30Z,2026-11-21T06:50:39Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,9,dataset,balance_clases,"{""normal"": 59, ""mqtt_flood"": 7, ""escaneo"": 60, ""slowloris"": 45}",conteo,0,true,ok,20261120009,2026-11-21T06:47:30Z,2026-11-21T06:50:39Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,9,dataset,solapamiento_division,0,conteo,0,true,ok,20261120009,2026-11-21T06:47:30Z,2026-11-21T06:50:39Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,10,benigna,fp_por_hora,0.0,1/h,0,true,ok,20261120010,2026-11-21T06:50:39Z,2026-11-21T06:54:09Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,10,escenario=S2,recall_escenario,1,adimensional,0,true,ok,20261120010,2026-11-21T06:50:39Z,2026-11-21T06:54:09Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,10,escenario=S4,recall_escenario,1,adimensional,0,true,ok,20261120010,2026-11-21T06:50:39Z,2026-11-21T06:54:09Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,10,escenario=S1,recall_escenario,1,adimensional,0,true,ok,20261120010,2026-11-21T06:50:39Z,2026-11-21T06:54:09Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,10,escenario=S5,recall_escenario,0,adimensional,0,true,ok,20261120010,2026-11-21T06:50:39Z,2026-11-21T06:54:09Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,10,escenario=S6,recall_escenario,0,adimensional,0,true,ok,20261120010,2026-11-21T06:50:39Z,2026-11-21T06:54:09Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,10,escenario=S3,recall_escenario,1,adimensional,0,true,ok,20261120010,2026-11-21T06:50:39Z,2026-11-21T06:54:09Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,10,dataset,balance_clases,"{""normal"": 59, ""mqtt_flood"": 7, ""escaneo"": 60, ""slowloris"": 45}",conteo,0,true,ok,20261120010,2026-11-21T06:50:39Z,2026-11-21T06:54:09Z,modo=demo
+T13-42036,T13,"B11,C5,C6,C8",sin-git-v0-demo,10,dataset,solapamiento_division,0,conteo,0,true,ok,20261120010,2026-11-21T06:50:39Z,2026-11-21T06:54:09Z,modo=demo

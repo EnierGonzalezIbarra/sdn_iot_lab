@@ -1,0 +1,59 @@
+prueba: T03
+titulo: "Caudal y latencia del datapath: reglas instaladas frente a línea base sin controlador"
+tareas: [A2, A4, A5]
+dueno_componente: [AG-NET, AG-CTL, AG-SVC]
+agente_ejecutor: VER
+script: bench/tests/T03.py      # el arnés lanza iperf3 y mide
+script_hash: null
+version: 1
+estado: propuesto
+congelado: {fecha: null, hash: null}
+
+hipotesis:
+  H1: "El caudal TCP con el controlador operativo es ≥ 95 % del de la línea base (las reglas no penalizan el datapath)."
+  H2: "La pérdida UDP con controlador no supera a la línea base en más de 0,5 puntos porcentuales."
+  H3: "El rtt_p95 con controlador no supera a la línea base en más de 1 ms."
+
+variables:
+  independientes:
+    - {nombre: ruta, niveles: [con_controlador, sin_controlador]}
+    - {nombre: protocolo, niveles: [tcp, udp]}
+  controladas:
+    - "línea base: controlador detenido y la misma matriz de reglas preinstalada con ovs-ofctl"
+    - "con controlador: A4 operativo instalando las mismas reglas; el warmup cubre la instalación por primer paquete"
+    - "iperf3 en modo único hilo, ventana TCP por defecto, MTU igual en ambas rutas"
+    - "make lease exclusivo; CPU fijada en el emisor y el receptor"
+  aleatorizacion: "el arnés baraja el orden de las 4 condiciones (2×2) dentro de cada repetición con la semilla de la repetición"
+
+metricas:
+  - {nombre: caudal, unidad: "Mbit/s", definicion: "media de iperf3 en la ventana TCP de 30 s"}
+  - {nombre: perdida_udp, unidad: "%", definicion: "pérdida reportada por iperf3 en UDP 60 s a 200 Mbit/s"}
+  - {nombre: jitter_udp, unidad: ms, definicion: "jitter reportado por iperf3 en la misma ventana"}
+  - {nombre: rtt_p50, unidad: ms, definicion: "p50 de 100 pings por condición"}
+  - {nombre: rtt_p95, unidad: ms, definicion: "p95 de los mismos pings"}
+
+protocolo:
+  estado_inicial: "make reset-lab; make lease"
+  warmup: "30 s de tráfico entre las mismas máquinas antes de medir cada condición, marcado warmup=1"
+  ventana_condicion: "tcp 30 s + udp 60 s + 100 pings"
+  repeticiones: 10
+  duracion_repeticion: "4 condiciones ≈ 10 min"
+
+criterio_aceptacion:
+  - "ratio caudal (con_controlador / sin_controlador): mediana ≥ 0,95 en TCP (propuesto)"
+  - "Δperdida_udp: mediana ≤ 0,5 pp (propuesto)"
+  - "Δrtt_p95: mediana ≤ 1 ms (propuesto)"
+
+analisis_estadistico:
+  descriptivo: "mediana, IQR, media, desviación e IC95 bootstrap (10 000, semilla 20261120) por condición"
+  comparaciones: "Wilcoxon signed-rank pareado con_controlador frente a sin_controlador por protocolo (2 contrastes) con corrección de Holm; efecto r = Z/√n"
+  potencia_n10: "con n=10 y α=0,05 (pareada) la potencia ≈0,8 exige un efecto grande; se declara el IC de cada ratio/Δ"
+  faltantes: "estado=fallo se conserva; se exigen 10 válidas por condición"
+
+salida_csv:
+  condicion: "ruta|protocolo (p. ej. con_controlador|tcp)"
+  metricas_fila: [caudal, perdida_udp, jitter_udp, rtt_p50, rtt_p95]
+
+entorno: "env.json + versions.lock; iperf3 en versions.lock; PUBLISH=1 marca real=true"
+
+notas: "La línea base demuestra que el coste medido es del plano de control, no del conmutador: misma matriz de reglas en ambas rutas."

@@ -1,0 +1,9 @@
+prueba,condicion,metrica,unidad,n,mediana,q1,q3,iqr,media,desv,ic95_lo,ic95_hi
+T13,benigna,fp_por_hora,1/h,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+T13,dataset,solapamiento_division,conteo,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+T13,escenario=S1,recall_escenario,adimensional,10,1.0,1.0,1.0,0.0,1.0,0.0,1.0,1.0
+T13,escenario=S2,recall_escenario,adimensional,10,0.5,0.0,1.0,1.0,0.5,0.527046,0.0,1.0
+T13,escenario=S3,recall_escenario,adimensional,10,0.0,0.0,0.25,0.25,0.2,0.421637,0.0,0.5
+T13,escenario=S4,recall_escenario,adimensional,10,1.0,1.0,1.0,0.0,1.0,0.0,1.0,1.0
+T13,escenario=S5,recall_escenario,adimensional,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+T13,escenario=S6,recall_escenario,adimensional,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0

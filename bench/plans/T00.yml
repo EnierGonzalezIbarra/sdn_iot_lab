@@ -1,0 +1,49 @@
+prueba: T00
+titulo: "Estabilidad y duración de make verify por tarea"
+tareas: "todas; obligatoria para W0.x, A1, C9a/C9b y cualquier tarea sin componente medible"
+dueno_componente: [VER]
+agente_ejecutor: VER
+script: bench/tests/T00.py
+script_hash: null            # VER lo fija al escribir el script; make check-prereg lo compara
+version: 1
+estado: propuesto            # propuesto -> congelado en G0 -> ejecutado
+congelado: {fecha: null, hash: null}
+
+hipotesis:
+  H1: "Cada verify/<id>.sh es determinista sobre su commit: 10/10 ejecuciones terminan en 0."
+  H2: "La duración de cada verify es estable: CV < 10 % dentro de las 10 ejecuciones."
+
+variables:
+  independientes:
+    - {nombre: wp, niveles: "todas las tareas con verify/<id>.sh registrado en PLAN.yml"}
+  controladas:
+    - "commit congelado de la tarea: el mismo en las 10 ejecuciones"
+    - "las tareas que tocan el laboratorio corren bajo make lease"
+  aleatorizacion: "no aplica: una condición (la tarea), 10 ejecuciones secuenciales"
+
+metricas:
+  - {nombre: duracion, unidad: s, definicion: "tiempo de pared de make verify WP=<id>"}
+  - {nombre: resultado, unidad: bool, definicion: "código de salida 0 (true/false)"}
+
+protocolo:
+  estado_inicial: "make reset-lab solo en las tareas que lo requieren (W0.x y C9 no tocan el laboratorio)"
+  repeticiones: 10
+  duracion_repeticion: "la del propio verify (típicamente < 10 min)"
+
+criterio_aceptacion:
+  - "10/10 con código 0; un solo fallo marca el verify como inestable y bloquea el paso a verificado"
+  - "CV de duración < 10 %; si no, VER documenta la fuente de variación en report.md"
+
+analisis_estadistico:
+  descriptivo: "mediana, IQR, media, desviación e IC95 por bootstrap (10 000 remuestreos, semilla 20261120)"
+  comparaciones: "ninguna: no se comparan tareas entre sí"
+  potencia_n10: "la detección de inestabilidad es binomial exacta: cualquier fallo en 10 ejecuciones se detecta"
+  faltantes: "las ejecuciones fallidas se conservan con estado=fallo; no se repiten hasta corregir el defecto"
+
+salida_csv:
+  condicion: wp
+  metricas_fila: [duracion, resultado]
+
+entorno: "env.json + versions.lock; PUBLISH=1 exige componentes reales según la tarea"
+
+notas: "Es la medición de las tareas sin componente medible. La puerta rápida de desarrollo (3 ejecuciones, sin CSV) no sustituye a esta prueba."

@@ -1,0 +1,16 @@
+repeticion,condicion,serie,dev,pid
+1,intervalo=10s,perfil,0,1485195
+1,intervalo=10s,perfil,1,1485196
+1,intervalo=10s,perfil,2,1485198
+1,intervalo=10s,perfil,3,1485203
+1,intervalo=10s,perfil,4,1485205
+1,intervalo=1s,perfil,0,1486340
+1,intervalo=1s,perfil,1,1486341
+1,intervalo=1s,perfil,2,1486342
+1,intervalo=1s,perfil,3,1486343
+1,intervalo=1s,perfil,4,1486344
+1,intervalo=5s,perfil,0,1487303
+1,intervalo=5s,perfil,1,1487304
+1,intervalo=5s,perfil,2,1487305
+1,intervalo=5s,perfil,3,1487306
+1,intervalo=5s,perfil,4,1487307

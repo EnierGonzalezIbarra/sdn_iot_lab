@@ -1,0 +1,68 @@
+prueba: T11
+titulo: "Extremo a extremo: detección y mitigación por modo (E5), carga (E6) y timeout (E7), más estabilidad de B7"
+tareas: [B7, B8, B10]
+dueno_componente: [AG-SENSOR, AG-CTL, AG-DET]
+agente_ejecutor: VER
+script: bench/tests/T11.py
+script_hash: null
+version: 1
+estado: propuesto
+congelado: {fecha: null, hash: null}
+
+hipotesis:
+  H1: "En los modos con respuesta automática y a carga 1×, el tiempo de detección es ≤ 5 s y el de mitigación ≤ 15 s (mediana)."
+  H2: "El dispositivo vecino nunca queda cuarentenado por error (0/10)."
+  H3: "La caducidad real de la regla difiere del timeout pedido en ≤ 1 s aunque el laboratorio esté cargado (E7)."
+  H4: "El sensor soporta 1 h de perfil benigno sin errores ni fuga de memoria (RAM final ≤ inicial + 10 %)."
+  H5: "El efecto de la carga (E6) y del timeout (E7) sobre detección y mitigación se cuantifica con IC y contraste, sin umbral fijo."
+
+variables:
+  independientes:
+    - {nombre: modo, niveles: [M0, M1, M2, M3], definicion: "los definidos por A11 en sensor/src/policy.py; el modo con respuesta automática por defecto se fija en G1"}
+    - {nombre: ataque, niveles: [escaneo_nmap, inundacion_mqtt, slowloris_http], definicion: "3 ataques del catálogo de C2 congelados en G0"}
+    - {nombre: carga, unidad: "×", niveles: [1, 2, 3, 4, 5], definicion: "múltiplos del perfil benigno de C1 (20 dispositivos)"}
+    - {nombre: timeout, unidad: s, niveles: [30, 60, 120, 300]}
+  controladas:
+    - "ventana de ataque de 60 s dentro de cada condición; perfil benigno activo siempre"
+    - "make lease exclusivo; CPU fijada en sensor y controlador"
+  aleatorizacion: "el arnés baraja el orden de las condiciones dentro de cada sub-experimento y de cada repetición"
+
+metricas:
+  - {nombre: t_deteccion, unidad: s, definicion: "desde el primer paquete del ataque hasta la primera alerta/correlación con etiqueta del ataque"}
+  - {nombre: t_mitigacion, unidad: s, definicion: "desde el primer paquete del ataque hasta la regla de respuesta con su cookie en dump-flows"}
+  - {nombre: vecino_cuarentenado, unidad: bool, definicion: "el vecino benigno elegido recibe alguna decisión durante la ventana"}
+  - {nombre: desviacion_caducidad, unidad: s, definicion: "caducidad real − timeout pedido (solo E7)"}
+  - {nombre: ram_sensor, unidad: MB, definicion: "RSS del contenedor del sensor, muestreado cada 10 s en la fase de estabilidad"}
+  - {nombre: errores_sensor, unidad: conteo, definicion: "errores en el registro del sensor durante la fase de estabilidad"}
+
+protocolo:
+  estado_inicial: "make reset-lab; make lease; make verify-egress"
+  warmup: "60 s de perfil benigno antes de cada sub-experimento, marcado warmup=1"
+  fases:
+    E5: "ataques × modos × carga 1× = 12 ventanas de 4 min (60 s benigno + 60 s ataque + 120 s observación y limpieza)"
+    E6: "inundacion_mqtt × modo automático × 5 cargas = 5 ventanas de 4 min"
+    E7: "inundacion_mqtt × modo automático × 4 timeouts = 4 ventanas de 8 min (incluye la espera de caducidad)"
+    estabilidad: "1 h de perfil benigno de C1 con el sensor en modo respuesta (fase de B7)"
+  repeticiones: 10
+  duracion_repeticion: "E5 48 min + E6 20 min + E7 32 min + estabilidad 60 min ≈ 2,7 h (ventanas nocturnas)"
+
+criterio_aceptacion:
+  - "t_deteccion ≤ 5 s y t_mitigacion ≤ 15 s a carga 1× (mediana, modos con respuesta; propuestos)"
+  - "vecino_cuarentenado: 0/10 en todas las condiciones"
+  - "|desviacion_caducidad|: mediana ≤ 1 s en los 4 timeouts"
+  - "estabilidad: 0 errores_sensor y RAM final ≤ inicial + 10 % en 10/10"
+  - "los efectos de carga y timeout se informan como comparaciones con IC, no contra umbral"
+
+analisis_estadistico:
+  descriptivo: "mediana, IQR, media, desviación e IC95 bootstrap (10 000, semilla 20261120) por condición y fase"
+  comparaciones: "E5: Friedman pareado entre modos por ataque (3 contrastes) + Wilcoxon por pares con Holm; E6: Friedman entre cargas + post-hoc con Holm; E7: Friedman entre timeouts + post-hoc con Holm; tamaño del efecto r = Z/√n o W de Kendall"
+  potencia_n10: "con n=10 y α=0,05 (pareada) la potencia ≈0,8 exige un efecto grande; las curvas carga/timeout se informan con IC y se declaran las diferencias no concluyentes"
+  faltantes: "estado=fallo se conserva; se exigen 10 válidas por condición; una ventana abortada repite solo esa condición"
+
+salida_csv:
+  condicion: "fase|modo|ataque|carga|timeout (los campos que apliquen)"
+  metricas_fila: [t_deteccion, t_mitigacion, vecino_cuarentenado, desviacion_caducidad, ram_sensor, errores_sensor]
+
+entorno: "env.json + versions.lock; PUBLISH=1 rechaza mocks y marca real=true"
+
+notas: "Es la prueba más cara del catálogo (~27 h de cómputo total): se planifica en noches; una repetición no se fragmenta, entre repeticiones sí. B8 (S6, detector sobre contadores) se evalúa en las mismas ventanas de E5 para comparar ambos detectores sobre el mismo tráfico."

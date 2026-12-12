@@ -1,0 +1,55 @@
+prueba: T08
+titulo: "Coste del sondeo de estadísticas y error de los contadores"
+tareas: [A10]
+dueno_componente: [AG-CTL]
+agente_ejecutor: VER
+script: bench/tests/T08.py
+script_hash: null
+version: 1
+estado: propuesto
+congelado: {fecha: null, hash: null}
+
+hipotesis:
+  H1: "Con sondeo cada 1 s, el CPU del controlador es ≤ 10 % de un núcleo fijado."
+  H2: "El error de los contadores sondeados frente a dump-ports (verdad de referencia) es ≤ 1 %."
+
+variables:
+  independientes:
+    - {nombre: intervalo_sondeo, unidad: s, niveles: [1, 5, 10]}
+  controladas:
+    - "carga de fondo: perfil benigno de C1 a escala base durante todas las ventanas"
+    - "CPU del controlador fijada (cpuset) y gobernador performance; make lease exclusivo"
+    - "CPU medida por delta de cpu.stat (cgroup v2) del contenedor del controlador / tiempo de pared"
+    - "dump-ports se toma en el mismo instante (mismo shell) como verdad de referencia; su coste no entra en la CPU medida"
+  aleatorizacion: "el arnés baraja el orden de los 3 intervalos dentro de cada repetición"
+
+metricas:
+  - {nombre: cpu_controlador, unidad: "%", definicion: "media de cpu.stat durante la ventana / capacidad del cpuset"}
+  - {nombre: error_contadores, unidad: "%", definicion: "media de |contador_sondeado − dump_ports| / dump_ports sobre los puertos de devices.yml"}
+  - {nombre: bytes_respuesta, unidad: B, definicion: "tamaño medio de la respuesta de estadísticas"}
+
+protocolo:
+  estado_inicial: "make reset-lab; make lease"
+  warmup: "30 s de perfil benigno antes de la primera ventana, marcado warmup=1"
+  ventana_condicion: "5 min por intervalo"
+  repeticiones: 10
+  duracion_repeticion: "3 ventanas × 5 min ≈ 16 min"
+
+criterio_aceptacion:
+  - "cpu_controlador a 1 s: mediana ≤ 10 % (propuesto)"
+  - "error_contadores: mediana ≤ 1 % en los 3 intervalos (propuesto)"
+  - "el informe de coste de A10 cita estos CSV (mediana e IC por intervalo)"
+
+analisis_estadistico:
+  descriptivo: "mediana, IQR, media, desviación e IC95 bootstrap (10 000, semilla 20261120) por intervalo"
+  comparaciones: "Friedman pareado entre intervalos para cpu_controlador; post-hoc Wilcoxon por pares con Holm; efecto r = Z/√n. error_contadores solo descriptivo"
+  potencia_n10: "con n=10 y α=0,05 (pareada) la potencia ≈0,8 exige un efecto grande; se declara el IC de cada diferencia"
+  faltantes: "estado=fallo se conserva; se exigen 10 válidas por intervalo"
+
+salida_csv:
+  condicion: intervalo_sondeo
+  metricas_fila: [cpu_controlador, error_contadores, bytes_respuesta]
+
+entorno: "env.json + versions.lock; PUBLISH=1 marca real=true"
+
+notas: "Este es el informe de coste que A10 entrega en reports/; las cifras del artículo salen solo de summary.csv de esta prueba."

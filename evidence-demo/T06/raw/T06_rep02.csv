@@ -1,0 +1,5 @@
+repeticion,condicion,serie,correctos,dur_s,fp,n,tasa_cfg,total
+2,tasa=100,rendimiento,,0.0029,,1500,100,
+2,tasa=500,rendimiento,,0.0138,,7500,500,
+2,tasa=1000,rendimiento,,0.026,,15000,1000,
+2,suite,suite,199,,0,,,200

@@ -1,0 +1,58 @@
+prueba: T02
+titulo: "Latencia packet-in → flow-mod y tasa de errores del controlador"
+tareas: [A4]
+dueno_componente: [AG-CTL]
+agente_ejecutor: VER
+script: bench/tests/T02.py
+script_hash: null
+version: 1
+estado: propuesto
+congelado: {fecha: null, hash: null}
+
+hipotesis:
+  H1: "La latencia p95 de packet-in a flow-mod es ≤ 50 ms a 10, 100 y 500 packet-in/s."
+  H2: "La tasa de errores (packet-in sin flow-mod en ≤ 1 s) es 0 en todas las condiciones."
+  H3: "Un ARP con identidad suplantada (MAC/IP fuera de devices.yml) se descarta y se registra 10/10."
+
+variables:
+  independientes:
+    - {nombre: tasa_packet_in, unidad: "1/s", niveles: [10, 100, 500]}
+  controladas:
+    - "topología base de A3 y la misma matriz de reglas en todas las repeticiones"
+    - "CPU del controlador fijada (cpuset) y gobernador performance"
+    - "make lease exclusivo"
+  aleatorizacion: "el arnés baraja el orden de las 3 tasas dentro de cada repetición con la semilla de la repetición (maestra 20261120), registrada en el CSV"
+
+metricas:
+  - {nombre: latencia_p50, unidad: ms, definicion: "p50 de (t_flow_mod − t_envío) sobre los eventos de la ventana; t_flow_mod lo escribe el controlador en el registro de eventos del contrato"}
+  - {nombre: latencia_p95, unidad: ms, definicion: "p95 de lo mismo"}
+  - {nombre: latencia_p99, unidad: ms, definicion: "p99 de lo mismo"}
+  - {nombre: tasa_errores, unidad: "%", definicion: "packet-in sin flow-mod asociado en ≤ 1 s, sobre packet-in enviados en la ventana"}
+  - {nombre: arp_suplantado_descartado, unidad: bool, definicion: "el ARP forjado fuera del inventario no genera regla y aparece en el registro como descartado"}
+
+protocolo:
+  estado_inicial: "make reset-lab; make lease"
+  warmup: "10 s a la tasa de la condición, marcado warmup=1 y conservado"
+  ventana_condicion: "60 s por tasa"
+  repeticiones: 10
+  extra: "1 intento de ARP suplantado por repetición, después de las 3 ventanas"
+  duracion_repeticion: "3 ventanas × 60 s + warmups ≈ 4 min"
+
+criterio_aceptacion:
+  - "latencia_p95: mediana de las 10 repeticiones ≤ 50 ms en cada condición (propuesto)"
+  - "tasa_errores: 0 en las 10 repeticiones de cada condición"
+  - "arp_suplantado_descartado: 10/10"
+
+analisis_estadistico:
+  descriptivo: "mediana, IQR, media, desviación e IC95 bootstrap (10 000, semilla 20261120) por condición"
+  comparaciones: "Friedman pareado entre las 3 tasas para latencia_p95; post-hoc Wilcoxon signed-rank por pares con corrección de Holm; tamaño del efecto r = Z/√n"
+  potencia_n10: "con n=10 y α=0,05 (pareada) la potencia ≈0,8 exige un desplazamiento ≈1 σ del par; diferencias menores se declaran no concluyentes con su IC"
+  faltantes: "estado=fallo se conserva y se repite aparte; se exigen 10 válidas por condición"
+
+salida_csv:
+  condicion: tasa_packet_in
+  metricas_fila: [latencia_p50, latencia_p95, latencia_p99, tasa_errores, arp_suplantado_descartado]
+
+entorno: "env.json + versions.lock; PUBLISH=1 rechaza FakeController y marca real=true"
+
+notas: "Host único: t_envío (scapy) y t_flow_mod (registro del controlador) comparten reloj. Umbrales congelables en G0."

@@ -1,0 +1,111 @@
+[2026-11-20T20:05:47Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T20:06:33Z] exit=0 (12.897s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.12 --variante default --duracion 10
+[2026-11-20T20:06:52Z] exit=0 (15.774s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.12 --variante reducida --duracion 10
+[2026-11-20T20:07:09Z] exit=0 (0.195s) sudo ip link add feedhost type veth peer name feedovs
+[2026-11-20T20:07:09Z] exit=0 (0.42s) sudo ip link set feedovs up
+[2026-11-20T20:07:10Z] exit=0 (0.282s) sudo ip link set feedhost up
+[2026-11-20T20:07:10Z] exit=0 (0.216s) sudo ovs-vsctl --may-exist add-port br0 feedovs
+[2026-11-20T20:07:11Z] exit=0 (0.391s) sudo tcpreplay -i feedhost --topspeed --loop=1 /home/enier/Projects/sdn/data/lab_v0.pcap
+[2026-11-20T20:07:15Z] exit=0 (0.143s) sudo ip link del feedhost
+[2026-11-20T20:26:44Z] exit=1 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T20:27:05Z] exit=1 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T20:27:31Z] exit=1 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T23:25:21Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-20T23:26:06Z] exit=0 (12.411s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.12 --variante default --duracion 10
+[2026-11-20T23:26:20Z] exit=0 (10.878s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.12 --variante reducida --duracion 10
+[2026-11-20T23:26:24Z] exit=0 (0.025s) sudo ip link add feedhost type veth peer name feedovs
+[2026-11-20T23:26:24Z] exit=0 (0.046s) sudo ip link set feedovs up
+[2026-11-20T23:26:24Z] exit=0 (0.026s) sudo ip link set feedhost up
+[2026-11-20T23:26:24Z] exit=0 (0.03s) sudo ovs-vsctl --may-exist add-port br0 feedovs
+[2026-11-20T23:26:25Z] exit=0 (0.074s) sudo tcpreplay -i feedhost --topspeed --loop=1 /home/enier/Projects/sdn/data/lab_v0.pcap
+[2026-11-20T23:26:42Z] exit=0 (0.041s) sudo ip link del feedhost
+[2026-11-21T06:01:25Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T06:02:07Z] exit=0 (10.047s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.12 --variante default --duracion 10
+[2026-11-21T06:02:22Z] exit=0 (11.162s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.12 --variante reducida --duracion 10
+[2026-11-21T06:02:27Z] exit=0 (0.043s) sudo ip link add feedhost type veth peer name feedovs
+[2026-11-21T06:02:27Z] exit=0 (0.078s) sudo ip link set feedovs up
+[2026-11-21T06:02:27Z] exit=0 (0.042s) sudo ip link set feedhost up
+[2026-11-21T06:02:27Z] exit=0 (0.049s) sudo ovs-vsctl --may-exist add-port br0 feedovs
+[2026-11-21T06:02:28Z] exit=0 (0.202s) sudo tcpreplay -i feedhost --topspeed --loop=1 /home/enier/Projects/sdn/data/lab_v0.pcap
+[2026-11-21T06:02:44Z] exit=0 (0.069s) sudo ip link del feedhost
+[2026-11-21T06:03:24Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T06:04:06Z] exit=0 (10.232s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.12 --variante default --duracion 10
+[2026-11-21T06:04:20Z] exit=0 (11.155s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.12 --variante reducida --duracion 10
+[2026-11-21T06:04:24Z] exit=0 (0.107s) sudo ip link add feedhost type veth peer name feedovs
+[2026-11-21T06:04:24Z] exit=0 (0.083s) sudo ip link set feedovs up
+[2026-11-21T06:04:24Z] exit=0 (0.05s) sudo ip link set feedhost up
+[2026-11-21T06:04:24Z] exit=0 (0.051s) sudo ovs-vsctl --may-exist add-port br0 feedovs
+[2026-11-21T06:04:25Z] exit=0 (0.164s) sudo tcpreplay -i feedhost --topspeed --loop=1 /home/enier/Projects/sdn/data/lab_v0.pcap
+[2026-11-21T06:04:41Z] exit=0 (0.056s) sudo ip link del feedhost
+[2026-11-21T06:05:21Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T06:06:05Z] exit=0 (11.272s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.12 --variante reducida --duracion 10
+[2026-11-21T06:06:20Z] exit=0 (12.463s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.12 --variante default --duracion 10
+[2026-11-21T06:06:24Z] exit=0 (0.039s) sudo ip link add feedhost type veth peer name feedovs
+[2026-11-21T06:06:24Z] exit=0 (0.079s) sudo ip link set feedovs up
+[2026-11-21T06:06:24Z] exit=0 (0.055s) sudo ip link set feedhost up
+[2026-11-21T06:06:24Z] exit=0 (0.052s) sudo ovs-vsctl --may-exist add-port br0 feedovs
+[2026-11-21T06:06:25Z] exit=0 (0.109s) sudo tcpreplay -i feedhost --topspeed --loop=1 /home/enier/Projects/sdn/data/lab_v0.pcap
+[2026-11-21T06:06:41Z] exit=0 (0.123s) sudo ip link del feedhost
+[2026-11-21T06:07:22Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T06:08:04Z] exit=0 (10.211s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.12 --variante default --duracion 10
+[2026-11-21T06:08:18Z] exit=0 (11.16s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.12 --variante reducida --duracion 10
+[2026-11-21T06:08:22Z] exit=0 (0.051s) sudo ip link add feedhost type veth peer name feedovs
+[2026-11-21T06:08:22Z] exit=0 (0.07s) sudo ip link set feedovs up
+[2026-11-21T06:08:22Z] exit=0 (0.049s) sudo ip link set feedhost up
+[2026-11-21T06:08:22Z] exit=0 (0.068s) sudo ovs-vsctl --may-exist add-port br0 feedovs
+[2026-11-21T06:08:23Z] exit=0 (0.096s) sudo tcpreplay -i feedhost --topspeed --loop=1 /home/enier/Projects/sdn/data/lab_v0.pcap
+[2026-11-21T06:08:39Z] exit=0 (0.057s) sudo ip link del feedhost
+[2026-11-21T06:09:25Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T06:10:08Z] exit=0 (11.203s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.12 --variante reducida --duracion 10
+[2026-11-21T06:10:21Z] exit=0 (10.225s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.12 --variante default --duracion 10
+[2026-11-21T06:10:25Z] exit=0 (0.046s) sudo ip link add feedhost type veth peer name feedovs
+[2026-11-21T06:10:25Z] exit=0 (0.081s) sudo ip link set feedovs up
+[2026-11-21T06:10:25Z] exit=0 (0.053s) sudo ip link set feedhost up
+[2026-11-21T06:10:25Z] exit=0 (0.052s) sudo ovs-vsctl --may-exist add-port br0 feedovs
+[2026-11-21T06:10:26Z] exit=0 (0.152s) sudo tcpreplay -i feedhost --topspeed --loop=1 /home/enier/Projects/sdn/data/lab_v0.pcap
+[2026-11-21T06:10:42Z] exit=0 (0.061s) sudo ip link del feedhost
+[2026-11-21T06:11:22Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T06:12:04Z] exit=0 (10.151s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.12 --variante default --duracion 10
+[2026-11-21T06:12:19Z] exit=0 (11.322s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.12 --variante reducida --duracion 10
+[2026-11-21T06:12:22Z] exit=0 (0.039s) sudo ip link add feedhost type veth peer name feedovs
+[2026-11-21T06:12:22Z] exit=0 (0.067s) sudo ip link set feedovs up
+[2026-11-21T06:12:22Z] exit=0 (0.048s) sudo ip link set feedhost up
+[2026-11-21T06:12:22Z] exit=0 (0.053s) sudo ovs-vsctl --may-exist add-port br0 feedovs
+[2026-11-21T06:12:23Z] exit=0 (0.187s) sudo tcpreplay -i feedhost --topspeed --loop=1 /home/enier/Projects/sdn/data/lab_v0.pcap
+[2026-11-21T06:12:39Z] exit=0 (0.101s) sudo ip link del feedhost
+[2026-11-21T06:13:19Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T06:14:03Z] exit=0 (11.301s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.12 --variante reducida --duracion 10
+[2026-11-21T06:14:16Z] exit=0 (10.251s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.12 --variante default --duracion 10
+[2026-11-21T06:14:19Z] exit=0 (0.037s) sudo ip link add feedhost type veth peer name feedovs
+[2026-11-21T06:14:19Z] exit=0 (0.071s) sudo ip link set feedovs up
+[2026-11-21T06:14:19Z] exit=0 (0.051s) sudo ip link set feedhost up
+[2026-11-21T06:14:20Z] exit=0 (0.059s) sudo ovs-vsctl --may-exist add-port br0 feedovs
+[2026-11-21T06:14:21Z] exit=0 (0.177s) sudo tcpreplay -i feedhost --topspeed --loop=1 /home/enier/Projects/sdn/data/lab_v0.pcap
+[2026-11-21T06:14:36Z] exit=0 (0.051s) sudo ip link del feedhost
+[2026-11-21T06:15:17Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T06:15:59Z] exit=0 (10.171s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.12 --variante default --duracion 10
+[2026-11-21T06:16:14Z] exit=0 (11.195s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.12 --variante reducida --duracion 10
+[2026-11-21T06:16:17Z] exit=0 (0.05s) sudo ip link add feedhost type veth peer name feedovs
+[2026-11-21T06:16:17Z] exit=0 (0.071s) sudo ip link set feedovs up
+[2026-11-21T06:16:17Z] exit=0 (0.045s) sudo ip link set feedhost up
+[2026-11-21T06:16:18Z] exit=0 (0.053s) sudo ovs-vsctl --may-exist add-port br0 feedovs
+[2026-11-21T06:16:19Z] exit=0 (0.114s) sudo tcpreplay -i feedhost --topspeed --loop=1 /home/enier/Projects/sdn/data/lab_v0.pcap
+[2026-11-21T06:16:35Z] exit=0 (0.057s) sudo ip link del feedhost
+[2026-11-21T06:17:15Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T06:17:58Z] exit=0 (10.271s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.12 --variante default --duracion 10
+[2026-11-21T06:18:12Z] exit=0 (11.368s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.12 --variante reducida --duracion 10
+[2026-11-21T06:18:15Z] exit=0 (0.046s) sudo ip link add feedhost type veth peer name feedovs
+[2026-11-21T06:18:15Z] exit=0 (0.083s) sudo ip link set feedovs up
+[2026-11-21T06:18:15Z] exit=0 (0.051s) sudo ip link set feedhost up
+[2026-11-21T06:18:16Z] exit=0 (0.046s) sudo ovs-vsctl --may-exist add-port br0 feedovs
+[2026-11-21T06:18:17Z] exit=0 (0.121s) sudo tcpreplay -i feedhost --topspeed --loop=1 /home/enier/Projects/sdn/data/lab_v0.pcap
+[2026-11-21T06:18:33Z] exit=0 (0.063s) sudo ip link del feedhost
+[2026-11-21T06:19:13Z] exit=0 make reset-lab (LAB_DEVICES=20)
+[2026-11-21T06:19:55Z] exit=0 (10.298s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.12 --variante default --duracion 10
+[2026-11-21T06:20:09Z] exit=0 (11.199s) sudo -E ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.12 --variante reducida --duracion 10
+[2026-11-21T06:20:13Z] exit=0 (0.034s) sudo ip link add feedhost type veth peer name feedovs
+[2026-11-21T06:20:13Z] exit=0 (0.079s) sudo ip link set feedovs up
+[2026-11-21T06:20:13Z] exit=0 (0.102s) sudo ip link set feedhost up
+[2026-11-21T06:20:13Z] exit=0 (0.072s) sudo ovs-vsctl --may-exist add-port br0 feedovs
+[2026-11-21T06:20:14Z] exit=0 (0.138s) sudo tcpreplay -i feedhost --topspeed --loop=1 /home/enier/Projects/sdn/data/lab_v0.pcap
+[2026-11-21T06:20:30Z] exit=0 (0.048s) sudo ip link del feedhost

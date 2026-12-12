@@ -1,0 +1,64 @@
+prueba: T12
+titulo: "Generadores y malware: periodo frente a ficha, tasa de alertas por variante y fidelidad del replay"
+tareas: [C1, C2, C3, C4]
+dueno_componente: [AG-DEV, AG-ATK, AG-DET]
+agente_ejecutor: VER
+script: bench/tests/T12.py
+script_hash: null
+version: 1
+estado: propuesto
+congelado: {fecha: null, hash: null}
+
+hipotesis:
+  H1: "El periodo medido de cada dispositivo está dentro del ± 5 % de su ficha en devices.yml."
+  H2: "A 20 dispositivos durante 1 h, los errores del perfil benigno son < 1 %."
+  H3: "Cada variante de ataque genera menos alertas que su versión por defecto en la misma repetición."
+  H4: "El replay de malware produce flujos que difieren < 1 % del PCAP original, con la etiqueta correcta."
+
+variables:
+  independientes:
+    - {nombre: dispositivo, niveles: "los 20 de devices.yml (E-A)"}
+    - {nombre: ataque_variante, niveles: "catálogo de C2 y sus variantes de C4 congelados en G0 (E-B)"}
+    - {nombre: familia_malware, niveles: "3 familias de IoT-23 congeladas en G0 (E-C)"}
+  controladas:
+    - "fase benigna con el perfil de C1 sin ataques; fase E-B con un ataque o variante cada vez (2 min), perfil benigno activo de fondo"
+    - "PCAP originales de malware congelados con hash; el replay y la extracción de flujos usan el mismo pipeline de B2"
+    - "make lease exclusivo"
+  aleatorizacion: "el arnés baraja el orden de dispositivos (dentro de la fase benigna no aplica: todos corren juntos) y de ataques/variantes/familias dentro de cada repetición"
+
+metricas:
+  - {nombre: periodo_medido, unidad: s, definicion: "mediana del intervalo entre mensajes del dispositivo en la fase benigna (una fila por dispositivo)"}
+  - {nombre: errores_benignos, unidad: "%", definicion: "mensajes fallidos o fuera de perfil / esperados en la fase benigna"}
+  - {nombre: tasa_alertas, unidad: "1/s", definicion: "alertas de Suricata por segundo atribuidas al ataque o variante en su ventana (E-B)"}
+  - {nombre: diff_flujos, unidad: "%", definicion: "|flujos_replay − flujos_pcap| / flujos_pcap con el criterio de flujo del contrato (E-C)"}
+  - {nombre: etiqueta_correcta, unidad: bool, definicion: "la etiqueta del dataset derivado coincide con la del PCAP fuente (E-C)"}
+
+protocolo:
+  estado_inicial: "make reset-lab; make lease; make verify-egress"
+  warmup: "10 min de perfil benigno al inicio marcados warmup=1"
+  fases:
+    "E-A benigna": "1 h con 20 dispositivos (fase de estabilidad de C1)"
+    "E-B alertas": "2 min por ataque y variante del catálogo congelado"
+    "E-C malware": "2 min por familia (replay por el espejo)"
+  repeticiones: 10
+  duracion_repeticion: "E-A 60 min + E-B ~25 min + E-C ~8 min ≈ 1,5 h (ventanas nocturnas)"
+
+criterio_aceptacion:
+  - "|periodo_medido − ficha| / ficha ≤ 5 % (mediana por dispositivo, propuesto)"
+  - "errores_benignos < 1 % (mediana)"
+  - "E3 de C4: la variante genera menos alertas que su default en ≥ 9/10 repeticiones pareadas; si no, se descarta (criterio de C4)"
+  - "diff_flujos < 1 % (mediana por familia) y etiqueta_correcta 10/10"
+
+analisis_estadistico:
+  descriptivo: "mediana, IQR, media, desviación e IC95 bootstrap (10 000, semilla 20261120) por dispositivo, ataque y familia"
+  comparaciones: "variante frente a su default: Wilcoxon signed-rank pareado por repetición (un contraste por variante) con corrección de Holm; efecto r = Z/√n"
+  potencia_n10: "con n=10 y α=0,05 (pareada) la potencia ≈0,8 exige un efecto grande; el descarte de variantes es binomial sobre las 10 repeticiones"
+  faltantes: "estado=fallo se conserva; se exigen 10 válidas por fase; una fase que aborta repite solo esa fase"
+
+salida_csv:
+  condicion: "fase|dispositivo|ataque|variante|familia (los campos que apliquen)"
+  metricas_fila: [periodo_medido, errores_benignos, tasa_alertas, diff_flujos, etiqueta_correcta]
+
+entorno: "env.json + versions.lock; hashes de PCAP y catálogo en manifest.sha256; PUBLISH=1 rechaza generadores sintéticos como fuente y marca real=true"
+
+notas: "La fila de ground truth por ejecución que exige C2 se valida aquí: cada ventana de E-B/E-C debe dejarla. El malware real solo si G2 lo autoriza; sin autorización, E-C corre con replay de PCAP (que es su diseño normal)."

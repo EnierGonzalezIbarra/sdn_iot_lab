@@ -1,0 +1,52 @@
+prueba: T01
+titulo: "Ciclo lab-up / lab-down: tiempo de arranque y limpieza"
+tareas: [A1, A2, A3]
+dueno_componente: [AG-NET]
+agente_ejecutor: VER
+script: bench/tests/T01.py
+script_hash: null
+version: 1
+estado: propuesto
+congelado: {fecha: null, hash: null}
+
+hipotesis:
+  H1: "lab-up deja el controlador conectado a todos los conmutadores en ≤ 60 s."
+  H2: "La matriz de ping completa converge en ≤ 180 s tras lab-up."
+  H3: "lab-down no deja restos: 0 contenedores, puentes, interfaces o flujos."
+
+variables:
+  independientes:
+    - {nombre: fase, niveles: [lab_up, lab_down]}
+  controladas:
+    - "topología base de A3 y sus imágenes congeladas por digest en versions.lock"
+    - "make lease exclusivo durante toda la repetición"
+  aleatorizacion: "no aplica: un solo ciclo por repetición"
+
+metricas:
+  - {nombre: t_controlador_conectado, unidad: s, definicion: "desde lab-up hasta ovs-vsctl show con is_connected: true en todos los puentes"}
+  - {nombre: t_ping_matriz, unidad: s, definicion: "desde lab-up hasta que la matriz esperada de ping pasa al 100 % (2 intentos por par)"}
+  - {nombre: restos, unidad: conteo, definicion: "suma de contenedores, puentes OVS, interfaces y flujos que sobreviven a lab-down"}
+
+protocolo:
+  estado_inicial: "make reset-lab; make lease"
+  repeticiones: 10
+  duracion_repeticion: "un ciclo completo lab-up + matriz + lab-down ≈ 5 min"
+
+criterio_aceptacion:
+  - "t_controlador_conectado: mediana ≤ 60 s (propuesto)"
+  - "t_ping_matriz: mediana ≤ 180 s (propuesto)"
+  - "restos: 0 en 10/10 (condición dura)"
+
+analisis_estadistico:
+  descriptivo: "mediana, IQR, media, desviación e IC95 bootstrap (10 000 remuestreos, semilla 20261120)"
+  comparaciones: "ninguna (un solo ciclo)"
+  potencia_n10: "restos=0 es binomial exacta; los umbrales de tiempo se evalúan contra su IC95"
+  faltantes: "estado=fallo se conserva y se repite aparte; se exigen 10 válidas"
+
+salida_csv:
+  condicion: fase
+  metricas_fila: [t_controlador_conectado, t_ping_matriz, restos]
+
+entorno: "env.json + versions.lock; PUBLISH=1 marca real=true"
+
+notas: "Los tiempos dependen del disco y del arranque de imágenes; el entorno queda registrado en env.json para el artículo."

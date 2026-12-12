@@ -1,0 +1,6 @@
+# Reglas locales del laboratorio v0 (congeladas por hash en la evidencia).
+# HOME_NET = red del laboratorio (10.20.0.0/24).
+alert tcp $HOME_NET any -> $HOME_NET any (msg:"SCAN SYN escaneo de puertos"; flags:S; detection_filter:track by_src, count 15, seconds 5; sid:1000001; rev:1;)
+alert tcp any any -> $HOME_NET 1883 (msg:"MQTT conexiones masivas"; flags:S; detection_filter:track by_src, count 60, seconds 5; sid:1000002; rev:1;)
+alert tcp any any -> $HOME_NET 8080 (msg:"HTTP conexiones masivas (slowloris/flood)"; flags:S; detection_filter:track by_src, count 40, seconds 5; sid:1000003; rev:1;)
+alert arp $EXTERNAL_NET any -> $HOME_NET any (msg:"ARP anómalo"; arp_spa:![10.20.0.0/24]; sid:1000004; rev:1;)

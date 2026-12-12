@@ -1,0 +1,3 @@
+repeticion,condicion,serie,alertas,ataque,variante
+10,ataque=escaneo|variante=default,alertas,470,escaneo,default
+10,ataque=escaneo|variante=reducida,alertas,274,escaneo,reducida
