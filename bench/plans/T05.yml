@@ -4,10 +4,10 @@ tareas: [A6]
 dueno_componente: [AG-DET, AG-NET]
 agente_ejecutor: VER
 script: bench/tests/T05.py      # orquesta tcpreplay y cuenta en eve.json
-script_hash: null
+script_hash: f8eb3a39ecfd371e           # sha256(bench/tests/T05.py)[:16] fijado al re-congelar; make check-prereg lo compara
 version: 1
-estado: propuesto
-congelado: {fecha: null, hash: null}
+estado: congelado            # re-congelado v0 2026-12-12 tras el refactor de rutas (bench/plans/CHANGES/01.md); G0 asumida, no ejecutada
+congelado: {fecha: 2026-12-12, hash: 8f619fa8318fac836cdafb210911faabe733ab9529e8b9d5682ba50b9e3d309b}
 
 hipotesis:
   H1: "A 1 000 y 10 000 paquetes/s, la pérdida total (enviados → procesados por Suricata) es ≤ 1 %."

@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sdn-iot-lab.local/contracts/ground_truth.schema.json",
+  "title": "Fila de verdad territorial de una ejecución de ataque",
+  "type": "object",
+  "required": ["ts_inicio", "ts_fin", "ataque", "variante", "objetivo_ip"],
+  "properties": {
+    "ts_inicio": {"type": "number", "minimum": 0},
+    "ts_fin": {"type": "number", "minimum": 0},
+    "ataque": {"type": "string", "minLength": 1, "enum": ["escaneo", "mqtt_flood", "slowloris", "arp_anomalo", "replay", "otro"]},
+    "variante": {"type": "string", "minLength": 1},
+    "objetivo_ip": {"type": "string", "pattern": "^10\\.20\\.0\\.(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])$"}
+  }
+}

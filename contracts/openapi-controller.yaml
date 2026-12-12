@@ -1,0 +1,117 @@
+openapi: 3.0.3
+info:
+  title: API REST del controlador SDN del laboratorio
+  version: 1.0.0
+  description: >-
+    Contrato de las tres rutas compartidas por controlador real y FakeController.
+    v0 sirve /mitigar y /stats/ports; /stats/flows es el contrato de la consulta
+    de flujos instalados que usa la prueba A10/T08 (no implementado aún en el
+    controlador real). Cambios: contracts/CHANGES/.
+servers:
+  - url: http://127.0.0.1:8081
+paths:
+  /mitigar:
+    post:
+      summary: Aplicar o retirar una regla de mitigación
+      operationId: mitigar
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MitigacionRequest'
+      responses:
+        '200':
+          description: Resultado de la acción (ok=false si la guarda de rango rechaza el objetivo)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MitigacionResponse'
+        '400':
+          description: Cuerpo JSON inválido
+  /stats/ports:
+    get:
+      summary: Contadores OpenFlow por número de puerto
+      operationId: statsPorts
+      responses:
+        '200':
+          description: Mapa de puerto a contadores
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PortStats'
+  /stats/flows:
+    get:
+      summary: Flujos instalados (contrato de la prueba de estadísticas)
+      operationId: statsFlows
+      responses:
+        '200':
+          description: Lista de flujos con su cookie y timeout
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FlowEntry'
+components:
+  schemas:
+    MitigacionRequest:
+      type: object
+      required: [accion, objetivo_ip]
+      properties:
+        accion:
+          type: string
+          enum: [cuarentena, bloqueo, tasa, redireccion, restablecer]
+        objetivo_ip:
+          type: string
+          pattern: '^10\.20\.0\.(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])$'
+        timeout_s:
+          type: integer
+          minimum: 0
+          default: 0
+        paquetes_por_segundo:
+          type: integer
+          minimum: 1
+          maximum: 5000
+        honeypot_mac:
+          type: string
+          pattern: '^02:00:00:00:00:[0-9a-f]{2}$'
+      additionalProperties: false
+    MitigacionResponse:
+      type: object
+      required: [ok]
+      properties:
+        ok: {type: boolean}
+        accion: {type: string}
+        objetivo: {type: string}
+        objetivo_ip: {type: string}
+        timeout_s: {type: integer}
+        error: {type: string}
+    PortStats:
+      type: object
+      minProperties: 1
+      additionalProperties: false
+      patternProperties:
+        '^[0-9]+$':
+          type: object
+          required: [rx_packets, tx_packets, rx_bytes, tx_bytes, rx_dropped, tx_dropped]
+          additionalProperties: false
+          properties:
+            rx_packets: {type: integer, minimum: 0}
+            tx_packets: {type: integer, minimum: 0}
+            rx_bytes: {type: integer, minimum: 0}
+            tx_bytes: {type: integer, minimum: 0}
+            rx_dropped: {type: integer, minimum: 0}
+            tx_dropped: {type: integer, minimum: 0}
+    FlowEntry:
+      type: object
+      required: [cookie, tabla, prioridad, partido, acciones]
+      properties:
+        cookie: {type: string, pattern: '^0x[0-9a-f]+$'}
+        tabla: {type: integer, minimum: 0}
+        prioridad: {type: integer, minimum: 0}
+        partido: {type: object}
+        acciones: {type: array, items: {type: string}}
+        duro_s: {type: integer, minimum: 0}
+        inactivo_s: {type: integer, minimum: 0}
+      additionalProperties: false

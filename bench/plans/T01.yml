@@ -4,10 +4,10 @@ tareas: [A1, A2, A3]
 dueno_componente: [AG-NET]
 agente_ejecutor: VER
 script: bench/tests/T01.py
-script_hash: null
+script_hash: f0e7d23c9e363653           # sha256(bench/tests/T01.py)[:16] fijado al re-congelar; make check-prereg lo compara
 version: 1
-estado: propuesto
-congelado: {fecha: null, hash: null}
+estado: congelado            # re-congelado v0 2026-12-12 tras el refactor de rutas (bench/plans/CHANGES/01.md); G0 asumida, no ejecutada
+congelado: {fecha: 2026-12-12, hash: 46f0e2ead24e1255bd2459d71950d281c633f7a7d36eb370f8affb92dbd1e66d}
 
 hipotesis:
   H1: "lab-up deja el controlador conectado a todos los conmutadores en ≤ 60 s."

@@ -4,10 +4,10 @@ tareas: [A7, A8]
 dueno_componente: [AG-DET]
 agente_ejecutor: VER
 script: bench/tests/T06.py
-script_hash: null
+script_hash: 7db1537581d7079d           # sha256(bench/tests/T06.py)[:16] fijado al re-congelar; make check-prereg lo compara
 version: 1
-estado: propuesto
-congelado: {fecha: null, hash: null}
+estado: congelado            # re-congelado v0 2026-12-12 tras el refactor de rutas (bench/plans/CHANGES/01.md); G0 asumida, no ejecutada
+congelado: {fecha: 2026-12-12, hash: ff771380999ec681d18b1d5a3edb46041573070394705c50d4e7e0af37ea8754}
 
 hipotesis:
   H1: "El correlador procesa 1 000 eventos/s sostenidos durante 60 s sin pérdida (cola ≈ 0)."

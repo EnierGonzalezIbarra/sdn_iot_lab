@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-12-12T14:02:11Z",
+  "timestamp_epoch": 1797084131.0,
+  "event_type": "alert",
+  "flow_id": 1234567,
+  "src_ip": "10.20.0.11",
+  "dest_ip": "10.20.0.200",
+  "proto": "TCP",
+  "alert": {
+    "signature_id": 1000002,
+    "signature": "SCAN SYN escaneo",
+    "severity": 3,
+    "category": "Attempted Information Leak"
+  }
+}

@@ -5,10 +5,10 @@ dueno_componente: [AG-SVC]
 agente_ejecutor: VER
 script: bench/tests/T04.py     # orquesta; el HTTP corre bench/k6/T04_http.js
 script_k6: bench/k6/T04_http.js
-script_hash: null
+script_hash: ec3e1b585176f772           # sha256(bench/tests/T04.py)[:16] fijado al re-congelar; make check-prereg lo compara
 version: 1
-estado: propuesto
-congelado: {fecha: null, hash: null}
+estado: congelado            # re-congelado v0 2026-12-12 tras el refactor de rutas (bench/plans/CHANGES/01.md); G0 asumida, no ejecutada
+congelado: {fecha: 2026-12-12, hash: d85840c9046c7cf61cde885aaa4cb920b34a6def53fb8d1f1ae9a52a5bb4a93d}
 
 hipotesis:
   H1: "A 50 usuarios virtuales durante 60 s, la latencia p95 HTTP es ≤ 200 ms con tasa de error < 1 %."

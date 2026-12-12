@@ -5,10 +5,10 @@ dueno_componente: [AG-OBS, AG-NET, AG-CTL, AG-DET]
 agente_ejecutor: VER
 script: bench/tests/T15.py     # orquesta; el tráfico HTTP del perfil corre bench/k6/T15_http.js
 script_k6: bench/k6/T15_http.js
-script_hash: null
+script_hash: 885e3445b2d0e872           # sha256(bench/tests/T15.py)[:16] fijado al re-congelar; make check-prereg lo compara
 version: 1
-estado: propuesto
-congelado: {fecha: null, hash: null}
+estado: congelado            # re-congelado v0 2026-12-12 tras el refactor de rutas (bench/plans/CHANGES/01.md); G0 asumida, no ejecutada
+congelado: {fecha: 2026-12-12, hash: 08209d445d7cda6453d916479d1137159ab7376bddeea8da0288b632221d2ff9}
 
 hipotesis:
   H1: "A 100 dispositivos, el CPU p95 de Suricata es ≤ 60 % y el RAM p95 del sensor ≤ 2 GB (propuestos)."

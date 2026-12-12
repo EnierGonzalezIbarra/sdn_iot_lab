@@ -1,0 +1,18 @@
+{
+ "1": {
+  "rx_packets": 1200,
+  "tx_packets": 900,
+  "rx_bytes": 96000,
+  "tx_bytes": 72000,
+  "rx_dropped": 0,
+  "tx_dropped": 0
+ },
+ "2": {
+  "rx_packets": 3500,
+  "tx_packets": 3000,
+  "rx_bytes": 280000,
+  "tx_bytes": 240000,
+  "rx_dropped": 1,
+  "tx_dropped": 0
+ }
+}

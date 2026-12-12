@@ -1,0 +1,2 @@
+{"ts_inicio": 1797084131.0, "ts_fin": 1797084137.0, "ataque": "mqtt_flood", "variante": "default", "objetivo_ip": "10.20.0.200", "conexiones": 40, "publicaciones": 2000}
+{"ts_inicio": 1797084138.0, "ts_fin": 1797084144.0, "ataque": "escaneo", "variante": "reducida", "objetivo_ip": "10.20.0.200", "paquetes": 500, "tasa_pps": 45}

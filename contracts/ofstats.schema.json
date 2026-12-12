@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sdn-iot-lab.local/contracts/ofstats.schema.json",
+  "title": "Respuesta de /stats/ports del controlador (contadores OpenFlow)",
+  "type": "object",
+  "minProperties": 1,
+  "patternProperties": {
+    "^[0-9]+$": {
+      "type": "object",
+      "required": ["rx_packets", "tx_packets", "rx_bytes", "tx_bytes", "rx_dropped", "tx_dropped"],
+      "additionalProperties": false,
+      "properties": {
+        "rx_packets": {"type": "integer", "minimum": 0},
+        "tx_packets": {"type": "integer", "minimum": 0},
+        "rx_bytes": {"type": "integer", "minimum": 0},
+        "tx_bytes": {"type": "integer", "minimum": 0},
+        "rx_dropped": {"type": "integer", "minimum": 0},
+        "tx_dropped": {"type": "integer", "minimum": 0}
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,73 @@
+# Estado compartido del laboratorio (plantilla de plan.md, "Estado compartido").
+# v0: implementación demo ya en el árbol; las mediciones publicables y las
+# verificaciones de host no se han ejecutado en este entorno.
+version: 1
+ola_actual: 0
+estados: [pendiente, en_curso, listo_para_verificar, verificado, fusionado, bloqueado]
+
+compuertas:
+  G0: {estado: "asumida (no ejecutada)", fecha: 2026-12-12, nota: "contratos y licencias; no se ha ejecutado la compuerta"}
+  G1: {estado: "asumida (no ejecutada)", fecha: 2026-12-12, nota: "plataforma os-ken/OVS de la v0; no se ha ejecutado la compuerta"}
+  G2: {estado: "asumida (no ejecutada)", fecha: 2026-12-12, nota: "malware real permanece DESACTIVADO; no se ha ejecutado la compuerta"}
+  G3: {estado: "asumida (no ejecutada)", fecha: 2026-12-12, nota: "respuesta MQTT; make smoke-response es host-only y no se ha ejecutado aquí"}
+  G4: {estado: "asumida (no ejecutada)", fecha: 2026-12-12, nota: "congelación de datos y modelos; no se ha ejecutado la compuerta"}
+  G5: {estado: "asumida (no ejecutada)", fecha: 2026-12-12, nota: "aprobación del artículo; no se ha ejecutado la compuerta"}
+
+verificacion_externa:
+  archivo: reports/pending-external-machine.md
+  nota: "Todo lo que requiere host dedicado (OVS, NET_ADMIN, Docker, corridas reales) está pendiente allí.Aquí no se ha fabricado evidencia ni ejecutado hardware."
+
+ramas: " Convenio wp/<id>-<agente>; en v0 el código fuente vive en main y no hay commits de entrega registrados (commit: null)."
+evidencia: "null en todas las tarjetas: evidence/<tarea>/ solo se genera con corridas reales en el host."
+
+wps:
+  W0.1: {agente: ORQ, estado: fusionado, rama: main, commit: null, evidencia: null, nota: "estructura, CODEOWNERS, Makefile y CI en el árbol"}
+  W0.2: {agente: ORQ, estado: fusionado, rama: main, commit: null, evidencia: null, nota: "inventario y esquemas con ejemplos"}
+  W0.3: {agente: ORQ, estado: fusionado, rama: main, commit: null, evidencia: null, nota: "FakeController y generadores sintéticos"}
+  W0.4: {agente: VER, estado: pendiente, rama: wp/W0.4-ver, commit: null, evidencia: null, nota: "solo verify/X1.sh y X2.sh de juguete; faltan las tarjetas reales"}
+  W0.5: {agente: VER, estado: fusionado, rama: main, commit: null, evidencia: null, nota: "arnés, planes T00-T15 re-congelados y check-prereg/check-evidence; hash demo histórico declarado en bench/plans/CHANGES/01.md"}
+
+  A1:  {agente: AG-NET, estado: pendiente, rama: wp/A1-ag-net, commit: null, evidencia: null, nota: "host-check.sh existe; requiere host con Docker/OVS"}
+  A2:  {agente: AG-NET, estado: pendiente, rama: wp/A2-ag-net, commit: null, evidencia: null, nota: "spike-sdn.md pendiente"}
+  A3:  {agente: AG-NET, estado: pendiente, rama: wp/A3-ag-net, commit: null, evidencia: null, nota: "infra/lab.sh existe; topología y verificación en host"}
+  A4:  {agente: AG-CTL, estado: fusionado, rama: main, commit: null, evidencia: null, nota: "controlador v0 con microsegmentación y ARP suplantado en controller/controller.py"}
+  A5:  {agente: AG-SVC, estado: pendiente, rama: wp/A5-ag-svc, commit: null, evidencia: null, nota: "configuración mosque y certificados presente; falta services_check.sh y prueba en host"}
+  A6:  {agente: AG-DET, estado: pendiente, rama: wp/A6-ag-det, commit: null, evidencia: null, nota: "infra/suricata/ y espejo pendientes de host"}
+  A7:  {agente: AG-DET, estado: fusionado, rama: main, commit: null, evidencia: null, nota: "sensor/eve_feed.py"}
+  A8:  {agente: AG-DET, estado: fusionado, rama: main, commit: null, evidencia: null, nota: "sensor/correlate.py"}
+  A9:  {agente: AG-CTL, estado: fusionado, rama: main, commit: null, evidencia: null, nota: "API /mitigar en controller/controller.py y contrato OpenAPI"}
+  A10: {agente: AG-CTL, estado: pendiente, rama: wp/A10-ag-ctl, commit: null, evidencia: null, nota: "sondeo /stats/ports existe; falta /stats/flows real y el informe de coste"}
+  A11: {agente: AG-POL, estado: fusionado, rama: main, commit: null, evidencia: null, nota: "sensor/policy.py con modos M0-M3 y guarda de rango"}
+  A12: {agente: AG-CTL, estado: pendiente, rama: wp/A12-ag-ctl, commit: null, evidencia: null, nota: "tests/controlplane/ pendiente"}
+  A13: {agente: AG-OBS, estado: pendiente, rama: wp/A13-ag-obs, commit: null, evidencia: null, nota: "infra/observability/ pendiente"}
+  A14: {agente: AG-OBS, estado: pendiente, rama: wp/A14-ag-obs, commit: null, evidencia: null, nota: "docs/runbook.md existe; falta la repetición por agente sin contexto en host"}
+
+  B0:  {agente: AG-ML, estado: pendiente, rama: wp/B0-ag-ml, commit: null, evidencia: null, nota: "make ml-env y datos sintéticos; datasets reales pendientes de licencias"}
+  B1:  {agente: AG-ML, estado: fusionado, rama: main, commit: null, evidencia: null, nota: "data/dataset.py, features.py y fixture lab_v0"}
+  B2:  {agente: AG-SENSOR, estado: pendiente, rama: wp/B2-ag-sensor, commit: null, evidencia: null, nota: "extractor y docs/feature-mapping.md pendientes"}
+  B3:  {agente: AG-SENSOR, estado: pendiente, rama: wp/B3-ag-sensor, commit: null, evidencia: null, nota: "reports/feature_validation.md pendiente"}
+  B4:  {agente: AG-ML, estado: pendiente, rama: wp/B4-ag-ml, commit: null, evidencia: null, nota: "ml/train.py existe; cuaderno y modelo versionado pendientes"}
+  B5:  {agente: AG-ML, estado: pendiente, rama: wp/B5-ag-ml, commit: null, evidencia: null, nota: "ml/inference.py existe; reports/latency.md y equivalencia pendientes"}
+  B6:  {agente: AG-SENSOR, estado: fusionado, rama: main, commit: null, evidencia: null, nota: "sensor/sensor.py sirve métricas en 127.0.0.1:9100/metrics"}
+  B7:  {agente: AG-SENSOR, estado: pendiente, rama: wp/B7-ag-sensor, commit: null, evidencia: null, nota: "imagen y composición de desarrollo pendientes"}
+  B8:  {agente: AG-SENSOR, estado: pendiente, rama: wp/B8-ag-sensor, commit: null, evidencia: null, nota: "sensor/ofstats.py existe; falta cuaderno S6 y comparación"}
+  B9:  {agente: AG-ML, estado: pendiente, rama: wp/B9-ag-ml, commit: null, evidencia: null, nota: "cuaderno E3 pendiente"}
+  B10: {agente: AG-SENSOR, estado: pendiente, rama: wp/B10-ag-sensor, commit: null, evidencia: null, nota: "cuadernos E6/E7 pendientes"}
+  B11: {agente: AG-ML, estado: pendiente, rama: wp/B11-ag-ml, commit: null, evidencia: null, nota: "cuadernos E1/E2 pendientes"}
+
+  C0:  {agente: AG-DEV, estado: pendiente, rama: wp/C0-ag-dev, commit: null, evidencia: null, nota: "dev/docker-compose.yml pendiente (make dev-up ya declarado)"}
+  C1:  {agente: AG-DEV, estado: pendiente, rama: wp/C1-ag-dev, commit: null, evidencia: null, nota: "devices/device.py existe; perfiles y estabilidad pendientes"}
+  C2:  {agente: AG-ATK, estado: fusionado, rama: main, commit: null, evidencia: null, nota: "attacks/ con guarda de objetivo y tasa; catalog.md pendiente"}
+  C3:  {agente: AG-ATK, estado: pendiente, rama: wp/C3-ag-atk, commit: null, evidencia: null, nota: "replay de malware DESACTIVADO (G2)"}
+  C4:  {agente: AG-ATK, estado: pendiente, rama: wp/C4-ag-atk, commit: null, evidencia: null, nota: "variantes pendientes"}
+  C5:  {agente: AG-EVAL, estado: pendiente, rama: wp/C5-ag-eval, commit: null, evidencia: null, nota: "eval/ pendiente"}
+  C6:  {agente: AG-EVAL, estado: pendiente, rama: wp/C6-ag-eval, commit: null, evidencia: null, nota: "data/lab_v1/ pendiente de G2"}
+  C7:  {agente: AG-EVAL, estado: pendiente, rama: wp/C7-ag-eval, commit: null, evidencia: null, nota: "eval/metrics.py pendiente"}
+  C8:  {agente: AG-EVAL, estado: pendiente, rama: wp/C8-ag-eval, commit: null, evidencia: null, nota: "cuadernos S1-S6 pendientes"}
+  C9a: {agente: AG-DOC, estado: pendiente, rama: wp/C9a-ag-doc, commit: null, evidencia: null, nota: "paper/ pendiente"}
+  C9b: {agente: AG-DOC, estado: pendiente, rama: wp/C9b-ag-doc, commit: null, evidencia: null, nota: "artículo pendiente de G4"}
+
+  S7:  {agente: AG-CTL, estado: pendiente, rama: wp/S7-ag-ctl, commit: null, evidencia: null, nota: "reports/controlplane.md pendiente de T14 en host"}
+  S8:  {agente: AG-OBS, estado: pendiente, rama: wp/S8-ag-obs, commit: null, evidencia: null, nota: "reports/escala.md pendiente de T15 en host"}
+  V1:  {agente: VER, estado: pendiente, rama: wp/V1-ver, commit: null, evidencia: null, nota: "reports/audit.md pendiente de clon limpio en host"}
+  V2:  {agente: REV-SEG, estado: pendiente, rama: wp/V2-rev-seg, commit: null, evidencia: null, nota: "reports/security-review.md pendiente de registros reales"}

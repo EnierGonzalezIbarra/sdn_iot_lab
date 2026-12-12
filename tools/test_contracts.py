@@ -1,18 +1,24 @@
 #!/usr/bin/env python3
-"""Validación de contratos v0 (W0.2-lite): estructura de devices.yml/json y
-coherencia MAC↔IP. Falla en rojo si algo no cuadra."""
+"""Validación de contratos v0 (W0.2): inventario MAC↔IP y ejemplos de los
+esquemas flow, alert, ground_truth, decision y ofstats. Falla en rojo si algo
+no cuadra; sin jsonschema avisa y omite solo los ejemplos."""
 import json
+import os
 import sys
 
 import yaml
 
-sys.path.insert(0, "/home/enier/Projects/sdn")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+sys.path.insert(0, ROOT)
+
+EJEMPLOS = ("flow", "alert", "ground_truth", "decision", "ofstats")
 
 
 def main():
     errores = []
-    inv = yaml.safe_load(open("/home/enier/Projects/sdn/contracts/devices.yml"))
-    inv_json = json.load(open("/home/enier/Projects/sdn/contracts/devices.json"))
+    inv = yaml.safe_load(open(os.path.join(ROOT, "contracts/devices.yml")))
+    inv_json = json.load(open(os.path.join(ROOT, "contracts/devices.json")))
 
     if inv["version"] != 1:
         errores.append("devices.yml: version != 1")
@@ -29,11 +35,30 @@ def main():
     if len(ips) != len(set(ips)):
         errores.append("IPs duplicadas en el inventario")
 
+    validar_ejemplos(errores)
+
     if errores:
         for e in errores:
             print(f"FALLO: {e}")
         sys.exit(1)
     print(f"contratos OK: {len(inv['dispositivos'])} dispositivos, MAC↔IP coherentes")
+
+
+def validar_ejemplos(errores: list):
+    try:
+        from jsonschema import Draft7Validator
+    except ImportError:
+        print("AVISO: jsonschema no instalado; se omiten los ejemplos de contracts/examples/ "
+              "(instalar con .venv/bin/pip install jsonschema)")
+        return
+    for nombre in EJEMPLOS:
+        esquema = os.path.join(ROOT, "contracts", f"{nombre}.schema.json")
+        ejemplo = os.path.join(ROOT, "contracts", "examples", f"{nombre}.json")
+        try:
+            Draft7Validator(json.load(open(esquema))).validate(json.load(open(ejemplo)))
+        except Exception as e:
+            errores.append(f"contracts/examples/{nombre}.json: {e}")
+    print(f"ejemplos OK: {len(EJEMPLOS)} esquemas draft-07 validados")
 
 
 if __name__ == "__main__":

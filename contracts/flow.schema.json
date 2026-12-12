@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sdn-iot-lab.local/contracts/flow.schema.json",
+  "title": "Flujo extraído del tráfico del laboratorio",
+  "type": "object",
+  "required": ["src_ip", "dst_ip", "proto", "sport", "dport", "duracion_s",
+               "bytes", "paquetes", "iat_medio_ms", "syn_rate"],
+  "additionalProperties": false,
+  "properties": {
+    "src_ip": {"type": "string", "pattern": "^10\\.20\\.0\\.(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])$"},
+    "dst_ip": {"type": "string", "pattern": "^10\\.20\\.0\\.(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])$"},
+    "proto": {"type": "integer", "minimum": 0, "maximum": 255},
+    "sport": {"type": "integer", "minimum": 0, "maximum": 65535},
+    "dport": {"type": "integer", "minimum": 0, "maximum": 65535},
+    "duracion_s": {"type": "number", "minimum": 0},
+    "bytes": {"type": "integer", "minimum": 0},
+    "paquetes": {"type": "integer", "minimum": 0},
+    "iat_medio_ms": {"type": "number", "minimum": 0},
+    "syn_rate": {"type": "number", "minimum": 0, "maximum": 1},
+    "captura": {"type": "string", "minLength": 1},
+    "etiqueta": {"type": "string", "minLength": 1}
+  }
+}

@@ -4,10 +4,10 @@ tareas: [A2, A4, A5]
 dueno_componente: [AG-NET, AG-CTL, AG-SVC]
 agente_ejecutor: VER
 script: bench/tests/T03.py      # el arnés lanza iperf3 y mide
-script_hash: null
+script_hash: 2efaab7633bfec1e           # sha256(bench/tests/T03.py)[:16] fijado al re-congelar; make check-prereg lo compara
 version: 1
-estado: propuesto
-congelado: {fecha: null, hash: null}
+estado: congelado            # re-congelado v0 2026-12-12 tras el refactor de rutas (bench/plans/CHANGES/01.md); G0 asumida, no ejecutada
+congelado: {fecha: 2026-12-12, hash: 43a3a0cf62ec03be43c2a5657ae48039b553fcf26d3fd7e41cf72ddb416ba242}
 
 hipotesis:
   H1: "El caudal TCP con el controlador operativo es ≥ 95 % del de la línea base (las reglas no penalizan el datapath)."

@@ -4,10 +4,10 @@ tareas: [A12, S7]
 dueno_componente: [AG-CTL]
 agente_ejecutor: VER
 script: bench/tests/T14.py
-script_hash: null
+script_hash: 0b41e1ac5a343338           # sha256(bench/tests/T14.py)[:16] fijado al re-congelar; make check-prereg lo compara
 version: 1
-estado: propuesto
-congelado: {fecha: null, hash: null}
+estado: congelado            # re-congelado v0 2026-12-12 tras el refactor de rutas (bench/plans/CHANGES/01.md); G0 asumida, no ejecutada
+congelado: {fecha: 2026-12-12, hash: 963871b6bfcdb037f61fa856a56ab7ea9a220899fea943a8732a6881965ad160}
 
 hipotesis:
   H1: "Las cuarentenas vigentes sobreviven a la caída del controlador: ninguna regla se elimina por el fallo (10/10)."

@@ -5,10 +5,10 @@ dueno_componente: [AG-CTL]
 agente_ejecutor: VER
 script: bench/tests/T07.py      # orquesta; las llamadas REST corren bench/k6/T07_api.js
 script_k6: bench/k6/T07_api.js
-script_hash: null
+script_hash: 2ea2e6d38468f50b           # sha256(bench/tests/T07.py)[:16] fijado al re-congelar; make check-prereg lo compara
 version: 1
-estado: propuesto
-congelado: {fecha: null, hash: null}
+estado: congelado            # re-congelado v0 2026-12-12 tras el refactor de rutas (bench/plans/CHANGES/01.md); G0 asumida, no ejecutada
+congelado: {fecha: 2026-12-12, hash: a66e0ae6b67bfc1725e4c6e9e49cdfecb1e995cef9400c6d21cd5df911ef6920}
 
 hipotesis:
   H1: "La latencia p95 de cada acción de la API es ≤ 100 ms."

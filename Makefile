@@ -59,3 +59,46 @@ smoke-lab:
 
 clock:
 	bash tools/clock_check.sh
+
+# ---------- W0.5: objetivos de desarrollo (sin laboratorio) ----------
+.PHONY: test lease ml-env dev-up services-check smoke-response check-all
+
+# Pruebas de contrato y simuladores + compilación de todo el código fuente.
+# No tocan el laboratorio; en CI corren sin hardware (ver .github/workflows/ci.yml).
+test:
+	$(PY) -m pytest -q tests/contracts tests/fakes
+	$(PY) -m compileall -q bench tools tests controller sensor attacks
+
+# Arriendo exclusivo del laboratorio: make lease CMD='sudo infra/lab.sh up'
+# (mismo lock que usa el arnés: runs/lab/lease.lock; nunca dos suites a la vez).
+lease:
+	@test -n "$(CMD)" || { echo "uso: make lease CMD='sudo infra/lab.sh up'"; exit 1; }
+	@mkdir -p runs/lab
+	flock runs/lab/lease.lock bash -c "$(CMD)"
+
+# Entorno Python del laboratorio: venv + dependencias de medición y pruebas.
+ml-env:
+	python3 -m venv .venv
+	.venv/bin/pip install scapy paho-mqtt numpy pyyaml jsonschema pytest
+
+# Servicios de desarrollo (dispositivos y atacante sintéticos; ver dev/).
+dev-up:
+	docker compose -f dev/docker-compose.yml up -d
+
+# Comprobación de servicios del laboratorio (script de la tarjeta A5).
+services-check:
+	bash infra/services/services_check.sh
+
+# [HOST-ONLY] inundación MQTT -> decisión, caducidad de la regla y vecino intacto.
+# Requiere laboratorio activo (sudo infra/lab.sh up); no corre sin OVS/NET_ADMIN.
+smoke-response:
+	bash tools/smoke_response.sh
+
+# Agregado: todo lo verificable sin host dedicado + verify de las tarjetas toy.
+check-all:
+	$(MAKE) test
+	$(MAKE) test-contracts
+	$(MAKE) verify WP=X1
+	$(MAKE) verify WP=X2
+	$(MAKE) check-prereg
+	$(MAKE) check-evidence

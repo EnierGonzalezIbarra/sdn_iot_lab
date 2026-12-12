@@ -4,10 +4,10 @@ tareas: "todas; obligatoria para W0.x, A1, C9a/C9b y cualquier tarea sin compone
 dueno_componente: [VER]
 agente_ejecutor: VER
 script: bench/tests/T00.py
-script_hash: null            # VER lo fija al escribir el script; make check-prereg lo compara
+script_hash: 2741f84533e9edf6           # sha256(bench/tests/T00.py)[:16] fijado al re-congelar; make check-prereg lo compara
 version: 1
-estado: propuesto            # propuesto -> congelado en G0 -> ejecutado
-congelado: {fecha: null, hash: null}
+estado: congelado            # re-congelado v0 2026-12-12 tras el refactor de rutas (bench/plans/CHANGES/01.md); G0 asumida, no ejecutada
+congelado: {fecha: 2026-12-12, hash: 99a4a2a6d77a109f3f6b68eaabf8fc4331f467aff0bdec15460dfd9a91ac25a9}
 
 hipotesis:
   H1: "Cada verify/<id>.sh es determinista sobre su commit: 10/10 ejecuciones terminan en 0."

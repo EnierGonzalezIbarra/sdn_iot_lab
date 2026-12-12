@@ -1,0 +1,78 @@
+# Propiedad por directorio (plan.md, "Agentes y directorios que poseen").
+# El repositorio es el bus: un agente escribe solo en lo suyo y pide lo demás
+# en requests/. ORQ fusiona solo en la rama principal y solo cuando VER pasó
+# la verificación de la tarjeta (regla 4 de plan.md); ninguna compuerta se
+# considera ejecutada por este archivo.
+
+# Raíz y coordinación
+*                         @ORQ
+/CODEOWNERS              @ORQ
+/PLAN.yml                @ORQ
+/requests/               @ORQ
+/contracts/              @ORQ
+/wp/                     @ORQ
+/Makefile                @ORQ
+/.github/                @ORQ
+/tools/                  @ORQ
+/tests/                  @ORQ
+/bench/                  @VER
+/bench/plans/CHANGES/    @ORQ
+
+# Verificación e evidencia
+/verify/                 @VER
+/evidence/               @VER
+
+# Revisión de seguridad
+/reports/security-review.md @REV-SEG
+
+# Controlador y plano de control
+/controller/             @AG-CTL
+/tests/controlplane/     @AG-CTL
+
+# Host y topología
+/infra/                  @AG-NET
+
+# Servicios IoT y honeypot
+/infra/services/         @AG-SVC
+
+# Detección (Suricata y correlación)
+/infra/suricata/         @AG-DET
+/sensor/eve_feed.py      @AG-DET
+/sensor/correlate.py     @AG-DET
+
+# Política de respuesta
+/sensor/policy.py        @AG-POL
+
+# Observabilidad y runbook
+/infra/observability/    @AG-OBS
+/docs/runbook.md         @AG-OBS
+/docs/runbook-demo.md    @AG-OBS
+
+# Datos y ML
+/data/                   @AG-ML
+/models/                 @AG-ML
+/notebooks/              @AG-ML
+/sensor/preprocess.py    @AG-ML
+/sensor/inference.py     @AG-ML
+
+# Sensor (resto)
+/sensor/                 @AG-SENSOR
+/sensor/Dockerfile       @AG-SENSOR
+
+# Mini-laboratorio y dispositivos
+/dev/                    @AG-DEV
+/devices/                @AG-DEV
+
+# Ataques
+/attacks/                @AG-ATK
+
+# Evaluación y corridas
+/eval/                   @AG-EVAL
+/runs/                   @AG-EVAL
+/data/lab_v1/            @AG-EVAL
+
+# Artículo
+/paper/                  @AG-DOC
+
+# Nota: las reglas más específicas van después de las genéricas; GitHub
+# CODEOWNERS aplica la última coincidencia.

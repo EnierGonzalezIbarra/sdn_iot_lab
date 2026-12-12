@@ -1,0 +1,9 @@
+{
+  "ts_inicio": 1797084131.0,
+  "ts_fin": 1797084137.0,
+  "ataque": "mqtt_flood",
+  "variante": "default",
+  "objetivo_ip": "10.20.0.200",
+  "paquetes": 5000,
+  "tasa_pps": 1000
+}

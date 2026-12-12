@@ -9,6 +9,10 @@ Modo demo: `--demo` reescala las ventanas según bench/demo_profile.json, escrib
 en evidence-demo/ (nunca en evidence/) y anota el modo en env.json y en las
 notas de cada fila. Las corridas completas a escala del plan se ejecutan sin
 --demo y producen evidencia publicable.
+
+Simuladores: un módulo de prueba puede declarar `MOCKS = [...]` (p. ej.
+["FakeController"]); sus filas se marcan real=false y con PUBLISH=1 el arnés
+rechaza la corrida antes de tocar el laboratorio.
 """
 import argparse
 import csv
@@ -66,6 +70,7 @@ class Ctx:
         self.run_id = f"{prueba}-{int(time.time()) % 100000}"
         self._lease_fd = None
         self.errores: list[str] = []
+        self.mocks: list[str] = []  # simuladores usados en la corrida (ctx.mocks = mod.MOCKS)
 
     # ---------- infra ----------
     def lease(self):
@@ -156,7 +161,7 @@ class Ctx:
             "commit": self.commit, "repeticion": self.rep,
             "condicion": condicion or self.condicion_actual,
             "metrica": nombre, "valor": valor, "unidad": unidad,
-            "warmup": self.warmup_actual, "real": "true",
+            "warmup": self.warmup_actual, "real": "false" if self.mocks else "true",
             "estado": "pendiente", "semilla": self.seed,
             "inicio_utc": self.rep_inicio_utc, "fin_utc": "", "notas": notas,
         })
@@ -335,11 +340,23 @@ class Ctx:
                     f.write(f"{h}  {os.path.relpath(p, self.dir)}\n")
 
 
+def _guarda_publicacion(mod, prueba: str):
+    """PUBLISH=1 exige componentes reales: rechaza módulos que declaren MOCKS."""
+    mocks = getattr(mod, "MOCKS", None) or []
+    if os.environ.get("PUBLISH") == "1" and mocks:
+        print(f"[{prueba}] PUBLISH=1 con MOCKS={list(mocks)}: corrida RECHAZADA; "
+              f"solo componentes reales son publicables (bench/plans/README.md)",
+              file=sys.stderr)
+        raise SystemExit(1)
+
+
 def correr(prueba: str, demo: bool, repeticiones: int = 10):
     """Ejecuta una prueba completa: 10 repeticiones, fallos conservados y repetidos aparte."""
     import importlib
     mod = importlib.import_module(f"bench.tests.{prueba}")
+    _guarda_publicacion(mod, prueba)
     ctx = Ctx(prueba, demo, repeticiones)
+    ctx.mocks = [str(m) for m in (getattr(mod, "MOCKS", None) or [])]
     ctx.lease()
     max_intentos = ctx.repeticiones + 2
     validas, intento = 0, 0
@@ -376,7 +393,6 @@ def main():
     import os
     reps = int(os.environ.get("BENCH_REPS", "10"))  # humo: BENCH_REPS=1
     ok = correr(args.prueba.upper(), args.demo, repeticiones=reps)
-    sys.exit(0 if ok else 1)
     sys.exit(0 if ok else 1)
 
 

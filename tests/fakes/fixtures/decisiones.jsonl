@@ -1,0 +1,2 @@
+{"accion": "cuarentena", "ok": true, "aplicada": true, "objetivo_ip": "10.20.0.66", "timeout_s": 60, "ts": 1797084132.5, "origen": "suricata", "ataque": "mqtt_flood", "sid": 1000002, "alertas": 3}
+{"accion": "observar", "ok": true, "aplicada": false, "ts": 1797084133.5, "origen": "suricata", "ataque": "arp_anomalo", "sid": 1000004, "alertas": 1}

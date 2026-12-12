@@ -1,0 +1,30 @@
+# CI sin hardware: pruebas de contrato y simuladores (pytest + compileall).
+# El laboratorio (OVS, NET_ADMIN, Docker, suricata) solo se verifica en el host
+# dedicado; aquí no se ejecuta ninguna corrida de medición ni se genera evidencia.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Entorno Python (venv + dependencias de pruebas)
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install scapy paho-mqtt numpy pyyaml jsonschema pytest
+
+      - name: Pruebas (pytest tests/ + compileall)
+        run: make test
+
+      - name: Contratos (inventario MAC↔IP y ejemplos)
+        run: make test-contracts

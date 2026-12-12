@@ -1,0 +1,12 @@
+{
+  "accion": "cuarentena",
+  "ok": true,
+  "aplicada": true,
+  "objetivo_ip": "10.20.0.11",
+  "timeout_s": 60,
+  "ts": 1797084132.5,
+  "origen": "eve",
+  "ataque": "mqtt_flood",
+  "sid": 1000002,
+  "alertas": 1
+}

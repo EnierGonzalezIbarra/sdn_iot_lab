@@ -1,0 +1,44 @@
+[
+ {
+  "src_ip": "10.20.0.11",
+  "dst_ip": "10.20.0.200",
+  "proto": 6,
+  "sport": 40000,
+  "dport": 1883,
+  "duracion_s": 1.83,
+  "bytes": 3831,
+  "paquetes": 20,
+  "iat_medio_ms": 96.585,
+  "syn_rate": 0.0,
+  "captura": "c09",
+  "etiqueta": "normal"
+ },
+ {
+  "src_ip": "10.20.0.66",
+  "dst_ip": "10.20.0.200",
+  "proto": 6,
+  "sport": 51234,
+  "dport": 22,
+  "duracion_s": 0.05,
+  "bytes": 93,
+  "paquetes": 1,
+  "iat_medio_ms": 0.294,
+  "syn_rate": 1.0,
+  "captura": "c10",
+  "etiqueta": "escaneo"
+ },
+ {
+  "src_ip": "10.20.0.12",
+  "dst_ip": "10.20.0.200",
+  "proto": 6,
+  "sport": 41000,
+  "dport": 8080,
+  "duracion_s": 12.4,
+  "bytes": 8237,
+  "paquetes": 31,
+  "iat_medio_ms": 402.011,
+  "syn_rate": 0.0,
+  "captura": "c10",
+  "etiqueta": "normal"
+ }
+]

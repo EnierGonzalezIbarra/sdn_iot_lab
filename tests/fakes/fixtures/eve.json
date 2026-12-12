@@ -1,0 +1,182 @@
+[
+ {
+  "timestamp": "2026-12-12T14:02:00Z",
+  "timestamp_epoch": 1797084131.0,
+  "event_type": "alert",
+  "flow_id": 1000000,
+  "src_ip": "10.20.0.66",
+  "dest_ip": "10.20.0.200",
+  "proto": "TCP",
+  "alert": {
+   "signature_id": 1000001,
+   "signature": "escaneo sintetico sid 1000001",
+   "severity": 2,
+   "category": "Attempted Information Leak"
+  }
+ },
+ {
+  "timestamp": "2026-12-12T14:02:01Z",
+  "timestamp_epoch": 1797084131.7,
+  "event_type": "alert",
+  "flow_id": 1000001,
+  "src_ip": "10.20.0.66",
+  "dest_ip": "10.20.0.200",
+  "proto": "TCP",
+  "alert": {
+   "signature_id": 1000002,
+   "signature": "mqtt_flood sintetico sid 1000002",
+   "severity": 3,
+   "category": "Misc Attack"
+  }
+ },
+ {
+  "timestamp": "2026-12-12T14:02:02Z",
+  "timestamp_epoch": 1797084132.4,
+  "event_type": "alert",
+  "flow_id": 1000002,
+  "src_ip": "10.20.0.66",
+  "dest_ip": "10.20.0.200",
+  "proto": "TCP",
+  "alert": {
+   "signature_id": 1000003,
+   "signature": "slowloris sintetico sid 1000003",
+   "severity": 2,
+   "category": "Misc Attack"
+  }
+ },
+ {
+  "timestamp": "2026-12-12T14:02:03Z",
+  "timestamp_epoch": 1797084133.1,
+  "event_type": "alert",
+  "flow_id": 1000003,
+  "src_ip": "10.20.0.66",
+  "dest_ip": "10.20.0.200",
+  "proto": "ARP",
+  "alert": {
+   "signature_id": 1000004,
+   "signature": "arp_anomalo sintetico sid 1000004",
+   "severity": 3,
+   "category": "Misc Attack"
+  }
+ },
+ {
+  "timestamp": "2026-12-12T14:02:04Z",
+  "timestamp_epoch": 1797084133.8,
+  "event_type": "alert",
+  "flow_id": 1000004,
+  "src_ip": "10.20.0.66",
+  "dest_ip": "10.20.0.200",
+  "proto": "TCP",
+  "alert": {
+   "signature_id": 1000001,
+   "signature": "escaneo sintetico sid 1000001",
+   "severity": 2,
+   "category": "Attempted Information Leak"
+  }
+ },
+ {
+  "timestamp": "2026-12-12T14:02:05Z",
+  "timestamp_epoch": 1797084134.5,
+  "event_type": "alert",
+  "flow_id": 1000005,
+  "src_ip": "10.20.0.66",
+  "dest_ip": "10.20.0.200",
+  "proto": "TCP",
+  "alert": {
+   "signature_id": 1000002,
+   "signature": "mqtt_flood sintetico sid 1000002",
+   "severity": 3,
+   "category": "Misc Attack"
+  }
+ },
+ {
+  "timestamp": "2026-12-12T14:03:06Z",
+  "timestamp_epoch": 1797084135.2,
+  "event_type": "alert",
+  "flow_id": 1000006,
+  "src_ip": "10.20.0.66",
+  "dest_ip": "10.20.0.200",
+  "proto": "TCP",
+  "alert": {
+   "signature_id": 1000003,
+   "signature": "slowloris sintetico sid 1000003",
+   "severity": 2,
+   "category": "Misc Attack"
+  }
+ },
+ {
+  "timestamp": "2026-12-12T14:03:07Z",
+  "timestamp_epoch": 1797084135.9,
+  "event_type": "alert",
+  "flow_id": 1000007,
+  "src_ip": "10.20.0.66",
+  "dest_ip": "10.20.0.200",
+  "proto": "ARP",
+  "alert": {
+   "signature_id": 1000004,
+   "signature": "arp_anomalo sintetico sid 1000004",
+   "severity": 3,
+   "category": "Misc Attack"
+  }
+ },
+ {
+  "timestamp": "2026-12-12T14:03:08Z",
+  "timestamp_epoch": 1797084136.6,
+  "event_type": "alert",
+  "flow_id": 1000008,
+  "src_ip": "10.20.0.66",
+  "dest_ip": "10.20.0.200",
+  "proto": "TCP",
+  "alert": {
+   "signature_id": 1000001,
+   "signature": "escaneo sintetico sid 1000001",
+   "severity": 2,
+   "category": "Attempted Information Leak"
+  }
+ },
+ {
+  "timestamp": "2026-12-12T14:03:09Z",
+  "timestamp_epoch": 1797084137.3,
+  "event_type": "alert",
+  "flow_id": 1000009,
+  "src_ip": "10.20.0.66",
+  "dest_ip": "10.20.0.200",
+  "proto": "TCP",
+  "alert": {
+   "signature_id": 1000002,
+   "signature": "mqtt_flood sintetico sid 1000002",
+   "severity": 3,
+   "category": "Misc Attack"
+  }
+ },
+ {
+  "timestamp": "2026-12-12T14:03:10Z",
+  "timestamp_epoch": 1797084138.0,
+  "event_type": "alert",
+  "flow_id": 1000010,
+  "src_ip": "10.20.0.66",
+  "dest_ip": "10.20.0.200",
+  "proto": "TCP",
+  "alert": {
+   "signature_id": 1000003,
+   "signature": "slowloris sintetico sid 1000003",
+   "severity": 2,
+   "category": "Misc Attack"
+  }
+ },
+ {
+  "timestamp": "2026-12-12T14:03:11Z",
+  "timestamp_epoch": 1797084138.7,
+  "event_type": "alert",
+  "flow_id": 1000011,
+  "src_ip": "10.20.0.66",
+  "dest_ip": "10.20.0.200",
+  "proto": "ARP",
+  "alert": {
+   "signature_id": 1000004,
+   "signature": "arp_anomalo sintetico sid 1000004",
+   "severity": 3,
+   "category": "Misc Attack"
+  }
+ }
+]

@@ -1,0 +1,14 @@
+{
+  "src_ip": "10.20.0.11",
+  "dst_ip": "10.20.0.200",
+  "proto": 6,
+  "sport": 40000,
+  "dport": 1883,
+  "duracion_s": 1.828573,
+  "bytes": 3775,
+  "paquetes": 20,
+  "iat_medio_ms": 96.0,
+  "syn_rate": 0.0,
+  "captura": "c09",
+  "etiqueta": "normal"
+}
