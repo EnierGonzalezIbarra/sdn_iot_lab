@@ -9,8 +9,10 @@ import time
 import urllib.request
 
 USA_LABORATORIO = True
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DUMP = ["sudo", "ovs-ofctl", "-O", "OpenFlow13", "dump-flows", "br0"]
-DECISIONES = "/home/enier/Projects/sdn/runs/lab/decisions.jsonl"
+DECISIONES = os.path.join(ROOT, "runs/lab/decisions.jsonl")
 
 
 def run(ctx):
@@ -77,7 +79,7 @@ def _ventana_ataque(ctx, modo, ataque, dur_ataque, cond, timeout_s=30,
     sensor = _sensor(ctx, modo, dur_ataque + 8)
     time.sleep(1)
     ctx.sh(["sudo", "-E", "ip", "netns", "exec", "lab-atk",
-            "/home/enier/Projects/sdn/.venv/bin/python", "/home/enier/Projects/sdn/attacks/attacks.py",
+            os.path.join(ROOT, ".venv/bin/python"), os.path.join(ROOT, "attacks/attacks.py"),
             "--tipo", ataque, "--objetivo", "10.20.0.200", "--duracion", str(dur_ataque)],
            timeout=dur_ataque + 60, check=False)
     # tiempos: primera decisión y primera regla de mitigación
@@ -104,8 +106,8 @@ def _ventana_ataque(ctx, modo, ataque, dur_ataque, cond, timeout_s=30,
 
 
 def _sensor(ctx, modo, dur, solo_obs=False):
-    cmd = ["sudo", "-E", "/home/enier/Projects/sdn/.venv/bin/python",
-           "/home/enier/Projects/sdn/sensor/sensor.py", "--modo", modo,
+    cmd = ["sudo", "-E", os.path.join(ROOT, ".venv/bin/python"),
+           os.path.join(ROOT, "sensor/sensor.py"), "--modo", modo,
            "--duracion", str(dur)] + (["--solo-ofstats"] if solo_obs else [])
     env = dict(os.environ)
     env["MIT_TIMEOUT_S"] = "30"
@@ -117,8 +119,8 @@ def _perfil_benigno(ctx, n):
     for i in range(n):
         p = subprocess.Popen(
             ["sudo", "-E", "ip", "netns", "exec", f"lab-dev{i:02d}",
-             "/home/enier/Projects/sdn/.venv/bin/python",
-             "/home/enier/Projects/sdn/devices/device.py", "--id", f"dev{i:02d}",
+             os.path.join(ROOT, ".venv/bin/python"),
+             os.path.join(ROOT, "devices/device.py"), "--id", f"dev{i:02d}",
              "--periodo", "1.0", "--duracion", "600"],
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         procs.append(p)

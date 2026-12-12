@@ -1,12 +1,15 @@
 """T07: API de mitigación — latencia por acción (k6), regla en dump-flows,
 caducidad real frente al timeout pedido y vecino intacto."""
 import json
+import os
 import statistics
 import subprocess
 import time
 
 USA_LABORATORIO = True
-K6_JS = "/home/enier/Projects/sdn/bench/k6/T07_api.js"
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+K6_JS = os.path.join(ROOT, "bench/k6/T07_api.js")
 DUMP = ["sudo", "ovs-ofctl", "-O", "OpenFlow13", "dump-flows", "br0"]
 ACCIONES = ["cuarentena", "tasa", "redireccion", "bloqueo", "restablecer"]
 
@@ -24,7 +27,7 @@ def run(ctx):
         ctx.medir()
         opciones = json.dumps({"vus": 1, "iterations": llamadas})
         out = ctx.sh(["docker", "run", "--rm", "--net=host", "-v",
-                      "/home/enier/Projects/sdn/bench/k6:/k6",
+                      os.path.join(ROOT, "bench/k6:/k6"),
                       "-e", f"OPCIONES={opciones}",
                       "-e", f"ACCIONES={json.dumps([accion])}",
                       "grafana/k6:latest", "run", "/k6/T07_api.js"],
@@ -37,7 +40,7 @@ def run(ctx):
             continue
         # tiempo hasta que la regla aparece en dump-flows
         t0 = time.monotonic()
-        ctx.netns_exec("dev02", ["python3", "/home/enier/Projects/sdn/bench/tests/sendtools.py",
+        ctx.netns_exec("dev02", ["python3", os.path.join(ROOT, "bench/tests/sendtools.py"),
                                  "pings", "--dst", "10.20.0.200", "--n", "40", "--intervalo", "0.05"],
                        timeout=30, check=False)  # vecino: tráfico benigno durante la ventana
         _aplicar(ctx, accion, objetivo, timeout_s)
@@ -65,7 +68,7 @@ def run(ctx):
     ctx.condicion_actual = "vecino"
     ctx.medir()
     # vecino intacto: pings exitosos durante todas las acciones
-    out = ctx.netns_exec("dev02", ["python3", "/home/enier/Projects/sdn/bench/tests/sendtools.py",
+    out = ctx.netns_exec("dev02", ["python3", os.path.join(ROOT, "bench/tests/sendtools.py"),
                                    "pings", "--dst", "10.20.0.200", "--n", "30", "--intervalo", "0.1"],
                          timeout=60, check=False)
     ok = sum(1 for l in (out or "").splitlines() if '"lat_ms"' in l)

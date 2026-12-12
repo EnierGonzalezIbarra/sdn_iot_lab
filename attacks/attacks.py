@@ -11,6 +11,7 @@ Variantes (C4): 'reducida' escala la tasa a ~30 % con jitter para generar menos
 alertas; 'lenta' alarga el escaneo (menos paquetes por ventana de detección).
 """
 import argparse
+import os
 import json
 import random
 import socket
@@ -18,13 +19,15 @@ import ssl
 import sys
 import time
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 import paho.mqtt.client as mqtt
 from scapy.all import conf, send, TCP, IP
 
-sys.path.insert(0, "/home/enier/Projects/sdn/attacks")
+sys.path.insert(0, os.path.join(ROOT, "attacks"))
 from run import validar_objetivo, validar_tasa, fila_ground_truth, guardar_gt
 
-GT_RUTA = "/home/enier/Projects/sdn/runs/lab/ground_truth.jsonl"
+GT_RUTA = os.path.join(ROOT, "runs/lab/ground_truth.jsonl")
 
 
 def escaneo(objetivo: str, duracion: float, factor: float):

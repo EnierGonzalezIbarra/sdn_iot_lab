@@ -1,11 +1,14 @@
 """T14: fallos del plano de control — caída del proceso, latencia alta y
 reinicio; efecto sobre las cuarentenas vigentes, la detección y el tráfico."""
 import json
+import os
 import re
 import subprocess
 import time
 
 USA_LABORATORIO = True
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DUMP = ["sudo", "ovs-ofctl", "-O", "OpenFlow13", "dump-flows", "br0"]
 
 
@@ -50,7 +53,7 @@ def run(ctx):
         sensor = _sensor(ctx, "M3", 25)
         time.sleep(1)
         ctx.sh(["sudo", "-E", "ip", "netns", "exec", "lab-atk",
-                "/home/enier/Projects/sdn/.venv/bin/python", "/home/enier/Projects/sdn/attacks/attacks.py",
+                os.path.join(ROOT, ".venv/bin/python"), os.path.join(ROOT, "attacks/attacks.py"),
                 "--tipo", "escaneo", "--objetivo", "10.20.0.200", "--duracion", "5"],
                timeout=60, check=False)
         t_rec = -1.0
@@ -98,8 +101,8 @@ def _reglas_para(ctx, ip):
 
 def _sensor(ctx, modo, dur):
     import subprocess as sp
-    return sp.Popen(["sudo", "-E", "/home/enier/Projects/sdn/.venv/bin/python",
-                     "/home/enier/Projects/sdn/sensor/sensor.py", "--modo", modo,
+    return sp.Popen(["sudo", "-E", os.path.join(ROOT, ".venv/bin/python"),
+                     os.path.join(ROOT, "sensor/sensor.py"), "--modo", modo,
                      "--duracion", str(dur)],
                     stdout=sp.DEVNULL, stderr=sp.DEVNULL)
 
@@ -109,15 +112,15 @@ def _benignos(ctx, n):
     for i in range(n):
         procs.append(subprocess.Popen(
             ["sudo", "-E", "ip", "netns", "exec", f"lab-dev{i:02d}",
-             "/home/enier/Projects/sdn/.venv/bin/python",
-             "/home/enier/Projects/sdn/devices/device.py", "--id", f"dev{i:02d}",
+             os.path.join(ROOT, ".venv/bin/python"),
+             os.path.join(ROOT, "devices/device.py"), "--id", f"dev{i:02d}",
              "--periodo", "1.0", "--duracion", "600"],
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
     return procs
 
 
 def _perdida_benigna(ctx, n):
-    out = ctx.netns_exec("dev03", ["python3", "/home/enier/Projects/sdn/bench/tests/sendtools.py",
+    out = ctx.netns_exec("dev03", ["python3", os.path.join(ROOT, "bench/tests/sendtools.py"),
                                    "pings", "--dst", "10.20.0.200", "--n", str(n), "--intervalo", "0.05"],
                          timeout=40, check=False)
     ok = sum(1 for l in (out or "").splitlines() if '"lat_ms"' in l)

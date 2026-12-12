@@ -2,6 +2,7 @@
 """Herramientas de generación/tráfico que corren DENTRO de un namespace (root).
 Cada subcomando imprime JSONL en stdout para que el arnés lo parsee."""
 import argparse
+import glob
 import json
 import os
 import socket
@@ -9,9 +10,14 @@ import ssl
 import sys
 import time
 
-os.chdir("/home/enier/Projects/sdn")
-sys.path.insert(0, "/home/enier/Projects/sdn")
-sys.path.insert(0, "/home/enier/Projects/sdn/.venv/lib/python3.14/site-packages")
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+os.chdir(ROOT)
+sys.path.insert(0, ROOT)
+# system python3 inside the namespaces needs the venv's site-packages; the
+# exact pythonX.Y directory depends on how the venv was created
+for _site in glob.glob(os.path.join(ROOT, ".venv", "lib", "python*", "site-packages")):
+    sys.path.insert(0, _site)
 
 from scapy.all import ARP, Ether, IP, TCP, conf, send, sendp
 

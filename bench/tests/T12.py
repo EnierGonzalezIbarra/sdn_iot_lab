@@ -8,13 +8,15 @@ import subprocess
 import time
 
 USA_LABORATORIO = True
-GT = "/home/enier/Projects/sdn/runs/lab/ground_truth.jsonl"
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+GT = os.path.join(ROOT, "runs/lab/ground_truth.jsonl")
 
 
 def run(ctx):
     benigna_s = ctx.perfil("benigna_s", 30)
     ventana_ataque = ctx.perfil("ventana_ataque_s", 10)
-    EVE = "/home/enier/Projects/sdn/runs/lab/suricata/eve.json"
+    EVE = os.path.join(ROOT, "runs/lab/suricata/eve.json")
 
     # E-A: fase benigna — 20 dispositivos, errores y periodo por dispositivo
     ctx.condicion_actual = "benigna"
@@ -23,8 +25,8 @@ def run(ctx):
     for i in range(20):
         p = subprocess.Popen(
             ["sudo", "-E", "ip", "netns", "exec", f"lab-dev{i:02d}",
-             "/home/enier/Projects/sdn/.venv/bin/python",
-             "/home/enier/Projects/sdn/devices/device.py", "--id", f"dev{i:02d}",
+             os.path.join(ROOT, ".venv/bin/python"),
+             os.path.join(ROOT, "devices/device.py"), "--id", f"dev{i:02d}",
              "--periodo", str([1.0, 2.0, 5.0, 10.0][i % 4]),
              "--duracion", str(benigna_s)],
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -33,7 +35,7 @@ def run(ctx):
     errores_total, enviados_total = 0, 0
     for i in range(20):
         ficha_s = [1.0, 2.0, 5.0, 10.0][i % 4]
-        ruta = f"/home/enier/Projects/sdn/runs/lab/devices/dev{i:02d}.jsonl"
+        ruta = os.path.join(ROOT, f"runs/lab/devices/dev{i:02d}.jsonl")
         periodos, errores, enviados = _periodo_desde_log(ruta, ficha_s)
         if periodos:
             ctx.metrica("periodo_medido", round(statistics.median(periodos), 3), "s",
@@ -54,7 +56,7 @@ def run(ctx):
         ctx.medir()
         a0 = _alertas(EVE)
         ctx.sh(["sudo", "-E", "ip", "netns", "exec", "lab-atk",
-                "/home/enier/Projects/sdn/.venv/bin/python", "/home/enier/Projects/sdn/attacks/attacks.py",
+                os.path.join(ROOT, ".venv/bin/python"), os.path.join(ROOT, "attacks/attacks.py"),
                 "--tipo", ataque, "--objetivo", "10.20.0.12", "--variante", variante,
                 "--duracion", str(ventana_ataque)], timeout=ventana_ataque + 60, check=False)
         time.sleep(3)
@@ -105,9 +107,9 @@ def _replay_diff(ctx):
     """Reproduce el PCAP sintético por el puerto feed, captura en el espejo y
     compara el número y composición de flujos con el PCAP original."""
     import sys
-    sys.path.insert(0, "/home/enier/Projects/sdn/data")
+    sys.path.insert(0, os.path.join(ROOT, "data"))
     from features import extraer
-    pcap = "/home/enier/Projects/sdn/data/lab_v0.pcap"
+    pcap = os.path.join(ROOT, "data/lab_v0.pcap")
     flujos_pcap = extraer(pcap)
 
     ctx.sh(["sudo", "ip", "link", "add", "feedhost", "type", "veth", "peer", "name", "feedovs"],
@@ -115,11 +117,11 @@ def _replay_diff(ctx):
     ctx.sh(["sudo", "ip", "link", "set", "feedovs", "up"], check=False)
     ctx.sh(["sudo", "ip", "link", "set", "feedhost", "up"], check=False)
     ctx.sh(["sudo", "ovs-vsctl", "--may-exist", "add-port", "br0", "feedovs"], check=False)
-    captura = "/home/enier/Projects/sdn/runs/lab/replay_capture.pcap"
+    captura = os.path.join(ROOT, "runs/lab/replay_capture.pcap")
     sniffer = subprocess.Popen(
         ["sudo", "ip", "netns", "exec", "lab-dev19",
-         "/home/enier/Projects/sdn/.venv/bin/python",
-         "/home/enier/Projects/sdn/bench/tests/sendtools.py", "sniff",
+         os.path.join(ROOT, ".venv/bin/python"),
+         os.path.join(ROOT, "bench/tests/sendtools.py"), "sniff",
          "--iface", "d19h", "--duracion", "14", "--salida", captura],
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(1)

@@ -2,11 +2,14 @@
 más descarte de ARP suplantado. La marca temporal t_envío sale del pacer (scapy,
 mismo reloj monotónico del kernel que el registro del controlador)."""
 import json
+import os
 import statistics
 
 USA_LABORATORIO = True
-SENDTOOLS = "/home/enier/Projects/sdn/bench/tests/sendtools.py"
-EVENTOS = "/home/enier/Projects/sdn/runs/lab/controller/events.jsonl"
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SENDTOOLS = os.path.join(ROOT, "bench/tests/sendtools.py")
+EVENTOS = os.path.join(ROOT, "runs/lab/controller/events.jsonl")
 
 
 def run(ctx):

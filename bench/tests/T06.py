@@ -1,13 +1,16 @@
 """T06: correlación — rendimiento sostenido a 100/500/1000 eventos/s y exactitud
 sobre la suite fija de 200 casos con respuesta conocida."""
 import json
+import os
 import statistics
 import sys
 import time
 
-sys.path.insert(0, "/home/enier/Projects/sdn")
-sys.path.insert(0, "/home/enier/Projects/sdn/sensor")
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "sensor"))
 USA_LABORATORIO = False
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from correlate import correlar, flush, VENTANA_S  # noqa: E402
 
 

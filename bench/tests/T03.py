@@ -1,10 +1,13 @@
 """T03: caudal y latencia del datapath — reglas instaladas (controlador activo)
 frente a línea base (controlador detenido + reglas estáticas idénticas)."""
 import json
+import os
 import statistics
 import time
 
 USA_LABORATORIO = True
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
 def run(ctx):
@@ -40,7 +43,7 @@ def run(ctx):
             ctx.metrica("jitter_udp", round(suma["jitter_ms"], 3), "ms")
             ctx.raw("udp", [{"perdida": suma["lost_percent"], "jitter_ms": suma["jitter_ms"]}])
         # RTT en ambas rutas
-        out = ctx.netns_exec("dev02", ["python3", "/home/enier/Projects/sdn/bench/tests/sendtools.py",
+        out = ctx.netns_exec("dev02", ["python3", os.path.join(ROOT, "bench/tests/sendtools.py"),
                                        "pings", "--dst", "10.20.0.200", "--n", str(pings_n)],
                              timeout=pings_n // 10 + 30)
         rtt = [json.loads(l)["lat_ms"] for l in out.splitlines() if '"lat_ms"' in l]

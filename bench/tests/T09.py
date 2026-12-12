@@ -6,10 +6,12 @@ import statistics
 import subprocess
 import sys
 
-sys.path.insert(0, "/home/enier/Projects/sdn")
-sys.path.insert(0, "/home/enier/Projects/sdn/data")
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "data"))
 USA_LABORATORIO = False
-PCAP = "/home/enier/Projects/sdn/data/lab_v0.pcap"
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+PCAP = os.path.join(ROOT, "data/lab_v0.pcap")
 CAMPOS = ["duracion_s", "bytes", "paquetes", "iat_medio_ms", "syn_rate"]
 
 

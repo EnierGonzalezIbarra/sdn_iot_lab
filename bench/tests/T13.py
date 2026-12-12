@@ -7,9 +7,11 @@ import subprocess
 import time
 
 USA_LABORATORIO = True
-DECISIONES = "/home/enier/Projects/sdn/runs/lab/decisions.jsonl"
-GT = "/home/enier/Projects/sdn/runs/lab/ground_truth.jsonl"
-EVE = "/home/enier/Projects/sdn/runs/lab/suricata/eve.json"
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DECISIONES = os.path.join(ROOT, "runs/lab/decisions.jsonl")
+GT = os.path.join(ROOT, "runs/lab/ground_truth.jsonl")
+EVE = os.path.join(ROOT, "runs/lab/suricata/eve.json")
 
 ESCENARIOS = {
     "S1": ("escaneo", "default"),
@@ -48,7 +50,7 @@ def run(ctx):
         sensor = _sensor(ctx, "M3", ventana_s + 6)
         time.sleep(1)
         ctx.sh(["sudo", "-E", "ip", "netns", "exec", "lab-atk",
-                "/home/enier/Projects/sdn/.venv/bin/python", "/home/enier/Projects/sdn/attacks/attacks.py",
+                os.path.join(ROOT, ".venv/bin/python"), os.path.join(ROOT, "attacks/attacks.py"),
                 "--tipo", ataque, "--objetivo", "10.20.0.200", "--variante", variante,
                 "--duracion", str(ventana_s)], timeout=ventana_s + 60, check=False)
         time.sleep(4)
@@ -63,7 +65,7 @@ def run(ctx):
     # validación del dataset propio (chequeo determinista por repetición)
     ctx.condicion_actual = "dataset"
     ctx.medir()
-    ruta = "/home/enier/Projects/sdn/data/lab_v0/dataset.csv"
+    ruta = os.path.join(ROOT, "data/lab_v0/dataset.csv")
     if not os.path.exists(ruta):
         raise RuntimeError("dataset no encontrado")
     import csv as _csv
@@ -81,8 +83,8 @@ def run(ctx):
 
 def _sensor(ctx, modo, dur):
     return subprocess.Popen(
-        ["sudo", "-E", "/home/enier/Projects/sdn/.venv/bin/python",
-         "/home/enier/Projects/sdn/sensor/sensor.py", "--modo", modo, "--duracion", str(dur)],
+        ["sudo", "-E", os.path.join(ROOT, ".venv/bin/python"),
+         os.path.join(ROOT, "sensor/sensor.py"), "--modo", modo, "--duracion", str(dur)],
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
@@ -91,8 +93,8 @@ def _benignos(ctx, n):
     for i in range(n):
         procs.append(subprocess.Popen(
             ["sudo", "-E", "ip", "netns", "exec", f"lab-dev{i:02d}",
-             "/home/enier/Projects/sdn/.venv/bin/python",
-             "/home/enier/Projects/sdn/devices/device.py", "--id", f"dev{i:02d}",
+             os.path.join(ROOT, ".venv/bin/python"),
+             os.path.join(ROOT, "devices/device.py"), "--id", f"dev{i:02d}",
              "--periodo", "1.0", "--duracion", "600"],
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
     return procs

@@ -11,7 +11,7 @@ if sudo ip netns exec lab-dev00 ping -c1 -W1 10.20.0.12 >/dev/null 2>&1; then
 fi
 echo "OK: device→device bloqueado"
 echo "[3/3] escaneo del catálogo → alerta en eve.json (requiere espejo + suricata)"
-timeout 30 sudo ip netns exec lab-atk /home/enier/Projects/sdn/.venv/bin/python /home/enier/Projects/sdn/attacks/attacks.py --tipo escaneo --objetivo 10.20.0.12 --duracion 6 >/dev/null 2>&1 || true
+timeout 30 sudo ip netns exec lab-atk "$ROOT/.venv/bin/python" "$ROOT/attacks/attacks.py" --tipo escaneo --objetivo 10.20.0.12 --duracion 6 >/dev/null 2>&1 || true
 sleep 8
 if grep -q '"SCAN SYN escaneo' "$ROOT/runs/lab/suricata/eve.json" 2>/dev/null; then
   echo "smoke-lab OK"

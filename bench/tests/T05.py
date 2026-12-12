@@ -3,12 +3,15 @@ y tiempo de detección de un escaneo nmap. La fuente es un PCAP sintético
 congelado; tcpreplay alimenta un puerto dedicado con espejo de solo-ingreso
 para que cada paquete original genere exactamente una copia en el espejo."""
 import json
+import os
 import re
 import subprocess
 import time
 
 USA_LABORATORIO = True
-PCAP = "/home/enier/Projects/sdn/data/lab_v0.pcap"
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+PCAP = os.path.join(ROOT, "data/lab_v0.pcap")
 
 
 def run(ctx):
@@ -36,14 +39,14 @@ def run(ctx):
     # detección de nmap
     ctx.condicion_actual = "nmap"
     ctx.medir()
-    eve = "/home/enier/Projects/sdn/runs/lab/suricata/eve.json"
+    eve = os.path.join(ROOT, "runs/lab/suricata/eve.json")
     n_alertas = _alertas_scan(eve)
     t0 = time.monotonic()
     # nmap 7.992 no sostiene >15 SYN/5 s contra un host filtrado (retransmisiones
     # con backoff); se usa el escaneo del catálogo (scapy, 150 pps), desviación v0
     # declarada en el informe. La ficha nmap queda para el catálogo de ataques.
-    ctx.netns_exec("atk", ["/home/enier/Projects/sdn/.venv/bin/python",
-                           "/home/enier/Projects/sdn/attacks/attacks.py",
+    ctx.netns_exec("atk", [os.path.join(ROOT, ".venv/bin/python"),
+                           os.path.join(ROOT, "attacks/attacks.py"),
                            "--tipo", "escaneo", "--objetivo", "10.20.0.12",
                            "--duracion", "5"], timeout=90, check=False)
     detectado = 0
@@ -107,7 +110,7 @@ def _replay(ctx, tasa, ventana_s):
 def _suricata_capture(ctx):
     """Contadores de captura desde stats.log con intervalo de 1 s (--set
     stats.interval=1 en el compose): error de borde declarado ≤ 1 s."""
-    stats = ctx.sh(["sudo", "cat", "/home/enier/Projects/sdn/runs/lab/suricata/stats.log"],
+    stats = ctx.sh(["sudo", "cat", os.path.join(ROOT, "runs/lab/suricata/stats.log")],
                    check=False)
     pk = dp = 0
     for linea in (stats or "").splitlines():

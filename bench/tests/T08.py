@@ -1,12 +1,15 @@
 """T08: coste del sondeo de estadísticas (CPU del controlador) a 1/5/10 s y
 error de los contadores frente a dump-ports con tráfico detenido."""
 import json
+import os
 import re
 import statistics
 import subprocess
 import time
 
 USA_LABORATORIO = True
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
 def run(ctx):
@@ -44,8 +47,8 @@ def _dispositivo(ctx, i):
     """Arranca un perfil de dispositivo ligero y devuelve el proceso."""
     p = subprocess.Popen(
         ["sudo", "-E", "ip", "netns", "exec", f"lab-dev{i:02d}",
-         "/home/enier/Projects/sdn/.venv/bin/python",
-         "/home/enier/Projects/sdn/devices/device.py", "--id", f"dev{i:02d}",
+         os.path.join(ROOT, ".venv/bin/python"),
+         os.path.join(ROOT, "devices/device.py"), "--id", f"dev{i:02d}",
          "--periodo", "1.0", "--duracion", "600"],
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     ctx.raw("perfil", [{"dev": i, "pid": p.pid}])
@@ -69,7 +72,7 @@ def _cpu_ventana(ctx, ventana_s, intervalo):
 
 def _paquete_conocido(ctx, n=200):
     """n pings desde dev01 para generar un número conocido de paquetes."""
-    ctx.netns_exec("dev01", ["python3", "/home/enier/Projects/sdn/bench/tests/sendtools.py",
+    ctx.netns_exec("dev01", ["python3", os.path.join(ROOT, "bench/tests/sendtools.py"),
                              "pings", "--dst", "10.20.0.200", "--n", str(n), "--intervalo", "0.01"],
                    timeout=60, check=False)
 

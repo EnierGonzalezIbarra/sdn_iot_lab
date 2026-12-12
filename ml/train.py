@@ -11,6 +11,8 @@ import time
 
 import numpy as np
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 CAMPOS = ["duracion_s", "bytes", "paquetes", "iat_medio_ms", "syn_rate", "dport"]
 CAPTURAS_TRAIN = [f"c{i:02d}" for i in range(1, 7)]
 CAPTURAS_VAL = [f"c{i:02d}" for i in range(7, 9)]
@@ -82,9 +84,9 @@ def latencia(modelo, X, lote: int, n_infer=200) -> float:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dataset", default="/home/enier/Projects/sdn/data/lab_v0/dataset.csv")
+    ap.add_argument("--dataset", default=os.path.join(ROOT, "data/lab_v0/dataset.csv"))
     ap.add_argument("--semillas", type=int, default=10)
-    ap.add_argument("--modelos", default="/home/enier/Projects/sdn/models/v0")
+    ap.add_argument("--modelos", default=os.path.join(ROOT, "models/v0"))
     ap.add_argument("--n-infer", type=int, default=200)
     args = ap.parse_args()
     os.makedirs(args.modelos, exist_ok=True)

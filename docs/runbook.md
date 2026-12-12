@@ -16,7 +16,7 @@ la bandera `--demo`; el perfil **demo** reescala las ventanas según
 ## Arranque desde cero
 
 ```bash
-cd /home/enier/Projects/sdn
+cd "$REPO"   # ruta del clon; defínela antes, p. ej. REPO=/workspaces/sdn_iot_lab
 bash infra/host-check.sh                       # Docker, OVS, herramientas, venv
 python infra/gen_devices.py                    # (opcional) regenera el inventario
 docker compose -f infra/docker-compose.yml build controller

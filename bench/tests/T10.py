@@ -5,10 +5,12 @@ import os
 import subprocess
 import sys
 
-sys.path.insert(0, "/home/enier/Projects/sdn")
+sys.path.insert(0, ROOT)
 USA_LABORATORIO = False
-DATASET = "/home/enier/Projects/sdn/data/lab_v0/dataset.csv"
-MODELOS = "/home/enier/Projects/sdn/models/v0"
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DATASET = os.path.join(ROOT, "data/lab_v0/dataset.csv")
+MODELOS = os.path.join(ROOT, "models/v0")
 
 
 def run(ctx):
@@ -18,8 +20,8 @@ def run(ctx):
         raise RuntimeError(f"dataset no encontrado: {DATASET}")
     ctx.condicion_actual = "entrenamiento"
     ctx.medir()
-    out = subprocess.run(["/home/enier/Projects/sdn/.venv/bin/python",
-                          "/home/enier/Projects/sdn/ml/train.py",
+    out = subprocess.run([os.path.join(ROOT, ".venv/bin/python"),
+                          os.path.join(ROOT, "ml/train.py"),
                           "--dataset", DATASET, "--semillas", str(semillas),
                           "--modelos", MODELOS, "--n-infer", str(n_infer)],
                          capture_output=True, text=True, timeout=900)

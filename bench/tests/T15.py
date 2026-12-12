@@ -8,7 +8,9 @@ import subprocess
 import time
 
 USA_LABORATORIO = True
-SENDTOOLS = "/home/enier/Projects/sdn/bench/tests/sendtools.py"
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SENDTOOLS = os.path.join(ROOT, "bench/tests/sendtools.py")
 
 
 def run(ctx):
@@ -26,7 +28,7 @@ def run(ctx):
         # registrar stderr y reintentar una vez
         for intento in (1, 2):
             r = subprocess.run(["sudo", "-E", "infra/lab.sh", "up"], env=env,
-                               cwd="/home/enier/Projects/sdn",
+                               cwd=ROOT,
                                capture_output=True, text=True, timeout=700)
             if r.returncode == 0:
                 break
@@ -69,8 +71,8 @@ def _benignos(ctx, n):
         try:
             procs.append(subprocess.Popen(
                 ["sudo", "-E", "ip", "netns", "exec", f"lab-dev{i:02d}",
-                 "/home/enier/Projects/sdn/.venv/bin/python",
-                 "/home/enier/Projects/sdn/devices/device.py", "--id", f"dev{i:02d}",
+                 os.path.join(ROOT, ".venv/bin/python"),
+                 os.path.join(ROOT, "devices/device.py"), "--id", f"dev{i:02d}",
                  "--periodo", "1.0", "--duracion", "600"],
                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
         except Exception:
@@ -130,9 +132,9 @@ def _test_runbook(ctx):
     tmp = tempfile.mkdtemp(prefix="runbook-test-")
     subprocess.run(["bash", "-c",
                     "rsync -a --exclude runs --exclude evidence --exclude evidence-demo "
-                    "--exclude .venv --exclude data/lab_v0.pcap /home/enier/Projects/sdn/ "
+                    "--exclude .venv --exclude data/lab_v0.pcap " + ROOT + "/ "
                     + tmp + "/"], check=False)
-    runbook = "/home/enier/Projects/sdn/docs/runbook-demo.md"
+    runbook = os.path.join(ROOT, "docs/runbook-demo.md")
     comandos = _extraer_comandos(runbook)
     t0 = time.monotonic()
     exito = True

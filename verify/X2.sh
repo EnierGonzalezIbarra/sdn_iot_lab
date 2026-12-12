@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Verificación de la tarjeta X2 (toy): los planes pre-registrados parsean y exigen 10 repeticiones.
 set -euo pipefail
-cd /home/enier/Projects/sdn
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 .venv/bin/python - <<'PY'
 import yaml, glob, sys
 planes = glob.glob("bench/plans/T*.yml")

@@ -6,8 +6,10 @@ import statistics
 import subprocess
 
 USA_LABORATORIO = True
-K6_JS = "/home/enier/Projects/sdn/bench/k6/T04_http.js"
-SENDTOOLS = "/home/enier/Projects/sdn/bench/tests/sendtools.py"
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+K6_JS = os.path.join(ROOT, "bench/k6/T04_http.js")
+SENDTOOLS = os.path.join(ROOT, "bench/tests/sendtools.py")
 COND_MQTT = [("qos0", False), ("qos0", True), ("qos1", False), ("qos1", True)]
 
 
@@ -48,7 +50,7 @@ def _k6(ctx, vus, dur, cond, ramp=0, marcar_warmup=True):
                            "rampUp": f"{ramp}s" if ramp else "0s",
                            "summaryTrendStats": ["avg", "p(95)", "p(99)"]})
     out = ctx.sh(["docker", "run", "--rm", "--net=host", "-v",
-                  "/home/enier/Projects/sdn/bench/k6:/k6",
+                  os.path.join(ROOT, "bench/k6:/k6"),
                   "-e", f"OPCIONES={opciones}",
                   "grafana/k6:latest", "run", "--summary-export=/dev/stdout", "/k6/T04_http.js"],
                  timeout=dur + 60, check=False)
@@ -69,10 +71,10 @@ def _mqtt_ventana(ctx, qos, tls, dur, mps, cond):
     tema = f"t04/{cond.replace('|', '/')}"
     suscriptor = subprocess.Popen(
         ["sudo", "-E", "ip", "netns", "exec", "lab-dev01",
-         "/home/enier/Projects/sdn/.venv/bin/python", SENDTOOLS, "mqtt-sub",
+         os.path.join(ROOT, ".venv/bin/python"), SENDTOOLS, "mqtt-sub",
          "--tema", tema, "--duracion", str(dur + 2), "--tls"] if tls else
         ["sudo", "-E", "ip", "netns", "exec", "lab-dev01",
-         "/home/enier/Projects/sdn/.venv/bin/python", SENDTOOLS, "mqtt-sub",
+         os.path.join(ROOT, ".venv/bin/python"), SENDTOOLS, "mqtt-sub",
          "--tema", tema, "--duracion", str(dur + 2)],
         stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
     import time

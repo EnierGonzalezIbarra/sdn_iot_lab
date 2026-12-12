@@ -11,6 +11,8 @@ import random
 
 from scapy.all import PcapWriter, Ether, IP, TCP, UDP
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 BENIGNOS = 60       # flujos benignos (IoT → broker)
 FLUJO_PKS = 20
 ATTACK_PORTS = 60   # paquetes del escaneo
@@ -35,7 +37,7 @@ def flujo(w, src, dst, sport, dport, n, periodo_ms, marca_fin=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--salida", default="/home/enier/Projects/sdn/data/lab_v0.pcap")
+    ap.add_argument("--salida", default=os.path.join(ROOT, "data/lab_v0.pcap"))
     ap.add_argument("--semilla", type=int, default=20261120)
     args = ap.parse_args()
     random.seed(args.semilla)
