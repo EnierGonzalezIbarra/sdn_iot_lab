@@ -13,6 +13,10 @@ Fuente del checklist: `wp/V1.yml`, `docs/runbook-demo.md`,
 
 ### Ya ejecutado en el entorno de desarrollo (sin lab; no equivale a auditoría)
 
+- [x] `make test-contracts` → `ejemplos OK: 5 esquemas draft-07 validados` /
+      `contratos OK: 100 dispositivos, MAC↔IP coherentes` (exit 0).
+- [x] `make verify WP=V1` → `verify V1: fuente OK; verificacion en host
+      PENDIENTE` (exit 0; solo comprobación de fuente).
 - [x] `make check-prereg` → `check-prereg OK: 30 avisos documentados en
       bench/plans/CHANGES/; planes congelados y hashes verificados` (exit 0).
       Los 30 AVISOs son esperados: los planes se re-congelaron el 2026-12-12
@@ -30,8 +34,7 @@ Fuente del checklist: `wp/V1.yml`, `docs/runbook-demo.md`,
 
 - [ ] Clon limpio del repo en el host; `python3 -m venv .venv &&
       .venv/bin/pip install scapy paho-mqtt numpy pyyaml`.
-- [ ] `make test-contracts` → `devices.yml` ↔ `devices.json`, versión 1, MAC
-      `02:00:00:00:00:<último octeto en hex>`, IPs en `10.20.0.0/24`.
+- [ ] `make test-contracts` en el clon limpio → mismo resultado verde.
 - [ ] `make host-check` → `host-check OK` (Docker, OVS, iperf3, tcpreplay,
       nmap, tshark, flock, venv).
 - [ ] `docker compose -f infra/docker-compose.yml build controller`.
@@ -55,7 +58,10 @@ Fuente del checklist: `wp/V1.yml`, `docs/runbook-demo.md`,
 V1 solo se da por cerrada cuando, desde un clon limpio en el host, todos los
 pasos de arriba terminan en verde con la semilla maestra 20261120 y los
 artefactos (`env.json`, `manifest.sha256`, `summary.csv`) pasan
-`check-prereg`/`check-evidence`. Hasta entonces: **PENDIENTE**.
+`check-prereg`/`check-evidence`. El formato de referencia de los artefactos es
+el de `evidence-demo/T*/summary.csv` (p. ej. `evidence-demo/T00/summary.csv`),
+que `make check-evidence` valida; la versión publicable debe vivir en
+`evidence/<tarea>/` tras corridas reales. Hasta entonces: **PENDIENTE**.
 
 - Fuente de la tarea: `wp/V1.yml` (compuertas de fuente `verify/X1.sh`,
   `verify/X2.sh` y runbook ya existen; `reports/audit.md` y la reejecución real

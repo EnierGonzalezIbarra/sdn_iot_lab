@@ -25,9 +25,22 @@ laboratorio: eso solo puede verificarse con registros reales (`wp/V2.yml`).
    `compose down --remove-orphans`, baja dispositivos y elimina la interfaz
    espejo `mirhost`.
 4. **Malware desactivado por defecto** — G2 rechaza malware real salvo firma en
-   `approvals/malware.yml`. **Ese archivo no existe todavía: pendiente de
-   creación por AG-ATK** (ver `reports/pending-external-machine.md` §0 y §5;
-   `attacks/malware/replay.py` solo usaría PCAP congelado autorizado).
+   `approvals/malware.yml`. El archivo **ya existe** (creado por AG-ATK durante
+   esta sesión) y está **deshabilitado por defecto**: `enabled: false` y
+   `signed_by: null` (`approvals/malware.yml:4-5`); `attacks/malware/replay.py`
+   solo reproduce si `enabled: true` **y** `signed_by` tiene valor, y con el
+   archivo tal cual solo funciona en `--self-test`
+   (`approvals/malware.yml:1-12`; ver también `reports/pending-external-machine.md`
+   §0 y §5). Habilitarlo exige revisión humana en G2 (asumida, no ejecutada).
+
+## Hallazgo (entorno de desarrollo)
+
+- `services/certs/server.key` (certificado autofirmado desechable del
+  laboratorio, generado por `services/gen_certs.sh`) está versionado desde el
+  commit inicial del repositorio. No es una credencial real, pero las claves
+  privadas no deberían entrar en git: **no se reescribe el historial**; en
+  cualquier clon publicable deben regenerarse con `services/gen_certs.sh` y no
+  reutilizarse estos certificados en ningún despliegue real.
 
 ## Dato demo (no publicable)
 
@@ -67,6 +80,8 @@ make verify WP=V2
 
 ## Estado
 
+- `make verify WP=V2` → `verify V2: fuente OK; verificacion en host PENDIENTE`
+  (exit 0; ejecutado en desarrollo: solo comprobación de fuente, sin hardware).
 - V2 **sin firmar**: la revisión de registros reales requiere corridas en el
   host dedicado (`reports/pending-external-machine.md` §4).
 - G4/G5 asumidas, no ejecutadas. No hay evidencia publicable: `evidence/V2/`

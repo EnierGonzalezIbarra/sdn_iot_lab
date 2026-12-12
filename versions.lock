@@ -1,0 +1,45 @@
+# versions.lock — versiones registradas en la corrida demo
+
+**Estado: demo, no publicable.** Compuertas G0–G5 asumidas, no ejecutadas.
+
+Este archivo registra **solo** las versiones visibles en los `env.json` de
+`evidence-demo/*/env.json` (corrida demo del 2026-12-12, commit registrado como
+`sin-git-v0-demo`). **No son digests de contenedor ni pinning final**: esos se
+capturan en el host dedicado con Docker/OVS activos (ver nota al final). No se
+inventan digests ni hashes.
+
+## Versiones (fuente: evidence-demo/*/env.json)
+
+| Componente | Versión registrada | Nota |
+| --- | --- | --- |
+| Python (host) | 3.14.8 | 16/16 env.json. El venv de desarrollo actual es Python 3.12.3 (`.venv/bin/python --version`); difiere del host demo |
+| Open vSwitch | 4.0.0 (`ovs-vsctl (Open vSwitch) 4.0.0`) | servicio del host |
+| Suricata | 8.0.8 (`Suricata 8.0.8 ("undefined")`) | presente en 13/16 env.json; vacío en T00, T01 y T15 (espejo no activo en esas corridas) |
+| k6 | v2.4.0 (commit/dd9395906d, go1.27.3, linux/amd64) | carga HTTP (T04/T07) |
+| iperf3 | 3.22 (cJSON 1.7.15) | plano de datos (T03) |
+| tcpreplay | **no registrado** | campo vacío en 16/16 env.json → pendiente de captura en host |
+| nmap | 7.992 | presente; usado parcialmente (ver desviación T05 en `reports/informe_ejecucion_v0.md`) |
+| scapy | 2.8.0 | venv |
+| numpy | 2.5.5 | venv |
+| paho-mqtt | 2.2.0 | venv (`paho_mqtt` en env.json) |
+
+## Contexto de hardware/SO (también de env.json)
+
+| Campo | Valor |
+| --- | --- |
+| kernel | 7.2.15-1-omarchy |
+| cpu | x86_64, 4 cpus, gobernador `powersave` |
+| reloj | `ntp_sincronizado=yes zona=America/Guyana` |
+| semilla maestra | 20261120 |
+| plan_version / plan_estado (T00) | 1 / propuesto (los planes se re-congelaron el 2026-12-12: `bench/plans/T*.yml`, estado `congelado`) |
+
+## Pendiente de captura en el host (no inventado aquí)
+
+- **Digests de contenedor**: `docker compose -f infra/docker-compose.yml config`
+  + `docker images --digests` + `docker inspect --format '{{.Image}}' <container>`
+  para `sdn-controller`, `eclipse-mosquitto:2`, `python:3.12-slim`,
+  `networkstatic/iperf3:latest`, `jasonish/suricata:latest`.
+- **Pinning final** de imágenes y de paquetes del venv (pip freeze en el host),
+  cuando G0 confirme el host definitivo.
+- Versión real de tcpreplay y de Suricata en el host dedicado.
+- Registro en `docs/verified-facts.md` con la salida de cada comando.
