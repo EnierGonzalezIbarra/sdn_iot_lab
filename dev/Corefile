@@ -1,0 +1,11 @@
+# DNS del mini-laboratorio dev/: solo nombres locales, sin reenvío a Internet.
+.:53 {
+    hosts {
+        10.20.0.200 mqtt.dev broker.dev
+        10.20.0.201 http.dev
+        10.20.0.202 dns.dev
+        fallthrough
+    }
+    log
+    errors
+}

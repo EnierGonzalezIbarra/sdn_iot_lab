@@ -1,0 +1,88 @@
+# Mini-laboratorio para desarrollo (C0/C1-lite). Solo Docker en el host: ni OVS
+# ni namespaces. Usa la misma subred que v0, así que NO levantar a la vez que
+# infra/docker-compose.yml. Es alternativa al smoke del laboratorio real.
+name: sdn-lab-dev
+
+services:
+  mqtt:
+    image: eclipse-mosquitto:2
+    container_name: dev-mqtt
+    networks:
+      devnet: {ipv4_address: 10.20.0.200}
+    volumes:
+      - ../services/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ../services/certs:/mosquitto/certs:ro
+    restart: "no"
+
+  httpd:
+    image: python:3.12-slim
+    container_name: dev-httpd
+    networks:
+      devnet: {ipv4_address: 10.20.0.201}
+    volumes:
+      - ../services/www:/www:ro
+    command: python3 -m http.server 8080 --bind 10.20.0.201 --directory /www
+    restart: "no"
+
+  dns:
+    image: coredns/coredns:1.11.1
+    container_name: dev-dns
+    networks:
+      devnet: {ipv4_address: 10.20.0.202}
+    volumes:
+      - ./Corefile:/Corefile:ro
+    command: ["-conf", "/Corefile"]
+    restart: "no"
+
+  device:
+    image: python:3.12-slim
+    container_name: dev-device
+    networks: [devnet]
+    volumes:
+      - ..:/lab:ro
+    command: >-
+      python3 /lab/dev/device_sim.py --broker 10.20.0.200 --http 10.20.0.201
+      --id dev00 --duracion 0
+    restart: "no"
+
+  suricata:
+    image: jasonish/suricata:latest
+    container_name: dev-suricata
+    cap_add: [NET_ADMIN, NET_RAW]
+    profiles: [ids]
+    networks:
+      devnet: {ipv4_address: 10.20.0.203}
+    volumes:
+      - ../sensor/rules:/etc/suricata/rules:ro
+      - ./logs/suricata:/var/log/suricata
+    command: >-
+      -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/local.rules
+      -i eth0 --set stats.interval=1
+    restart: "no"
+
+  attacker:
+    image: python:3.12-slim
+    profiles: [tools]
+    networks: [devnet]
+    volumes:
+      - ..:/lab:ro
+    entrypoint: ["python3", "/lab/dev/attacker_sim.py"]
+
+  tools:
+    image: busybox:1.36
+    profiles: [tools]
+    networks: [devnet]
+    entrypoint: [""]
+
+  nmap:
+    image: instrumentisto/nmap:latest
+    profiles: [tools]
+    networks: [devnet]
+    entrypoint: [""]
+
+networks:
+  devnet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.20.0.0/24
